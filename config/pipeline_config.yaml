@@ -1,0 +1,33 @@
+# Configuration settings for NYC TLC Yellow Taxi Data Engineering Pipeline
+
+pipeline:
+  name: "nyc_taxi_medallion_pipeline"
+  version: "1.0.0"
+
+# Azure Open Datasets source settings
+source:
+  dataset_name: "NYC Yellow Taxi"
+  azure_blob_url: "wasbs://nyctaxidataset@azureopendatastorage.blob.core.windows.net/yellow/"
+  default_start_year: 2024
+  default_end_year: 2026
+
+# Medallion Lakehouse local paths or DBFS mount points
+lakehouse:
+  bronze_path: "/dbfs/mnt/telematics_lakehouse/bronze/nyc_taxi"
+  silver_path: "/dbfs/mnt/telematics_lakehouse/silver/nyc_taxi"
+  gold_path: "/dbfs/mnt/telematics_lakehouse/gold/nyc_taxi_metrics"
+  # Local storage fallback
+  local_fallback:
+    bronze_path: "./data/bronze/nyc_taxi"
+    silver_path: "./data/silver/nyc_taxi"
+    gold_path: "./data/gold/nyc_taxi_metrics"
+
+# Spark environment configuration
+spark:
+  app_name: "NYC_Taxi_Pipeline"
+  master: "local[*]"
+  delta_packages: "io.delta:delta-spark_2.12:3.0.0"
+  configs:
+    spark.sql.extensions: "io.delta.sql.DeltaSparkSessionExtension"
+    spark.sql.catalog.spark_catalog: "org.apache.spark.sql.delta.catalog.DeltaCatalog"
+    spark.databricks.delta.retentionDurationCheck.enabled: "false"

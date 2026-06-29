@@ -1,0 +1,2 @@
+azureml-opendatasets>=1.55.0
+pyspark>=3.4.0
