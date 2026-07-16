@@ -26,7 +26,7 @@ lakehouse:
 spark:
   app_name: "NYC_Taxi_Pipeline"
   master: "local[*]"
-  delta_packages: "io.delta:delta-spark_2.12:3.0.0"
+  delta_packages: "io.delta:delta-core_2.12:2.4.0"
   configs:
     spark.sql.extensions: "io.delta.sql.DeltaSparkSessionExtension"
     spark.sql.catalog.spark_catalog: "org.apache.spark.sql.delta.catalog.DeltaCatalog"
