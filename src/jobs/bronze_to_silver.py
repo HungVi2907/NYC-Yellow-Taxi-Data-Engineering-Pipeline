@@ -88,9 +88,11 @@ def clean_and_transform_bronze(spark, input_path, silver_path):
         .partitionBy("year_month") \
         .save(silver_path)
         
-    # Read back to print stats
-    df_silver = spark.read.format("delta").load(silver_path)
-    logger.info(f"Successfully loaded. Total records in Silver: {df_silver.count()}")
+    # Log current processed records count
+    logger.info(f"Successfully processed and saved partition. Records in current batch: {df_transformed.count()}")
+    
+    # Clear Spark internal catalog cache to release JVM heap memory across loop iterations
+    spark.catalog.clearCache()
     
     # Optional: Vacuum table to clean up old files if necessary
     # from delta.tables import DeltaTable
@@ -135,6 +137,11 @@ def main():
             logger.info(f"[{idx+1}/{len(parquet_files)}] Processing file: {os.path.basename(file_path)}")
             clean_and_transform_bronze(spark, file_path, silver_path)
             
+        # Log total records in Silver layer once after all files are processed
+        if os.path.exists(silver_path):
+            df_silver_total = spark.read.format("delta").load(silver_path)
+            logger.info(f"All files processed. Total records in Silver Lakehouse: {df_silver_total.count()}")
+
     spark.stop()
     logger.info("Bronze to Silver pipeline completed successfully.")
 

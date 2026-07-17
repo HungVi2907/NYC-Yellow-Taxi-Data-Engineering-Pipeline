@@ -94,3 +94,249 @@
 [2026-07-16T09:49:38.945+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=nyc_taxi_medallion_pipeline, task_id=silver_to_gold_load, execution_date=20260601T000000, start_date=20260716T094853, end_date=20260716T094938
 [2026-07-16T09:49:38.992+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
 [2026-07-16T09:49:39.004+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-17T05:45:20.854+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.silver_to_gold_load scheduled__2026-06-01T00:00:00+00:00 [queued]>
+[2026-07-17T05:45:20.865+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.silver_to_gold_load scheduled__2026-06-01T00:00:00+00:00 [queued]>
+[2026-07-17T05:45:20.866+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-07-17T05:45:20.881+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): silver_to_gold_load> on 2026-06-01 00:00:00+00:00
+[2026-07-17T05:45:20.884+0000] {standard_task_runner.py:60} INFO - Started process 1499 to run task
+[2026-07-17T05:45:20.887+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'nyc_taxi_medallion_pipeline', 'silver_to_gold_load', 'scheduled__2026-06-01T00:00:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/nyc_taxi_dag.py', '--cfg-path', '/tmp/tmpmqe4fzkq']
+[2026-07-17T05:45:20.889+0000] {standard_task_runner.py:88} INFO - Job 4: Subtask silver_to_gold_load
+[2026-07-17T05:45:20.932+0000] {task_command.py:423} INFO - Running <TaskInstance: nyc_taxi_medallion_pipeline.silver_to_gold_load scheduled__2026-06-01T00:00:00+00:00 [running]> on host 054fdaccd62a
+[2026-07-17T05:45:21.064+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='nyc_taxi_medallion_pipeline' AIRFLOW_CTX_TASK_ID='silver_to_gold_load' AIRFLOW_CTX_EXECUTION_DATE='2026-06-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-01T00:00:00+00:00'
+[2026-07-17T05:45:21.066+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-07-17T05:45:21.068+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '"python" "/opt/***/src/jobs/silver_to_gold.py"']
+[2026-07-17T05:45:21.097+0000] {subprocess.py:86} INFO - Output:
+[2026-07-17T05:45:23.136+0000] {subprocess.py:93} INFO - :: loading settings :: url = jar:file:/home/***/.local/lib/python3.8/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-07-17T05:45:23.213+0000] {subprocess.py:93} INFO - Ivy Default Cache set to: /home/***/.ivy2/cache
+[2026-07-17T05:45:23.214+0000] {subprocess.py:93} INFO - The jars for the packages stored in: /home/***/.ivy2/jars
+[2026-07-17T05:45:23.216+0000] {subprocess.py:93} INFO - io.delta#delta-spark_2.12 added as a dependency
+[2026-07-17T05:45:23.217+0000] {subprocess.py:93} INFO - org.postgresql#postgresql added as a dependency
+[2026-07-17T05:45:23.217+0000] {subprocess.py:93} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-923ddbee-e8f6-402c-ad5d-6a833e3249f0;1.0
+[2026-07-17T05:45:23.218+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-07-17T05:45:23.335+0000] {subprocess.py:93} INFO - 	found io.delta#delta-spark_2.12;3.1.0 in central
+[2026-07-17T05:45:23.361+0000] {subprocess.py:93} INFO - 	found io.delta#delta-storage;3.1.0 in central
+[2026-07-17T05:45:23.384+0000] {subprocess.py:93} INFO - 	found org.antlr#antlr4-runtime;4.9.3 in central
+[2026-07-17T05:45:23.406+0000] {subprocess.py:93} INFO - 	found org.postgresql#postgresql;42.6.0 in central
+[2026-07-17T05:45:23.426+0000] {subprocess.py:93} INFO - 	found org.checkerframework#checker-qual;3.31.0 in central
+[2026-07-17T05:45:23.453+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 219ms :: artifacts dl 17ms
+[2026-07-17T05:45:23.454+0000] {subprocess.py:93} INFO - 	:: modules in use:
+[2026-07-17T05:45:23.455+0000] {subprocess.py:93} INFO - 	io.delta#delta-spark_2.12;3.1.0 from central in [default]
+[2026-07-17T05:45:23.456+0000] {subprocess.py:93} INFO - 	io.delta#delta-storage;3.1.0 from central in [default]
+[2026-07-17T05:45:23.456+0000] {subprocess.py:93} INFO - 	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+[2026-07-17T05:45:23.457+0000] {subprocess.py:93} INFO - 	org.checkerframework#checker-qual;3.31.0 from central in [default]
+[2026-07-17T05:45:23.458+0000] {subprocess.py:93} INFO - 	org.postgresql#postgresql;42.6.0 from central in [default]
+[2026-07-17T05:45:23.458+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-17T05:45:23.459+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-07-17T05:45:23.460+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-07-17T05:45:23.460+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-17T05:45:23.461+0000] {subprocess.py:93} INFO - 	|      default     |   5   |   0   |   0   |   0   ||   5   |   0   |
+[2026-07-17T05:45:23.461+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-17T05:45:23.462+0000] {subprocess.py:93} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-923ddbee-e8f6-402c-ad5d-6a833e3249f0
+[2026-07-17T05:45:23.463+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-07-17T05:45:23.468+0000] {subprocess.py:93} INFO - 	0 artifacts copied, 5 already retrieved (0kB/5ms)
+[2026-07-17T05:45:23.667+0000] {subprocess.py:93} INFO - 26/07/17 05:45:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-07-17T05:45:23.835+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-07-17T05:45:23.836+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-07-17T05:45:26.927+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving static dimensions to Gold Layer...
+[2026-07-17T05:45:32.993+0000] {subprocess.py:93} INFO - [Stage 0:>                                                          (0 + 2) / 8][Stage 0:==============>                                            (2 + 2) / 8][Stage 0:=============================>                             (4 + 2) / 8][Stage 0:===================================================>       (7 + 1) / 8]                                                                                26/07/17 05:45:32 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-07-17T05:45:42.229+0000] {subprocess.py:93} INFO - [Stage 4:==>                                                       (2 + 2) / 50][Stage 4:======>                                                   (6 + 2) / 50][Stage 4:==============>                                          (13 + 2) / 50][Stage 4:=======================>                                 (21 + 2) / 50][Stage 4:====================================>                    (32 + 2) / 50][Stage 4:=================================================>       (43 + 2) / 50]                                                                                [Stage 8:===================================================>       (7 + 1) / 8]                                                                                [Stage 12:================================================>       (43 + 2) / 50]                                                                                [Stage 20:============================================>           (40 + 2) / 50]                                                                                [Stage 28:===============================================>        (42 + 2) / 50]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_vendors' using mode 'overwrite'...
+[2026-07-17T05:45:42.647+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_vendors' to PostgreSQL.
+[2026-07-17T05:45:42.656+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_payment_types' using mode 'overwrite'...
+[2026-07-17T05:45:42.950+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_payment_types' to PostgreSQL.
+[2026-07-17T05:45:42.957+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_rate_codes' using mode 'overwrite'...
+[2026-07-17T05:45:43.218+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_rate_codes' to PostgreSQL.
+[2026-07-17T05:45:43.224+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_flags' using mode 'overwrite'...
+[2026-07-17T05:45:43.479+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_flags' to PostgreSQL.
+[2026-07-17T05:45:43.480+0000] {subprocess.py:93} INFO - WARNING:SilverToGold:Lookup CSV not found at /opt/***/data/raw/taxi_zone_lookup.csv. Geospatial dimensions were NOT created.
+[2026-07-17T05:45:43.480+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Generating dim_date dimension from 2024-01-01 to 2025-12-31...
+[2026-07-17T05:45:45.149+0000] {subprocess.py:93} INFO - [Stage 40:=====================================================>  (48 + 2) / 50]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_date' using mode 'overwrite'...
+[2026-07-17T05:45:45.248+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_date' to PostgreSQL.
+[2026-07-17T05:45:45.249+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Generating dim_time dimension...
+[2026-07-17T05:45:46.928+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_time' using mode 'overwrite'...
+[2026-07-17T05:45:47.038+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_time' to PostgreSQL.
+[2026-07-17T05:45:47.040+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Loading cleaned data from Silver Layer: /opt/***/data/silver/nyc_taxi
+[2026-07-17T05:45:47.822+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Creating fact_taxi_trips...
+[2026-07-17T05:45:47.871+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving fact_taxi_trips to Gold Layer...
+[2026-07-17T05:45:55.802+0000] {subprocess.py:93} INFO - [Stage 58:========================================>               (36 + 2) / 50]                                                                                [Stage 64:>                                                         (0 + 2) / 8]----------------------------------------
+[2026-07-17T05:45:55.812+0000] {subprocess.py:93} INFO - Exception happened during processing of request from ('127.0.0.1', 60536)
+[2026-07-17T05:45:55.813+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Error while receiving.
+[2026-07-17T05:45:55.813+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-17T05:45:55.814+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 540, in send_command
+[2026-07-17T05:45:55.814+0000] {subprocess.py:93} INFO -     raise Py4JNetworkError(
+[2026-07-17T05:45:55.815+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JNetworkError: Answer from Java side is empty
+[2026-07-17T05:45:55.815+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-07-17T05:45:55.815+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-17T05:45:55.816+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.8/socketserver.py", line 316, in _handle_request_noblock
+[2026-07-17T05:45:55.816+0000] {subprocess.py:93} INFO -     self.process_request(request, client_address)
+[2026-07-17T05:45:55.817+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.8/socketserver.py", line 347, in process_request
+[2026-07-17T05:45:55.817+0000] {subprocess.py:93} INFO -     self.finish_request(request, client_address)
+[2026-07-17T05:45:55.817+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.8/socketserver.py", line 360, in finish_request
+[2026-07-17T05:45:55.818+0000] {subprocess.py:93} INFO -     self.RequestHandlerClass(request, client_address, self)
+[2026-07-17T05:45:55.818+0000] {subprocess.py:93} INFO -   File "/usr/local/lib/python3.8/socketserver.py", line 747, in __init__
+[2026-07-17T05:45:55.818+0000] {subprocess.py:93} INFO -     self.handle()
+[2026-07-17T05:45:55.818+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pyspark/accumulators.py", line 295, in handle
+[2026-07-17T05:45:55.819+0000] {subprocess.py:93} INFO -     poll(accum_updates)
+[2026-07-17T05:45:55.819+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pyspark/accumulators.py", line 267, in poll
+[2026-07-17T05:45:55.820+0000] {subprocess.py:93} INFO -     if self.rfile in r and func():
+[2026-07-17T05:45:55.820+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pyspark/accumulators.py", line 271, in accum_updates
+[2026-07-17T05:45:55.821+0000] {subprocess.py:93} INFO -     num_updates = read_int(self.rfile)
+[2026-07-17T05:45:55.821+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pyspark/serializers.py", line 596, in read_int
+[2026-07-17T05:45:55.822+0000] {subprocess.py:93} INFO -     raise EOFError
+[2026-07-17T05:45:55.822+0000] {subprocess.py:93} INFO - EOFError
+[2026-07-17T05:45:55.822+0000] {subprocess.py:93} INFO - ----------------------------------------
+[2026-07-17T05:45:55.823+0000] {subprocess.py:93} INFO - INFO:root:Exception while sending command.
+[2026-07-17T05:45:55.823+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-17T05:45:55.824+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1038, in send_command
+[2026-07-17T05:45:55.824+0000] {subprocess.py:93} INFO -     response = connection.send_command(command)
+[2026-07-17T05:45:55.824+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 540, in send_command
+[2026-07-17T05:45:55.825+0000] {subprocess.py:93} INFO -     raise Py4JNetworkError(
+[2026-07-17T05:45:55.825+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JNetworkError: Answer from Java side is empty
+[2026-07-17T05:45:55.825+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-07-17T05:45:55.826+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-17T05:45:55.826+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1038, in send_command
+[2026-07-17T05:45:55.826+0000] {subprocess.py:93} INFO -     response = connection.send_command(command)
+[2026-07-17T05:45:55.827+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 540, in send_command
+[2026-07-17T05:45:55.827+0000] {subprocess.py:93} INFO -     raise Py4JNetworkError(
+[2026-07-17T05:45:55.828+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JNetworkError: Answer from Java side is empty
+[2026-07-17T05:45:55.828+0000] {subprocess.py:93} INFO - 
+[2026-07-17T05:45:55.828+0000] {subprocess.py:93} INFO - During handling of the above exception, another exception occurred:
+[2026-07-17T05:45:55.829+0000] {subprocess.py:93} INFO - 
+[2026-07-17T05:45:55.829+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-17T05:45:55.829+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/silver_to_gold.py", line 274, in <module>
+[2026-07-17T05:45:55.830+0000] {subprocess.py:93} INFO -     main()
+[2026-07-17T05:45:55.830+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/silver_to_gold.py", line 266, in main
+[2026-07-17T05:45:55.830+0000] {subprocess.py:93} INFO -     process_fact_table(spark, silver_path, gold_path)
+[2026-07-17T05:45:55.831+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/silver_to_gold.py", line 225, in process_fact_table
+[2026-07-17T05:45:55.831+0000] {subprocess.py:93} INFO -     df_fact.write \
+[2026-07-17T05:45:55.831+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pyspark/sql/readwriter.py", line 1463, in save
+[2026-07-17T05:45:55.832+0000] {subprocess.py:93} INFO -     self._jwrite.save(path)
+[2026-07-17T05:45:55.832+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1361, in __call__
+[2026-07-17T05:45:55.833+0000] {subprocess.py:93} INFO -     answer = self.gateway_client.send_command(command)
+[2026-07-17T05:45:55.833+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1057, in send_command
+[2026-07-17T05:45:55.833+0000] {subprocess.py:93} INFO -     response = self.send_command(command, retry, binary=binary)
+[2026-07-17T05:45:55.834+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1036, in send_command
+[2026-07-17T05:45:55.834+0000] {subprocess.py:93} INFO -     connection = self._get_connection()
+[2026-07-17T05:45:55.835+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 284, in _get_connection
+[2026-07-17T05:45:55.835+0000] {subprocess.py:93} INFO -     connection = self._create_new_connection()
+[2026-07-17T05:45:55.835+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 291, in _create_new_connection
+[2026-07-17T05:45:55.836+0000] {subprocess.py:93} INFO -     connection.connect_to_java_server()
+[2026-07-17T05:45:55.836+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 438, in connect_to_java_server
+[2026-07-17T05:45:55.837+0000] {subprocess.py:93} INFO -     self.socket.connect((self.java_address, self.java_port))
+[2026-07-17T05:45:55.837+0000] {subprocess.py:93} INFO - ConnectionRefusedError: [Errno 111] Connection refused
+[2026-07-17T05:45:55.864+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-07-17T05:45:55.864+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-07-17T05:45:55.964+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-07-17T05:45:56.037+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-07-17T05:45:56.049+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=nyc_taxi_medallion_pipeline, task_id=silver_to_gold_load, execution_date=20260601T000000, start_date=20260717T054520, end_date=20260717T054556
+[2026-07-17T05:45:56.071+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 4 for task silver_to_gold_load (Bash command failed. The command returned a non-zero exit code 1.; 1499)
+[2026-07-17T05:45:56.088+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-07-17T05:45:56.108+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-07-17T06:31:12.966+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.silver_to_gold_load scheduled__2026-06-01T00:00:00+00:00 [queued]>
+[2026-07-17T06:31:12.976+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.silver_to_gold_load scheduled__2026-06-01T00:00:00+00:00 [queued]>
+[2026-07-17T06:31:12.976+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-07-17T06:31:12.991+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): silver_to_gold_load> on 2026-06-01 00:00:00+00:00
+[2026-07-17T06:31:12.994+0000] {standard_task_runner.py:60} INFO - Started process 1433 to run task
+[2026-07-17T06:31:12.997+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'nyc_taxi_medallion_pipeline', 'silver_to_gold_load', 'scheduled__2026-06-01T00:00:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/nyc_taxi_dag.py', '--cfg-path', '/tmp/tmp__vr95rm']
+[2026-07-17T06:31:12.999+0000] {standard_task_runner.py:88} INFO - Job 4: Subtask silver_to_gold_load
+[2026-07-17T06:31:13.040+0000] {task_command.py:423} INFO - Running <TaskInstance: nyc_taxi_medallion_pipeline.silver_to_gold_load scheduled__2026-06-01T00:00:00+00:00 [running]> on host c08f50eb9fa6
+[2026-07-17T06:31:13.112+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='nyc_taxi_medallion_pipeline' AIRFLOW_CTX_TASK_ID='silver_to_gold_load' AIRFLOW_CTX_EXECUTION_DATE='2026-06-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-01T00:00:00+00:00'
+[2026-07-17T06:31:13.114+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-07-17T06:31:13.115+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '"python" "/opt/***/src/jobs/silver_to_gold.py"']
+[2026-07-17T06:31:13.124+0000] {subprocess.py:86} INFO - Output:
+[2026-07-17T06:31:15.141+0000] {subprocess.py:93} INFO - :: loading settings :: url = jar:file:/home/***/.local/lib/python3.8/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-07-17T06:31:15.220+0000] {subprocess.py:93} INFO - Ivy Default Cache set to: /home/***/.ivy2/cache
+[2026-07-17T06:31:15.220+0000] {subprocess.py:93} INFO - The jars for the packages stored in: /home/***/.ivy2/jars
+[2026-07-17T06:31:15.222+0000] {subprocess.py:93} INFO - io.delta#delta-spark_2.12 added as a dependency
+[2026-07-17T06:31:15.223+0000] {subprocess.py:93} INFO - org.postgresql#postgresql added as a dependency
+[2026-07-17T06:31:15.223+0000] {subprocess.py:93} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-d01b85ba-9327-4fea-90c1-c122c124c0a9;1.0
+[2026-07-17T06:31:15.223+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-07-17T06:31:15.332+0000] {subprocess.py:93} INFO - 	found io.delta#delta-spark_2.12;3.1.0 in central
+[2026-07-17T06:31:15.351+0000] {subprocess.py:93} INFO - 	found io.delta#delta-storage;3.1.0 in central
+[2026-07-17T06:31:15.368+0000] {subprocess.py:93} INFO - 	found org.antlr#antlr4-runtime;4.9.3 in central
+[2026-07-17T06:31:15.384+0000] {subprocess.py:93} INFO - 	found org.postgresql#postgresql;42.6.0 in central
+[2026-07-17T06:31:15.395+0000] {subprocess.py:93} INFO - 	found org.checkerframework#checker-qual;3.31.0 in central
+[2026-07-17T06:31:15.413+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 180ms :: artifacts dl 10ms
+[2026-07-17T06:31:15.414+0000] {subprocess.py:93} INFO - 	:: modules in use:
+[2026-07-17T06:31:15.414+0000] {subprocess.py:93} INFO - 	io.delta#delta-spark_2.12;3.1.0 from central in [default]
+[2026-07-17T06:31:15.415+0000] {subprocess.py:93} INFO - 	io.delta#delta-storage;3.1.0 from central in [default]
+[2026-07-17T06:31:15.415+0000] {subprocess.py:93} INFO - 	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+[2026-07-17T06:31:15.416+0000] {subprocess.py:93} INFO - 	org.checkerframework#checker-qual;3.31.0 from central in [default]
+[2026-07-17T06:31:15.416+0000] {subprocess.py:93} INFO - 	org.postgresql#postgresql;42.6.0 from central in [default]
+[2026-07-17T06:31:15.417+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-17T06:31:15.417+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-07-17T06:31:15.418+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-07-17T06:31:15.418+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-17T06:31:15.418+0000] {subprocess.py:93} INFO - 	|      default     |   5   |   0   |   0   |   0   ||   5   |   0   |
+[2026-07-17T06:31:15.419+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-17T06:31:15.419+0000] {subprocess.py:93} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-d01b85ba-9327-4fea-90c1-c122c124c0a9
+[2026-07-17T06:31:15.419+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-07-17T06:31:15.424+0000] {subprocess.py:93} INFO - 	0 artifacts copied, 5 already retrieved (0kB/5ms)
+[2026-07-17T06:31:15.614+0000] {subprocess.py:93} INFO - 26/07/17 06:31:15 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-07-17T06:31:15.791+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-07-17T06:31:15.792+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-07-17T06:31:18.894+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving static dimensions to Gold Layer...
+[2026-07-17T06:31:24.711+0000] {subprocess.py:93} INFO - [Stage 0:>                                                          (0 + 2) / 8][Stage 0:=======>                                                   (1 + 2) / 8][Stage 0:==============>                                            (2 + 2) / 8][Stage 0:=============================>                             (4 + 2) / 8]                                                                                26/07/17 06:31:24 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-07-17T06:31:33.831+0000] {subprocess.py:93} INFO - [Stage 4:======>                                                   (6 + 2) / 50][Stage 4:===========>                                             (10 + 2) / 50][Stage 4:==================>                                      (16 + 2) / 50][Stage 4:===========================>                             (24 + 3) / 50][Stage 4:==========================================>              (37 + 2) / 50]                                                                                [Stage 12:==================================================>     (45 + 2) / 50]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_vendors' using mode 'overwrite'...
+[2026-07-17T06:31:34.200+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_vendors' to PostgreSQL.
+[2026-07-17T06:31:34.208+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_payment_types' using mode 'overwrite'...
+[2026-07-17T06:31:34.481+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_payment_types' to PostgreSQL.
+[2026-07-17T06:31:34.492+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_rate_codes' using mode 'overwrite'...
+[2026-07-17T06:31:34.770+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_rate_codes' to PostgreSQL.
+[2026-07-17T06:31:34.775+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_flags' using mode 'overwrite'...
+[2026-07-17T06:31:35.025+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_flags' to PostgreSQL.
+[2026-07-17T06:31:35.027+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Loading taxi zone lookup from: /opt/***/data/raw/taxi_zone_lookup.csv
+[2026-07-17T06:31:35.314+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving dim_boroughs to Gold Layer...
+[2026-07-17T06:31:35.405+0000] {subprocess.py:93} INFO - 26/07/17 06:31:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:35.408+0000] {subprocess.py:93} INFO - 26/07/17 06:31:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:35.409+0000] {subprocess.py:93} INFO - 26/07/17 06:31:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:35.557+0000] {subprocess.py:93} INFO - 26/07/17 06:31:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:35.558+0000] {subprocess.py:93} INFO - 26/07/17 06:31:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:35.617+0000] {subprocess.py:93} INFO - 26/07/17 06:31:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:35.618+0000] {subprocess.py:93} INFO - 26/07/17 06:31:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.144+0000] {subprocess.py:93} INFO - [Stage 46:=================================================>      (44 + 2) / 50]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_boroughs' using mode 'overwrite'...
+[2026-07-17T06:31:37.181+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.183+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.185+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.234+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.235+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.252+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.253+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.294+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_boroughs' to PostgreSQL.
+[2026-07-17T06:31:37.329+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving dim_locations to Gold Layer...
+[2026-07-17T06:31:37.425+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.429+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.478+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.479+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.497+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:37.497+0000] {subprocess.py:93} INFO - 26/07/17 06:31:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:38.928+0000] {subprocess.py:93} INFO - [Stage 66:===================================================>    (46 + 2) / 50]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_locations' using mode 'overwrite'...
+[2026-07-17T06:31:38.967+0000] {subprocess.py:93} INFO - 26/07/17 06:31:38 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:38.968+0000] {subprocess.py:93} INFO - 26/07/17 06:31:38 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:39.012+0000] {subprocess.py:93} INFO - 26/07/17 06:31:39 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:39.018+0000] {subprocess.py:93} INFO - 26/07/17 06:31:39 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:39.037+0000] {subprocess.py:93} INFO - 26/07/17 06:31:39 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:39.039+0000] {subprocess.py:93} INFO - 26/07/17 06:31:39 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+[2026-07-17T06:31:39.141+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_locations' to PostgreSQL.
+[2026-07-17T06:31:39.141+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Generating dim_date dimension from 2024-01-01 to 2025-12-31...
+[2026-07-17T06:31:40.622+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_date' using mode 'overwrite'...
+[2026-07-17T06:31:40.712+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_date' to PostgreSQL.
+[2026-07-17T06:31:40.713+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Generating dim_time dimension...
+[2026-07-17T06:31:42.668+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_time' using mode 'overwrite'...
+[2026-07-17T06:31:42.778+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_time' to PostgreSQL.
+[2026-07-17T06:31:42.780+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Loading cleaned data from Silver Layer: /opt/***/data/silver/nyc_taxi
+[2026-07-17T06:31:43.437+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Creating fact_taxi_trips...
+[2026-07-17T06:31:43.478+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving fact_taxi_trips to Gold Layer...
+[2026-07-17T06:32:03.189+0000] {subprocess.py:93} INFO - [Stage 99:===================================>                    (32 + 2) / 50]                                                                                [Stage 105:>                                                        (0 + 2) / 8][Stage 105:==============>                                          (2 + 2) / 8][Stage 105:=====================>                                   (3 + 2) / 8][Stage 105:============================>                            (4 + 2) / 8][Stage 105:===================================>                     (5 + 2) / 8][Stage 105:==========================================>              (6 + 2) / 8]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'fact_taxi_trips' using mode 'overwrite'...
+[2026-07-17T06:32:31.949+0000] {subprocess.py:93} INFO - [Stage 115:>                                                        (0 + 2) / 8][Stage 115:==============>                                          (2 + 2) / 8][Stage 115:=====================>                                   (3 + 2) / 8][Stage 115:============================>                            (4 + 2) / 8][Stage 115:===================================>                     (5 + 2) / 8][Stage 115:==========================================>              (6 + 2) / 8]                                                                                INFO:DB_Helpers:Successfully wrote table 'fact_taxi_trips' to PostgreSQL.
+[2026-07-17T06:32:32.471+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Successfully loaded. Total records in Gold Fact Table: 4050950
+[2026-07-17T06:32:32.885+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Silver to Gold pipeline completed successfully.
+[2026-07-17T06:32:33.734+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-07-17T06:32:34.122+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=nyc_taxi_medallion_pipeline, task_id=silver_to_gold_load, execution_date=20260601T000000, start_date=20260717T063112, end_date=20260717T063234
+[2026-07-17T06:32:34.188+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-07-17T06:32:34.267+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -172,3 +172,237 @@
 [2026-07-16T09:48:52.570+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=nyc_taxi_medallion_pipeline, task_id=bronze_to_silver_transform, execution_date=20260601T000000, start_date=20260716T094500, end_date=20260716T094852
 [2026-07-16T09:48:52.607+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
 [2026-07-16T09:48:52.621+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-07-17T05:53:00.398+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [queued]>
+[2026-07-17T05:53:00.408+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [queued]>
+[2026-07-17T05:53:00.409+0000] {taskinstance.py:2170} INFO - Starting attempt 3 of 5
+[2026-07-17T05:53:00.423+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): bronze_to_silver_transform> on 2026-06-01 00:00:00+00:00
+[2026-07-17T05:53:00.427+0000] {standard_task_runner.py:60} INFO - Started process 2895 to run task
+[2026-07-17T05:53:00.430+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'nyc_taxi_medallion_pipeline', 'bronze_to_silver_transform', 'scheduled__2026-06-01T00:00:00+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/nyc_taxi_dag.py', '--cfg-path', '/tmp/tmp77casf2_']
+[2026-07-17T05:53:00.432+0000] {standard_task_runner.py:88} INFO - Job 7: Subtask bronze_to_silver_transform
+[2026-07-17T05:53:00.473+0000] {task_command.py:423} INFO - Running <TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [running]> on host 054fdaccd62a
+[2026-07-17T05:53:00.572+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='nyc_taxi_medallion_pipeline' AIRFLOW_CTX_TASK_ID='bronze_to_silver_transform' AIRFLOW_CTX_EXECUTION_DATE='2026-06-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-01T00:00:00+00:00'
+[2026-07-17T05:53:00.575+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-07-17T05:53:00.577+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '"python" "/opt/***/src/jobs/bronze_to_silver.py"']
+[2026-07-17T05:53:00.586+0000] {subprocess.py:86} INFO - Output:
+[2026-07-17T05:53:02.931+0000] {subprocess.py:93} INFO - :: loading settings :: url = jar:file:/home/***/.local/lib/python3.8/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-07-17T05:53:03.034+0000] {subprocess.py:93} INFO - Ivy Default Cache set to: /home/***/.ivy2/cache
+[2026-07-17T05:53:03.035+0000] {subprocess.py:93} INFO - The jars for the packages stored in: /home/***/.ivy2/jars
+[2026-07-17T05:53:03.037+0000] {subprocess.py:93} INFO - io.delta#delta-spark_2.12 added as a dependency
+[2026-07-17T05:53:03.038+0000] {subprocess.py:93} INFO - org.postgresql#postgresql added as a dependency
+[2026-07-17T05:53:03.039+0000] {subprocess.py:93} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-bea05dd0-dad5-45d0-8d1a-f35059e1e309;1.0
+[2026-07-17T05:53:03.039+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-07-17T05:53:03.165+0000] {subprocess.py:93} INFO - 	found io.delta#delta-spark_2.12;3.1.0 in central
+[2026-07-17T05:53:03.188+0000] {subprocess.py:93} INFO - 	found io.delta#delta-storage;3.1.0 in central
+[2026-07-17T05:53:03.210+0000] {subprocess.py:93} INFO - 	found org.antlr#antlr4-runtime;4.9.3 in central
+[2026-07-17T05:53:03.230+0000] {subprocess.py:93} INFO - 	found org.postgresql#postgresql;42.6.0 in central
+[2026-07-17T05:53:03.248+0000] {subprocess.py:93} INFO - 	found org.checkerframework#checker-qual;3.31.0 in central
+[2026-07-17T05:53:03.269+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 220ms :: artifacts dl 11ms
+[2026-07-17T05:53:03.270+0000] {subprocess.py:93} INFO - 	:: modules in use:
+[2026-07-17T05:53:03.270+0000] {subprocess.py:93} INFO - 	io.delta#delta-spark_2.12;3.1.0 from central in [default]
+[2026-07-17T05:53:03.271+0000] {subprocess.py:93} INFO - 	io.delta#delta-storage;3.1.0 from central in [default]
+[2026-07-17T05:53:03.271+0000] {subprocess.py:93} INFO - 	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+[2026-07-17T05:53:03.272+0000] {subprocess.py:93} INFO - 	org.checkerframework#checker-qual;3.31.0 from central in [default]
+[2026-07-17T05:53:03.272+0000] {subprocess.py:93} INFO - 	org.postgresql#postgresql;42.6.0 from central in [default]
+[2026-07-17T05:53:03.272+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-17T05:53:03.273+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-07-17T05:53:03.273+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-07-17T05:53:03.274+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-17T05:53:03.274+0000] {subprocess.py:93} INFO - 	|      default     |   5   |   0   |   0   |   0   ||   5   |   0   |
+[2026-07-17T05:53:03.274+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-17T05:53:03.275+0000] {subprocess.py:93} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-bea05dd0-dad5-45d0-8d1a-f35059e1e309
+[2026-07-17T05:53:03.275+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-07-17T05:53:03.280+0000] {subprocess.py:93} INFO - 	0 artifacts copied, 5 already retrieved (0kB/6ms)
+[2026-07-17T05:53:03.467+0000] {subprocess.py:93} INFO - 26/07/17 05:53:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-07-17T05:53:03.638+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-07-17T05:53:03.639+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-07-17T05:53:04.921+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Found 12 raw files to process.
+[2026-07-17T05:53:04.921+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[1/12] Processing file: yellow_tripdata_2025-01.parquet
+[2026-07-17T05:53:04.922+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-01.parquet
+[2026-07-17T05:53:08.079+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3475226
+[2026-07-17T05:53:08.498+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-17T05:53:11.751+0000] {subprocess.py:93} INFO - 26/07/17 05:53:11 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-07-17T05:53:27.362+0000] {subprocess.py:93} INFO - [Stage 8:==>                                                       (2 + 2) / 50][Stage 8:=========>                                                (8 + 2) / 50][Stage 8:==================>                                      (16 + 2) / 50][Stage 8:===========================>                             (24 + 2) / 50][Stage 8:======================================>                  (34 + 2) / 50][Stage 8:===================================================>     (45 + 2) / 50]                                                                                [Stage 12:==============>                                           (2 + 2) / 8][Stage 12:=====================>                                    (3 + 2) / 8][Stage 12:===========================================>              (6 + 2) / 8][Stage 12:==================================================>       (7 + 1) / 8]                                                                                [Stage 18:==========================================>             (38 + 2) / 50]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 7375048
+[2026-07-17T05:53:27.363+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[2/12] Processing file: yellow_tripdata_2025-02.parquet
+[2026-07-17T05:53:27.364+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-02.parquet
+[2026-07-17T05:53:27.546+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3577543
+[2026-07-17T05:53:27.694+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-17T05:53:38.902+0000] {subprocess.py:93} INFO - [Stage 31:==============>                                           (2 + 2) / 8][Stage 31:=====================>                                    (3 + 2) / 8][Stage 31:===========================================>              (6 + 2) / 8][Stage 31:==================================================>       (7 + 1) / 8]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 7472669
+[2026-07-17T05:53:38.904+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[3/12] Processing file: yellow_tripdata_2025-03.parquet
+[2026-07-17T05:53:38.904+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-03.parquet
+[2026-07-17T05:53:39.072+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 4145257
+[2026-07-17T05:53:39.256+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-17T05:53:50.030+0000] {subprocess.py:93} INFO - [Stage 50:=======>                                                  (1 + 2) / 8][Stage 50:=====================>                                    (3 + 2) / 8][Stage 50:====================================>                     (5 + 2) / 8][Stage 50:==================================================>       (7 + 1) / 8]                                                                                [Stage 56:===================================================>    (46 + 2) / 50]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 8006906
+[2026-07-17T05:53:50.031+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[4/12] Processing file: yellow_tripdata_2025-04.parquet
+[2026-07-17T05:53:50.032+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-04.parquet
+[2026-07-17T05:53:50.191+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3970553
+[2026-07-17T05:53:50.332+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-17T05:54:15.259+0000] {job.py:213} ERROR - Job heartbeat got an exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3371, in _wrap_pool_connect
+    return fn()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 327, in connect
+    return _ConnectionFairy._checkout(self)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 894, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 493, in checkout
+    rec = pool._do_get()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/impl.py", line 256, in _do_get
+    return self._create_connection()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 273, in _create_connection
+    return _ConnectionRecord(self)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 388, in __init__
+    self.__connect()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 691, in __connect
+    pool.logger.debug("Error on connect(): %s", e)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
+    compat.raise_(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 686, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/create.py", line 574, in connect
+    return dialect.connect(*cargs, **cparams)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/default.py", line 598, in connect
+    return self.dbapi.connect(*cargs, **cparams)
+  File "/home/airflow/.local/lib/python3.8/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: could not translate host name "postgres" to address: Temporary failure in name resolution
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/jobs/job.py", line 187, in heartbeat
+    self._merge_from(Job._fetch_from_db(self, session))
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/api_internal/internal_api_call.py", line 114, in wrapper
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/utils/session.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/jobs/job.py", line 308, in _fetch_from_db
+    session.merge(job)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 3056, in merge
+    return self._merge(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 3136, in _merge
+    merged = self.get(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 2853, in get
+    return self._get_impl(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 2975, in _get_impl
+    return db_load_fn(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/loading.py", line 530, in load_on_pk_identity
+    session.execute(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 1716, in execute
+    conn = self._connection_for_bind(bind)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 1555, in _connection_for_bind
+    return self._transaction._connection_for_bind(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 750, in _connection_for_bind
+    conn = bind.connect()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/future/engine.py", line 412, in connect
+    return super(Engine, self).connect()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3325, in connect
+    return self._connection_cls(self, close_with_result=close_with_result)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 96, in __init__
+    else engine.raw_connection()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3404, in raw_connection
+    return self._wrap_pool_connect(self.pool.connect, _connection)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3374, in _wrap_pool_connect
+    Connection._handle_dbapi_exception_noconnection(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 2208, in _handle_dbapi_exception_noconnection
+    util.raise_(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3371, in _wrap_pool_connect
+    return fn()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 327, in connect
+    return _ConnectionFairy._checkout(self)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 894, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 493, in checkout
+    rec = pool._do_get()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/impl.py", line 256, in _do_get
+    return self._create_connection()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 273, in _create_connection
+    return _ConnectionRecord(self)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 388, in __init__
+    self.__connect()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 691, in __connect
+    pool.logger.debug("Error on connect(): %s", e)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
+    compat.raise_(
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 686, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/create.py", line 574, in connect
+    return dialect.connect(*cargs, **cparams)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/default.py", line 598, in connect
+    return self.dbapi.connect(*cargs, **cparams)
+  File "/home/airflow/.local/lib/python3.8/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not translate host name "postgres" to address: Temporary failure in name resolution
+
+(Background on this error at: https://sqlalche.me/e/14/e3q8)
+[2026-07-17T05:54:16.038+0000] {job.py:221} ERROR - Job heartbeat failed with error. Scheduler is in unhealthy state
+[2026-07-17T05:54:21.189+0000] {subprocess.py:93} INFO - [Stage 69:=======>                                                  (1 + 2) / 8][Stage 69:=============================>                            (4 + 2) / 8][Stage 69:====================================>                     (5 + 2) / 8][Stage 69:==================================================>       (7 + 1) / 8]                                                                                [Stage 75:===============================>                        (28 + 2) / 50][Stage 75:============================================>           (40 + 2) / 50]                                                                                [Stage 80:======================>                                 (20 + 2) / 50][Stage 80:=================================================>      (44 + 2) / 50]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 7828122
+[2026-07-17T05:54:21.197+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[5/12] Processing file: yellow_tripdata_2025-05.parquet
+[2026-07-17T05:54:21.199+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-05.parquet
+[2026-07-17T05:54:21.407+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 4591845
+[2026-07-17T05:54:21.570+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-17T05:54:25.993+0000] {subprocess.py:93} INFO - [Stage 88:=======>                                                  (1 + 2) / 8]INFO:py4j.clientserver:Error while receiving.
+[2026-07-17T05:54:26.005+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-17T05:54:26.006+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 540, in send_command
+[2026-07-17T05:54:26.006+0000] {subprocess.py:93} INFO -     raise Py4JNetworkError(
+[2026-07-17T05:54:26.007+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JNetworkError: Answer from Java side is empty
+[2026-07-17T05:54:26.007+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-07-17T05:54:26.008+0000] {subprocess.py:93} INFO - INFO:root:Exception while sending command.
+[2026-07-17T05:54:26.008+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-17T05:54:26.009+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1038, in send_command
+[2026-07-17T05:54:26.009+0000] {subprocess.py:93} INFO -     response = connection.send_command(command)
+[2026-07-17T05:54:26.009+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 540, in send_command
+[2026-07-17T05:54:26.010+0000] {subprocess.py:93} INFO -     raise Py4JNetworkError(
+[2026-07-17T05:54:26.010+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JNetworkError: Answer from Java side is empty
+[2026-07-17T05:54:26.011+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-07-17T05:54:26.015+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-17T05:54:26.018+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1038, in send_command
+[2026-07-17T05:54:26.019+0000] {subprocess.py:93} INFO -     response = connection.send_command(command)
+[2026-07-17T05:54:26.019+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 540, in send_command
+[2026-07-17T05:54:26.020+0000] {subprocess.py:93} INFO -     raise Py4JNetworkError(
+[2026-07-17T05:54:26.020+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JNetworkError: Answer from Java side is empty
+[2026-07-17T05:54:26.020+0000] {subprocess.py:93} INFO - 
+[2026-07-17T05:54:26.021+0000] {subprocess.py:93} INFO - During handling of the above exception, another exception occurred:
+[2026-07-17T05:54:26.021+0000] {subprocess.py:93} INFO - 
+[2026-07-17T05:54:26.021+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
+[2026-07-17T05:54:26.022+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/bronze_to_silver.py", line 142, in <module>
+[2026-07-17T05:54:26.022+0000] {subprocess.py:93} INFO -     main()
+[2026-07-17T05:54:26.023+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/bronze_to_silver.py", line 136, in main
+[2026-07-17T05:54:26.023+0000] {subprocess.py:93} INFO -     clean_and_transform_bronze(spark, file_path, silver_path)
+[2026-07-17T05:54:26.023+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/bronze_to_silver.py", line 85, in clean_and_transform_bronze
+[2026-07-17T05:54:26.024+0000] {subprocess.py:93} INFO -     df_transformed.write \
+[2026-07-17T05:54:26.024+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pyspark/sql/readwriter.py", line 1463, in save
+[2026-07-17T05:54:26.024+0000] {subprocess.py:93} INFO -     self._jwrite.save(path)
+[2026-07-17T05:54:26.025+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1361, in __call__
+[2026-07-17T05:54:26.025+0000] {subprocess.py:93} INFO -     answer = self.gateway_client.send_command(command)
+[2026-07-17T05:54:26.026+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1057, in send_command
+[2026-07-17T05:54:26.026+0000] {subprocess.py:93} INFO -     response = self.send_command(command, retry, binary=binary)
+[2026-07-17T05:54:26.027+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1036, in send_command
+[2026-07-17T05:54:26.028+0000] {subprocess.py:93} INFO -     connection = self._get_connection()
+[2026-07-17T05:54:26.028+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 284, in _get_connection
+[2026-07-17T05:54:26.029+0000] {subprocess.py:93} INFO -     connection = self._create_new_connection()
+[2026-07-17T05:54:26.029+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 291, in _create_new_connection
+[2026-07-17T05:54:26.030+0000] {subprocess.py:93} INFO -     connection.connect_to_java_server()
+[2026-07-17T05:54:26.030+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 438, in connect_to_java_server
+[2026-07-17T05:54:26.031+0000] {subprocess.py:93} INFO -     self.socket.connect((self.java_address, self.java_port))
+[2026-07-17T05:54:26.031+0000] {subprocess.py:93} INFO - ConnectionRefusedError: [Errno 111] Connection refused
+[2026-07-17T05:54:26.032+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-07-17T05:54:26.032+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
+[2026-07-17T05:54:26.089+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-07-17T05:54:26.159+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-07-17T05:54:26.168+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=nyc_taxi_medallion_pipeline, task_id=bronze_to_silver_transform, execution_date=20260601T000000, start_date=20260717T055300, end_date=20260717T055426
+[2026-07-17T05:54:26.183+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 7 for task bronze_to_silver_transform (Bash command failed. The command returned a non-zero exit code 1.; 2895)
+[2026-07-17T05:54:26.225+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-07-17T05:54:26.247+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -17,6 +17,16 @@ def download_nyc_data():
     output_dir = os.path.join(workspace_dir, "data", "raw")
     os.makedirs(output_dir, exist_ok=True)
 
+    # Tải file lookup taxi zone nếu chưa có
+    lookup_file = os.path.join(output_dir, "taxi_zone_lookup.csv")
+    if not os.path.exists(lookup_file):
+        print("[+] Đang tải taxi_zone_lookup.csv...")
+        try:
+            urllib.request.urlretrieve("https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv", lookup_file)
+            print("[ Thành công ] Đã tải taxi_zone_lookup.csv")
+        except Exception as e:
+            print(f"[ Lỗi ] Không thể tải taxi_zone_lookup.csv: {e}")
+
     # Cấu hình năm và tháng muốn tải
     # (Khuyên dùng: Tải trước năm 2024 để thử nghiệm, sau đó thêm 2025 khi cần)
     years = [2025]
