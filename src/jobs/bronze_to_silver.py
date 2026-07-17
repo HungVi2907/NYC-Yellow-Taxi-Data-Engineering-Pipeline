@@ -113,7 +113,9 @@ def main():
         clean_and_transform_bronze(spark, args.input_file, silver_path)
     else:
         # If no file is specified, process all files in data/raw
-        raw_dir = r"D:\Data engineer project\Intern_Bosch\data\raw"
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        workspace_dir = os.path.dirname(os.path.dirname(script_dir))
+        raw_dir = os.path.join(workspace_dir, "data", "raw")
         if not os.path.exists(raw_dir):
             logger.error(f"Raw data directory not found: {raw_dir}")
             sys.exit(1)

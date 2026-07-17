@@ -241,7 +241,9 @@ def main():
     # Resolve Paths
     silver_path = get_lakehouse_path("silver")
     gold_path = get_lakehouse_path("gold")
-    lookup_csv_path = r"D:\Data engineer project\Intern_Bosch\data\raw\taxi_zone_lookup.csv"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    workspace_dir = os.path.dirname(os.path.dirname(script_dir))
+    lookup_csv_path = os.path.join(workspace_dir, "data", "raw", "taxi_zone_lookup.csv")
     
     # Ensure Gold folder exists
     os.makedirs(gold_path, exist_ok=True)

@@ -12,7 +12,9 @@ def show_progress(block_num, block_size, total_size):
 
 def download_nyc_data():
     # Định nghĩa thư mục đích để lưu file Parquet thô
-    output_dir = r"D:\Data engineer project\Intern_Bosch\data\raw"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    workspace_dir = os.path.dirname(os.path.dirname(script_dir))
+    output_dir = os.path.join(workspace_dir, "data", "raw")
     os.makedirs(output_dir, exist_ok=True)
 
     # Cấu hình năm và tháng muốn tải

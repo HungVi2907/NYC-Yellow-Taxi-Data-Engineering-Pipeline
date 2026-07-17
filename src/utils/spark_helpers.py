@@ -3,12 +3,15 @@ import sys
 import yaml
 from pyspark.sql import SparkSession
 
+import platform
+
 # Programmatically set JAVA_HOME and HADOOP_HOME for Windows execution
-base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-os.environ['JAVA_HOME'] = r"C:\app\ASUS\product\26ai\dbhomeFree\jdk"
-hadoop_home = os.path.join(base_dir, "data", "hadoop")
-os.environ['HADOOP_HOME'] = hadoop_home
-os.environ['PATH'] = os.path.join(hadoop_home, "bin") + os.pathsep + os.environ.get('PATH', '')
+if platform.system() == "Windows":
+    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    os.environ['JAVA_HOME'] = r"C:\app\ASUS\product\26ai\dbhomeFree\jdk"
+    hadoop_home = os.path.join(base_dir, "data", "hadoop")
+    os.environ['HADOOP_HOME'] = hadoop_home
+    os.environ['PATH'] = os.path.join(hadoop_home, "bin") + os.pathsep + os.environ.get('PATH', '')
 
 # Ensure PySpark workers use the same python interpreter
 os.environ['PYSPARK_PYTHON'] = sys.executable

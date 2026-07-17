@@ -1,0 +1,174 @@
+[2026-07-16T09:45:00.548+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [queued]>
+[2026-07-16T09:45:00.555+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [queued]>
+[2026-07-16T09:45:00.556+0000] {taskinstance.py:2170} INFO - Starting attempt 3 of 5
+[2026-07-16T09:45:00.566+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): bronze_to_silver_transform> on 2026-06-01 00:00:00+00:00
+[2026-07-16T09:45:00.570+0000] {standard_task_runner.py:60} INFO - Started process 590 to run task
+[2026-07-16T09:45:00.572+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'nyc_taxi_medallion_pipeline', 'bronze_to_silver_transform', 'scheduled__2026-06-01T00:00:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/nyc_taxi_dag.py', '--cfg-path', '/tmp/tmpahia8xy1']
+[2026-07-16T09:45:00.574+0000] {standard_task_runner.py:88} INFO - Job 5: Subtask bronze_to_silver_transform
+[2026-07-16T09:45:00.615+0000] {task_command.py:423} INFO - Running <TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [running]> on host e1f1590800d9
+[2026-07-16T09:45:00.669+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='nyc_taxi_medallion_pipeline' AIRFLOW_CTX_TASK_ID='bronze_to_silver_transform' AIRFLOW_CTX_EXECUTION_DATE='2026-06-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-01T00:00:00+00:00'
+[2026-07-16T09:45:00.670+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-07-16T09:45:00.671+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '"python" "/opt/***/src/jobs/bronze_to_silver.py"']
+[2026-07-16T09:45:00.678+0000] {subprocess.py:86} INFO - Output:
+[2026-07-16T09:45:02.087+0000] {subprocess.py:93} INFO - :: loading settings :: url = jar:file:/home/***/.local/lib/python3.8/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+[2026-07-16T09:45:02.150+0000] {subprocess.py:93} INFO - Ivy Default Cache set to: /home/***/.ivy2/cache
+[2026-07-16T09:45:02.151+0000] {subprocess.py:93} INFO - The jars for the packages stored in: /home/***/.ivy2/jars
+[2026-07-16T09:45:02.153+0000] {subprocess.py:93} INFO - io.delta#delta-spark_2.12 added as a dependency
+[2026-07-16T09:45:02.154+0000] {subprocess.py:93} INFO - org.postgresql#postgresql added as a dependency
+[2026-07-16T09:45:02.154+0000] {subprocess.py:93} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-b88889b9-3a96-48f0-9a14-cee5faaa4ced;1.0
+[2026-07-16T09:45:02.155+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-07-16T09:45:02.650+0000] {subprocess.py:93} INFO - 	found io.delta#delta-spark_2.12;3.1.0 in central
+[2026-07-16T09:45:02.780+0000] {subprocess.py:93} INFO - 	found io.delta#delta-storage;3.1.0 in central
+[2026-07-16T09:45:02.828+0000] {subprocess.py:93} INFO - 	found org.antlr#antlr4-runtime;4.9.3 in central
+[2026-07-16T09:45:02.846+0000] {subprocess.py:93} INFO - 	found org.postgresql#postgresql;42.6.0 in central
+[2026-07-16T09:45:02.858+0000] {subprocess.py:93} INFO - 	found org.checkerframework#checker-qual;3.31.0 in central
+[2026-07-16T09:45:02.924+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/io/delta/delta-spark_2.12/3.1.0/delta-spark_2.12-3.1.0.jar ...
+[2026-07-16T09:45:03.371+0000] {subprocess.py:93} INFO - 	[SUCCESSFUL ] io.delta#delta-spark_2.12;3.1.0!delta-spark_2.12.jar (506ms)
+[2026-07-16T09:45:03.425+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/io/delta/delta-storage/3.1.0/delta-storage-3.1.0.jar ...
+[2026-07-16T09:45:03.479+0000] {subprocess.py:93} INFO - 	[SUCCESSFUL ] io.delta#delta-storage;3.1.0!delta-storage.jar (105ms)
+[2026-07-16T09:45:03.482+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 711ms :: artifacts dl 617ms
+[2026-07-16T09:45:03.483+0000] {subprocess.py:93} INFO - 	:: modules in use:
+[2026-07-16T09:45:03.484+0000] {subprocess.py:93} INFO - 	io.delta#delta-spark_2.12;3.1.0 from central in [default]
+[2026-07-16T09:45:03.484+0000] {subprocess.py:93} INFO - 	io.delta#delta-storage;3.1.0 from central in [default]
+[2026-07-16T09:45:03.484+0000] {subprocess.py:93} INFO - 	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+[2026-07-16T09:45:03.485+0000] {subprocess.py:93} INFO - 	org.checkerframework#checker-qual;3.31.0 from central in [default]
+[2026-07-16T09:45:03.485+0000] {subprocess.py:93} INFO - 	org.postgresql#postgresql;42.6.0 from central in [default]
+[2026-07-16T09:45:03.485+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-16T09:45:03.485+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
+[2026-07-16T09:45:03.486+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+[2026-07-16T09:45:03.486+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-16T09:45:03.486+0000] {subprocess.py:93} INFO - 	|      default     |   5   |   2   |   2   |   0   ||   5   |   2   |
+[2026-07-16T09:45:03.486+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
+[2026-07-16T09:45:03.487+0000] {subprocess.py:93} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-b88889b9-3a96-48f0-9a14-cee5faaa4ced
+[2026-07-16T09:45:03.487+0000] {subprocess.py:93} INFO - 	confs: [default]
+[2026-07-16T09:45:03.496+0000] {subprocess.py:93} INFO - 	2 artifacts copied, 3 already retrieved (5398kB/11ms)
+[2026-07-16T09:45:03.625+0000] {subprocess.py:93} INFO - 26/07/16 09:45:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-07-16T09:45:03.760+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
+[2026-07-16T09:45:03.760+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-07-16T09:45:04.869+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Found 24 raw files to process.
+[2026-07-16T09:45:04.870+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[1/24] Processing file: yellow_tripdata_2024-01.parquet
+[2026-07-16T09:45:04.870+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-01.parquet
+[2026-07-16T09:45:07.752+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 2964624
+[2026-07-16T09:45:08.219+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:45:10.591+0000] {subprocess.py:93} INFO - 26/07/16 09:45:10 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-07-16T09:45:23.376+0000] {subprocess.py:93} INFO - [Stage 7:=================>                                      (16 + 16) / 50][Stage 7:====================================================>    (46 + 4) / 50]                                                                                [Stage 11:==========================================>              (9 + 3) / 12][Stage 11:==============================================>         (10 + 2) / 12][Stage 11:===================================================>    (11 + 1) / 12]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6196087
+[2026-07-16T09:45:23.377+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[2/24] Processing file: yellow_tripdata_2024-02.parquet
+[2026-07-16T09:45:23.378+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-02.parquet
+[2026-07-16T09:45:23.632+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3007526
+[2026-07-16T09:45:23.804+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:45:31.472+0000] {subprocess.py:93} INFO - [Stage 30:===========================================>            (10 + 3) / 13][Stage 30:===============================================>        (11 + 2) / 13][Stage 30:===================================================>    (12 + 1) / 13]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6230483
+[2026-07-16T09:45:31.473+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[3/24] Processing file: yellow_tripdata_2024-03.parquet
+[2026-07-16T09:45:31.474+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-03.parquet
+[2026-07-16T09:45:31.644+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3582628
+[2026-07-16T09:45:31.803+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:45:39.156+0000] {subprocess.py:93} INFO - [Stage 49:=========================================>              (11 + 4) / 15][Stage 49:============================================>           (12 + 3) / 15][Stage 49:================================================>       (13 + 2) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6778825
+[2026-07-16T09:45:39.157+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[4/24] Processing file: yellow_tripdata_2024-04.parquet
+[2026-07-16T09:45:39.157+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-04.parquet
+[2026-07-16T09:45:39.324+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3514289
+[2026-07-16T09:45:39.487+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:45:46.728+0000] {subprocess.py:93} INFO - [Stage 68:=========================================>              (11 + 4) / 15][Stage 68:============================================>           (12 + 3) / 15][Stage 68:====================================================>   (14 + 1) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6752766
+[2026-07-16T09:45:46.729+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[5/24] Processing file: yellow_tripdata_2024-05.parquet
+[2026-07-16T09:45:46.730+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-05.parquet
+[2026-07-16T09:45:46.900+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3723833
+[2026-07-16T09:45:47.102+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:45:55.609+0000] {subprocess.py:93} INFO - [Stage 87:=========================================>              (11 + 4) / 15][Stage 87:============================================>           (12 + 3) / 15][Stage 87:====================================================>   (14 + 1) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6953455
+[2026-07-16T09:45:55.615+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[6/24] Processing file: yellow_tripdata_2024-06.parquet
+[2026-07-16T09:45:55.616+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-06.parquet
+[2026-07-16T09:45:55.776+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3539193
+[2026-07-16T09:45:55.968+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:46:03.421+0000] {subprocess.py:93} INFO - [Stage 106:========================================>              (11 + 4) / 15][Stage 106:============================================>          (12 + 3) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6765764
+[2026-07-16T09:46:03.422+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[7/24] Processing file: yellow_tripdata_2024-07.parquet
+[2026-07-16T09:46:03.422+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-07.parquet
+[2026-07-16T09:46:03.580+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3076903
+[2026-07-16T09:46:03.710+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:46:10.743+0000] {subprocess.py:93} INFO - [Stage 125:==========================================>            (10 + 3) / 13][Stage 125:==============================================>        (11 + 2) / 13]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6306736
+[2026-07-16T09:46:10.743+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[8/24] Processing file: yellow_tripdata_2024-08.parquet
+[2026-07-16T09:46:10.744+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-08.parquet
+[2026-07-16T09:46:10.892+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 2979183
+[2026-07-16T09:46:11.006+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:46:17.768+0000] {subprocess.py:93} INFO - [Stage 144:==========================================>            (10 + 3) / 13][Stage 144:==============================================>        (11 + 2) / 13]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6197066
+[2026-07-16T09:46:17.768+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[9/24] Processing file: yellow_tripdata_2024-09.parquet
+[2026-07-16T09:46:17.769+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-09.parquet
+[2026-07-16T09:46:17.913+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3633030
+[2026-07-16T09:46:18.040+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:46:25.652+0000] {subprocess.py:93} INFO - [Stage 163:========================================>              (11 + 4) / 15][Stage 163:============================================>          (12 + 3) / 15][Stage 163:===============================================>       (13 + 2) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6824445
+[2026-07-16T09:46:25.653+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[10/24] Processing file: yellow_tripdata_2024-10.parquet
+[2026-07-16T09:46:25.654+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-10.parquet
+[2026-07-16T09:46:25.799+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3833771
+[2026-07-16T09:46:25.910+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:46:35.644+0000] {subprocess.py:93} INFO - [Stage 182:=========================================>             (12 + 4) / 16][Stage 182:============================================>          (13 + 3) / 16][Stage 182:================================================>      (14 + 2) / 16]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 7019589
+[2026-07-16T09:46:35.645+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[11/24] Processing file: yellow_tripdata_2024-11.parquet
+[2026-07-16T09:46:35.645+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-11.parquet
+[2026-07-16T09:46:35.806+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3646369
+[2026-07-16T09:46:35.932+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:46:44.597+0000] {subprocess.py:93} INFO - [Stage 214:========================================>              (11 + 4) / 15][Stage 214:============================================>          (12 + 3) / 15][Stage 214:===================================================>   (14 + 1) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 6844999
+[2026-07-16T09:46:44.598+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[12/24] Processing file: yellow_tripdata_2024-12.parquet
+[2026-07-16T09:46:44.599+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-12.parquet
+[2026-07-16T09:46:44.740+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3668371
+[2026-07-16T09:46:44.884+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:46:53.058+0000] {subprocess.py:93} INFO - [Stage 233:========================================>              (11 + 4) / 15][Stage 233:============================================>          (12 + 3) / 15][Stage 233:===============================================>       (13 + 2) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 3527277
+[2026-07-16T09:46:53.059+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[13/24] Processing file: yellow_tripdata_2025-01.parquet
+[2026-07-16T09:46:53.060+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-01.parquet
+[2026-07-16T09:46:53.213+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3475226
+[2026-07-16T09:46:53.346+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:47:01.547+0000] {subprocess.py:93} INFO - [Stage 252:========================================>              (11 + 4) / 15][Stage 252:============================================>          (12 + 3) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 3324416
+[2026-07-16T09:47:01.547+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[14/24] Processing file: yellow_tripdata_2025-02.parquet
+[2026-07-16T09:47:01.548+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-02.parquet
+[2026-07-16T09:47:01.705+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3577543
+[2026-07-16T09:47:01.835+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:47:10.402+0000] {subprocess.py:93} INFO - [Stage 271:========================================>              (11 + 4) / 15][Stage 271:============================================>          (12 + 3) / 15][Stage 271:===================================================>   (14 + 1) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 3422039
+[2026-07-16T09:47:10.403+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[15/24] Processing file: yellow_tripdata_2025-03.parquet
+[2026-07-16T09:47:10.404+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-03.parquet
+[2026-07-16T09:47:10.557+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 4145257
+[2026-07-16T09:47:10.689+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:47:19.585+0000] {subprocess.py:93} INFO - [Stage 290:=========================================>             (12 + 4) / 16][Stage 290:============================================>          (13 + 3) / 16][Stage 290:===================================================>   (15 + 1) / 16]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 3956298
+[2026-07-16T09:47:19.587+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[16/24] Processing file: yellow_tripdata_2025-04.parquet
+[2026-07-16T09:47:19.588+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-04.parquet
+[2026-07-16T09:47:19.731+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3970553
+[2026-07-16T09:47:19.851+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:47:28.470+0000] {subprocess.py:93} INFO - [Stage 309:=========================================>             (12 + 4) / 16][Stage 309:============================================>          (13 + 3) / 16][Stage 309:================================================>      (14 + 2) / 16][Stage 309:===================================================>   (15 + 1) / 16]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 3777533
+[2026-07-16T09:47:28.470+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[17/24] Processing file: yellow_tripdata_2025-05.parquet
+[2026-07-16T09:47:28.471+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-05.parquet
+[2026-07-16T09:47:28.613+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 4591845
+[2026-07-16T09:47:28.739+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:47:37.436+0000] {subprocess.py:93} INFO - [Stage 328:=====================================>                 (11 + 5) / 16][Stage 328:=========================================>             (12 + 4) / 16][Stage 328:============================================>          (13 + 3) / 16]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 4285690
+[2026-07-16T09:47:37.437+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[18/24] Processing file: yellow_tripdata_2025-06.parquet
+[2026-07-16T09:47:37.437+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-06.parquet
+[2026-07-16T09:47:37.569+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 4322960
+[2026-07-16T09:47:37.674+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:47:47.633+0000] {subprocess.py:93} INFO - [Stage 347:=====================================>                 (11 + 5) / 16][Stage 347:=========================================>             (12 + 4) / 16][Stage 347:============================================>          (13 + 3) / 16][Stage 347:================================================>      (14 + 2) / 16]                                                                                [Stage 353:==============================>                       (28 + 16) / 50][Stage 353:==========================================>           (39 + 11) / 50]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 4052451
+[2026-07-16T09:47:47.634+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[19/24] Processing file: yellow_tripdata_2025-07.parquet
+[2026-07-16T09:47:47.639+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-07.parquet
+[2026-07-16T09:47:47.770+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3898963
+[2026-07-16T09:47:47.898+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:47:56.260+0000] {subprocess.py:93} INFO - [Stage 366:=========================================>             (12 + 4) / 16][Stage 366:============================================>          (13 + 3) / 16][Stage 366:===================================================>   (15 + 1) / 16]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 3649143
+[2026-07-16T09:47:56.261+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[20/24] Processing file: yellow_tripdata_2025-08.parquet
+[2026-07-16T09:47:56.262+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-08.parquet
+[2026-07-16T09:47:56.396+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3574091
+[2026-07-16T09:47:56.496+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:48:05.820+0000] {subprocess.py:93} INFO - [Stage 385:========================================>              (11 + 4) / 15][Stage 385:============================================>          (12 + 3) / 15][Stage 385:===================================================>   (14 + 1) / 15]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 3340553
+[2026-07-16T09:48:05.820+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[21/24] Processing file: yellow_tripdata_2025-09.parquet
+[2026-07-16T09:48:05.821+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-09.parquet
+[2026-07-16T09:48:05.985+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 4251015
+[2026-07-16T09:48:06.100+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:48:22.610+0000] {subprocess.py:93} INFO - [Stage 417:=====================================>                 (11 + 5) / 16][Stage 417:=========================================>             (12 + 4) / 16][Stage 417:===================================================>   (15 + 1) / 16]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 3997508
+[2026-07-16T09:48:22.613+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[22/24] Processing file: yellow_tripdata_2025-10.parquet
+[2026-07-16T09:48:22.614+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-10.parquet
+[2026-07-16T09:48:22.752+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 4428699
+[2026-07-16T09:48:22.868+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:48:32.805+0000] {subprocess.py:93} INFO - [Stage 436:=====================================>                 (11 + 5) / 16][Stage 436:=========================================>             (12 + 4) / 16][Stage 436:===================================================>   (15 + 1) / 16]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 4137294
+[2026-07-16T09:48:32.805+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[23/24] Processing file: yellow_tripdata_2025-11.parquet
+[2026-07-16T09:48:32.806+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-11.parquet
+[2026-07-16T09:48:32.958+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 4181444
+[2026-07-16T09:48:33.068+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:48:42.066+0000] {subprocess.py:93} INFO - [Stage 455:=========================================>             (12 + 4) / 16][Stage 455:============================================>          (13 + 3) / 16][Stage 455:================================================>      (14 + 2) / 16]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 3894193
+[2026-07-16T09:48:42.067+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[24/24] Processing file: yellow_tripdata_2025-12.parquet
+[2026-07-16T09:48:42.067+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-12.parquet
+[2026-07-16T09:48:42.214+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 4305006
+[2026-07-16T09:48:42.362+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
+[2026-07-16T09:48:51.934+0000] {subprocess.py:93} INFO - [Stage 474:=====================================>                 (11 + 5) / 16][Stage 474:=========================================>             (12 + 4) / 16][Stage 474:============================================>          (13 + 3) / 16][Stage 474:===================================================>   (15 + 1) / 16]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 4051183
+[2026-07-16T09:48:52.141+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Bronze to Silver pipeline completed successfully.
+[2026-07-16T09:48:52.549+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-07-16T09:48:52.570+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=nyc_taxi_medallion_pipeline, task_id=bronze_to_silver_transform, execution_date=20260601T000000, start_date=20260716T094500, end_date=20260716T094852
+[2026-07-16T09:48:52.607+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-07-16T09:48:52.621+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

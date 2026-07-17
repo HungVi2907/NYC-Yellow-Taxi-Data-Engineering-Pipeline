@@ -1,0 +1,222 @@
+[2026-07-16T09:34:00.488+0000] {processor.py:161} INFO - Started process (PID=175) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:34:00.490+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:34:00.491+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:34:00.491+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:34:00.546+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:34:00.577+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:34:00.577+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:34:00.603+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:34:00.602+0000] {dag.py:3823} INFO - Setting next_dagrun for nyc_taxi_medallion_pipeline to 2026-06-01 00:00:00+00:00, run_after=2026-07-01 00:00:00+00:00
+[2026-07-16T09:34:00.622+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.139 seconds
+[2026-07-16T09:34:30.715+0000] {processor.py:161} INFO - Started process (PID=180) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:34:30.716+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:34:30.717+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:34:30.717+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:34:30.735+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:34:30.952+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:34:30.952+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:34:30.973+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:34:30.973+0000] {dag.py:3823} INFO - Setting next_dagrun for nyc_taxi_medallion_pipeline to 2026-06-01 00:00:00+00:00, run_after=2026-07-01 00:00:00+00:00
+[2026-07-16T09:34:30.991+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.280 seconds
+[2026-07-16T09:35:01.137+0000] {processor.py:161} INFO - Started process (PID=185) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:35:01.138+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:35:01.139+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:35:01.139+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:35:01.169+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:35:01.213+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:35:01.212+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:35:01.238+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:35:01.237+0000] {dag.py:3823} INFO - Setting next_dagrun for nyc_taxi_medallion_pipeline to 2026-06-01 00:00:00+00:00, run_after=2026-07-01 00:00:00+00:00
+[2026-07-16T09:35:01.259+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.126 seconds
+[2026-07-16T09:35:31.402+0000] {processor.py:161} INFO - Started process (PID=190) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:35:31.403+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:35:31.404+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:35:31.404+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:35:31.423+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:35:31.445+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:35:31.444+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:35:31.460+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:35:31.460+0000] {dag.py:3823} INFO - Setting next_dagrun for nyc_taxi_medallion_pipeline to 2026-06-01 00:00:00+00:00, run_after=2026-07-01 00:00:00+00:00
+[2026-07-16T09:35:31.476+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.077 seconds
+[2026-07-16T09:36:01.568+0000] {processor.py:161} INFO - Started process (PID=195) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:36:01.569+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:36:01.570+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:36:01.570+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:36:01.591+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:36:01.628+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:36:01.627+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:36:01.664+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:36:01.664+0000] {dag.py:3823} INFO - Setting next_dagrun for nyc_taxi_medallion_pipeline to 2026-06-01 00:00:00+00:00, run_after=2026-07-01 00:00:00+00:00
+[2026-07-16T09:36:01.690+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.126 seconds
+[2026-07-16T09:36:31.787+0000] {processor.py:161} INFO - Started process (PID=200) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:36:31.788+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:36:31.789+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:36:31.789+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:36:31.809+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:36:31.838+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:36:31.838+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:36:31.869+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:36:31.869+0000] {dag.py:3823} INFO - Setting next_dagrun for nyc_taxi_medallion_pipeline to 2026-06-01 00:00:00+00:00, run_after=2026-07-01 00:00:00+00:00
+[2026-07-16T09:36:31.887+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.103 seconds
+[2026-07-16T09:37:02.005+0000] {processor.py:161} INFO - Started process (PID=208) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:37:02.006+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:37:02.008+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:37:02.007+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:37:02.042+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:37:02.073+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:37:02.073+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:37:02.119+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.123 seconds
+[2026-07-16T09:37:32.208+0000] {processor.py:161} INFO - Started process (PID=213) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:37:32.210+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:37:32.213+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:37:32.212+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:37:32.259+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:37:32.326+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:37:32.325+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:37:32.408+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.211 seconds
+[2026-07-16T09:38:02.565+0000] {processor.py:161} INFO - Started process (PID=249) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:38:02.566+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:38:02.567+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:38:02.567+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:38:02.587+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:38:02.614+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:38:02.614+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:38:02.654+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.093 seconds
+[2026-07-16T09:38:32.732+0000] {processor.py:161} INFO - Started process (PID=254) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:38:32.733+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:38:32.734+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:38:32.734+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:38:32.758+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:38:32.783+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:38:32.783+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:38:32.815+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.087 seconds
+[2026-07-16T09:39:03.016+0000] {processor.py:161} INFO - Started process (PID=259) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:39:03.017+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:39:03.018+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:39:03.018+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:39:03.042+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:39:03.073+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:39:03.073+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:39:03.105+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.092 seconds
+[2026-07-16T09:39:33.191+0000] {processor.py:161} INFO - Started process (PID=264) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:39:33.192+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:39:33.193+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:39:33.192+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:39:33.210+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:39:33.232+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:39:33.232+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:39:33.264+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.075 seconds
+[2026-07-16T09:40:03.430+0000] {processor.py:161} INFO - Started process (PID=269) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:40:03.431+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:40:03.431+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:40:03.431+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:40:03.448+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:40:03.468+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:40:03.467+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:40:03.500+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.073 seconds
+[2026-07-16T09:40:33.592+0000] {processor.py:161} INFO - Started process (PID=274) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:40:33.593+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:40:33.594+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:40:33.593+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:40:33.612+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:40:33.635+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:40:33.635+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:40:33.667+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.078 seconds
+[2026-07-16T09:41:03.797+0000] {processor.py:161} INFO - Started process (PID=279) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:41:03.797+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:41:03.798+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:41:03.798+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:41:03.815+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:41:03.838+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:41:03.838+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:41:03.872+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.078 seconds
+[2026-07-16T09:41:33.961+0000] {processor.py:161} INFO - Started process (PID=284) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:41:33.962+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:41:33.963+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:41:33.963+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:41:33.984+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:41:34.004+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:41:34.004+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:41:34.037+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.080 seconds
+[2026-07-16T09:42:04.181+0000] {processor.py:161} INFO - Started process (PID=289) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:42:04.182+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:42:04.183+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:42:04.182+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:42:04.202+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:42:04.225+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:42:04.224+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:42:04.259+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.081 seconds
+[2026-07-16T09:42:34.329+0000] {processor.py:161} INFO - Started process (PID=564) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:42:34.329+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:42:34.330+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:42:34.330+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:42:34.346+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:42:34.365+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:42:34.365+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:42:34.393+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.067 seconds
+[2026-07-16T09:43:04.540+0000] {processor.py:161} INFO - Started process (PID=569) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:43:04.541+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:43:04.542+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:43:04.542+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:43:04.564+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:43:04.586+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:43:04.585+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:43:04.622+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.084 seconds
+[2026-07-16T09:43:34.684+0000] {processor.py:161} INFO - Started process (PID=574) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:43:34.685+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:43:34.686+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:43:34.685+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:43:34.702+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:43:34.728+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:43:34.727+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:43:34.758+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.077 seconds
+[2026-07-16T09:44:04.952+0000] {processor.py:161} INFO - Started process (PID=579) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:44:04.953+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:44:04.954+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:44:04.953+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:44:04.973+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:44:04.995+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:44:04.995+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:44:05.032+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.083 seconds
+[2026-07-16T09:44:35.116+0000] {processor.py:161} INFO - Started process (PID=584) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:44:35.117+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:44:35.118+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:44:35.118+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:44:35.133+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:44:35.153+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:44:35.153+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:44:35.185+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.072 seconds
+[2026-07-16T09:45:05.338+0000] {processor.py:161} INFO - Started process (PID=775) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:45:05.339+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:45:05.340+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:45:05.340+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:45:05.367+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:45:05.394+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:45:05.394+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:45:05.445+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.111 seconds
+[2026-07-16T09:45:35.539+0000] {processor.py:161} INFO - Started process (PID=1192) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:45:35.541+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:45:35.543+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:45:35.542+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:45:35.585+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:45:35.643+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:45:35.643+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:45:35.773+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.240 seconds
+[2026-07-16T09:46:05.849+0000] {processor.py:161} INFO - Started process (PID=1470) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:46:05.851+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:46:05.852+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:46:05.852+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:46:05.878+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:46:05.904+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:46:05.904+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:46:05.943+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.098 seconds
+[2026-07-16T09:46:36.041+0000] {processor.py:161} INFO - Started process (PID=1751) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:46:36.043+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:46:36.044+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:46:36.044+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:46:36.065+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:46:36.085+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:46:36.085+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:46:36.118+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.080 seconds
+[2026-07-16T09:47:06.333+0000] {processor.py:161} INFO - Started process (PID=1995) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:47:06.334+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:47:06.336+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:47:06.335+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:47:06.364+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:47:06.490+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:47:06.490+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:47:06.530+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.200 seconds
+[2026-07-16T09:47:36.694+0000] {processor.py:161} INFO - Started process (PID=2261) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:47:36.695+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:47:36.696+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:47:36.696+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:47:36.715+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:47:36.733+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:47:36.733+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:47:36.759+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.068 seconds
+[2026-07-16T09:48:06.908+0000] {processor.py:161} INFO - Started process (PID=2490) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:48:06.911+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:48:06.914+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:48:06.913+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:48:06.937+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:48:06.968+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:48:06.968+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:48:07.007+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.104 seconds
+[2026-07-16T09:48:37.232+0000] {processor.py:161} INFO - Started process (PID=2678) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:48:37.233+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:48:37.234+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:48:37.233+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:48:37.256+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:48:37.278+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:48:37.278+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:48:37.321+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.091 seconds
+[2026-07-16T09:49:07.549+0000] {processor.py:161} INFO - Started process (PID=3185) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:49:07.550+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:49:07.553+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:49:07.552+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:49:07.603+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:49:07.638+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:49:07.637+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:49:07.705+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.161 seconds
+[2026-07-16T09:49:37.746+0000] {processor.py:161} INFO - Started process (PID=4043) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:49:37.747+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:49:37.748+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:49:37.748+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:49:37.776+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:49:37.827+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:49:37.827+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:49:37.901+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.158 seconds
+[2026-07-16T09:50:08.069+0000] {processor.py:161} INFO - Started process (PID=4589) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:50:08.070+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:50:08.071+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:50:08.071+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:50:08.102+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:50:08.131+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:50:08.130+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:50:08.198+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.132 seconds
+[2026-07-16T09:50:38.264+0000] {processor.py:161} INFO - Started process (PID=4902) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:50:38.266+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:50:38.267+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:50:38.267+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:50:38.297+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:50:38.335+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:50:38.334+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:50:38.380+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.120 seconds
+[2026-07-16T09:51:08.558+0000] {processor.py:161} INFO - Started process (PID=5130) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:51:08.559+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:51:08.560+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:51:08.560+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:51:08.586+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:51:08.613+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:51:08.612+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:51:08.671+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.116 seconds
+[2026-07-16T09:51:38.763+0000] {processor.py:161} INFO - Started process (PID=5366) to work on /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:51:38.766+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/nyc_taxi_dag.py for tasks to queue
+[2026-07-16T09:51:38.768+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:51:38.767+0000] {dagbag.py:538} INFO - Filling up the DagBag from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:51:38.805+0000] {processor.py:840} INFO - DAG(s) 'nyc_taxi_medallion_pipeline' retrieved from /opt/airflow/dags/nyc_taxi_dag.py
+[2026-07-16T09:51:38.868+0000] {logging_mixin.py:188} INFO - [2026-07-16T09:51:38.867+0000] {dag.py:3036} INFO - Sync 1 DAGs
+[2026-07-16T09:51:38.936+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/nyc_taxi_dag.py took 0.178 seconds

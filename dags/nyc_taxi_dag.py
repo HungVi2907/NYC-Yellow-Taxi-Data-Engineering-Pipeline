@@ -3,9 +3,9 @@ from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.bash import BashOperator
 
-# Resolve absolute path to the workspace root
-WORKSPACE_ROOT = r"D:\Data engineer project\Intern_Bosch"
-PYTHON_EXECUTABLE = os.path.join(WORKSPACE_ROOT, ".venv", "Scripts", "python")
+# Resolve path inside the Docker container
+WORKSPACE_ROOT = "/opt/airflow"
+PYTHON_EXECUTABLE = "python"
 
 # Define default arguments for the DAG
 default_args = {
