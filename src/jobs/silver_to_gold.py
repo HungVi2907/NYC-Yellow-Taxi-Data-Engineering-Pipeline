@@ -92,12 +92,17 @@ def create_geospatial_dimensions(spark, lookup_csv_path, gold_path):
     df_lookup = spark.read.option("header", "true").csv(lookup_csv_path)
     
     # Clean lookup columns
-    df_lookup_cleaned = df_lookup \
-        .withColumnRenamed("LocationID", "location_id") \
-        .withColumnRenamed("Borough", "borough") \
-        .withColumnRenamed("Zone", "zone") \
+    # NOTE: Normalize column names to lowercase first to handle potential CSV header casing variations
+    lowercase_cols = [col.lower() for col in df_lookup.columns]
+    df_lookup_normalized = df_lookup.toDF(*lowercase_cols)
+
+    df_lookup_cleaned = df_lookup_normalized \
+        .withColumnRenamed("locationid", "location_id") \
+        .withColumnRenamed("borough", "borough") \
+        .withColumnRenamed("zone", "zone") \
         .withColumnRenamed("service_zone", "service_zone") \
-        .withColumn("location_id", F.col("location_id").cast(IntegerType()))
+        .withColumn("location_id", F.col("location_id").cast(IntegerType())) \
+        .filter(F.col("location_id").isNotNull())
         
     # 1. Create dim_boroughs (unique Borough list sorted alphabetically with auto ID)
     df_boroughs_raw = df_lookup_cleaned.select("borough").distinct().filter(F.col("borough").isNotNull())

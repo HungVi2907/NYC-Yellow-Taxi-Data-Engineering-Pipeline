@@ -14,6 +14,19 @@ from src.utils.spark_helpers import get_spark_session, get_lakehouse_path
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("BronzeToSilver")
 
+def is_valid_parquet(file_path):
+    """Kiểm tra xem tệp có đúng định dạng Parquet hợp lệ hay không."""
+    if not os.path.exists(file_path) or os.path.getsize(file_path) < 12:
+        return False
+    try:
+        with open(file_path, "rb") as f:
+            header = f.read(4)
+            f.seek(-4, os.SEEK_END)
+            footer = f.read(4)
+        return header == b"PAR1" and footer == b"PAR1"
+    except Exception:
+        return False
+
 def clean_and_transform_bronze(spark, input_path, silver_path):
     """
     Reads raw parquet file from input_path, performs data cleaning, 
@@ -27,7 +40,8 @@ def clean_and_transform_bronze(spark, input_path, silver_path):
     logger.info(f"Total raw records read: {df_raw.count()}")
     
     # 1. Clean column names (strip, lowercase, replace spaces/dots with underscores)
-    cleaned_cols = [col.strip().replace(".", "_").replace(" ", "_") for col in df_raw.columns]
+    # NOTE: .lower() is critical — raw NYC Parquet files use mixed case (e.g. VendorID, PULocationID)
+    cleaned_cols = [col.strip().lower().replace(".", "_").replace(" ", "_") for col in df_raw.columns]
     df_cleaned = df_raw.toDF(*cleaned_cols)
     
     # 2. Cast data types to ensure schema consistency
@@ -56,12 +70,15 @@ def clean_and_transform_bronze(spark, input_path, silver_path):
     # - total_amount must be greater than 0
     # - pickup and dropoff datetimes must not be null
     # - dropoff datetime must be strictly after pickup datetime
+    # - pickup datetime must be within a sane range (guards against corrupted records with year 2001 or 2088)
     df_filtered = df_casted.filter(
-        (F.col("trip_distance") > 0.0) & 
-        (F.col("total_amount") > 0.0) & 
-        (F.col("tpep_pickup_datetime").isNotNull()) & 
-        (F.col("tpep_dropoff_datetime").isNotNull()) & 
-        (F.col("tpep_dropoff_datetime") > F.col("tpep_pickup_datetime"))
+        (F.col("trip_distance") > 0.0) &
+        (F.col("total_amount") > 0.0) &
+        (F.col("tpep_pickup_datetime").isNotNull()) &
+        (F.col("tpep_dropoff_datetime").isNotNull()) &
+        (F.col("tpep_dropoff_datetime") > F.col("tpep_pickup_datetime")) &
+        (F.col("tpep_pickup_datetime") >= F.lit("2023-01-01").cast(TimestampType())) &
+        (F.col("tpep_pickup_datetime") <= F.lit("2026-12-31").cast(TimestampType()))
     )
     
     # 4. Calculate derived columns
@@ -134,8 +151,18 @@ def main():
         
         # Process each file
         for idx, file_path in enumerate(parquet_files):
-            logger.info(f"[{idx+1}/{len(parquet_files)}] Processing file: {os.path.basename(file_path)}")
-            clean_and_transform_bronze(spark, file_path, silver_path)
+            file_name = os.path.basename(file_path)
+            logger.info(f"[{idx+1}/{len(parquet_files)}] Processing file: {file_name}")
+            
+            if not is_valid_parquet(file_path):
+                logger.warning(f"[BỎ QUA] Tệp {file_name} không hợp lệ hoặc bị hỏng (thiếu Parquet Magic Bytes). Tệp này sẽ bị bỏ qua!")
+                continue
+
+            try:
+                clean_and_transform_bronze(spark, file_path, silver_path)
+            except Exception as e:
+                logger.error(f"Lỗi khi xử lý file {file_name}: {e}")
+                continue
             
         # Log total records in Silver layer once after all files are processed
         if os.path.exists(silver_path):
