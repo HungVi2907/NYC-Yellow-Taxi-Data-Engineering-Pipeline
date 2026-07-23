@@ -19,3 +19,16 @@ __pycache__/
 # VS Code workspace settings
 .vscode/
 .history/
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

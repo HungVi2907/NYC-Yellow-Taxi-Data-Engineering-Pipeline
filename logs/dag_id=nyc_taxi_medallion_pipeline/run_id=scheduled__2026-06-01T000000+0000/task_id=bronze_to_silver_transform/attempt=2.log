@@ -1,463 +1,0 @@
-[2026-07-16T09:42:14.187+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [queued]>
-[2026-07-16T09:42:14.194+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [queued]>
-[2026-07-16T09:42:14.195+0000] {taskinstance.py:2170} INFO - Starting attempt 2 of 4
-[2026-07-16T09:42:14.206+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): bronze_to_silver_transform> on 2026-06-01 00:00:00+00:00
-[2026-07-16T09:42:14.209+0000] {standard_task_runner.py:60} INFO - Started process 295 to run task
-[2026-07-16T09:42:14.213+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'nyc_taxi_medallion_pipeline', 'bronze_to_silver_transform', 'scheduled__2026-06-01T00:00:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/nyc_taxi_dag.py', '--cfg-path', '/tmp/tmpmg9q0q7j']
-[2026-07-16T09:42:14.215+0000] {standard_task_runner.py:88} INFO - Job 4: Subtask bronze_to_silver_transform
-[2026-07-16T09:42:14.255+0000] {task_command.py:423} INFO - Running <TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [running]> on host e1f1590800d9
-[2026-07-16T09:42:14.308+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='nyc_taxi_medallion_pipeline' AIRFLOW_CTX_TASK_ID='bronze_to_silver_transform' AIRFLOW_CTX_EXECUTION_DATE='2026-06-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-01T00:00:00+00:00'
-[2026-07-16T09:42:14.309+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
-[2026-07-16T09:42:14.310+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '"python" "/opt/***/src/jobs/bronze_to_silver.py"']
-[2026-07-16T09:42:14.317+0000] {subprocess.py:86} INFO - Output:
-[2026-07-16T09:42:15.746+0000] {subprocess.py:93} INFO - :: loading settings :: url = jar:file:/home/***/.local/lib/python3.8/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
-[2026-07-16T09:42:15.821+0000] {subprocess.py:93} INFO - Ivy Default Cache set to: /home/***/.ivy2/cache
-[2026-07-16T09:42:15.822+0000] {subprocess.py:93} INFO - The jars for the packages stored in: /home/***/.ivy2/jars
-[2026-07-16T09:42:15.828+0000] {subprocess.py:93} INFO - io.delta#delta-core_2.12 added as a dependency
-[2026-07-16T09:42:15.829+0000] {subprocess.py:93} INFO - org.postgresql#postgresql added as a dependency
-[2026-07-16T09:42:15.830+0000] {subprocess.py:93} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-d5f41c4d-bc23-4041-8292-97722694f1eb;1.0
-[2026-07-16T09:42:15.830+0000] {subprocess.py:93} INFO - 	confs: [default]
-[2026-07-16T09:42:16.447+0000] {subprocess.py:93} INFO - 	found io.delta#delta-core_2.12;2.4.0 in central
-[2026-07-16T09:42:16.574+0000] {subprocess.py:93} INFO - 	found io.delta#delta-storage;2.4.0 in central
-[2026-07-16T09:42:18.505+0000] {subprocess.py:93} INFO - 	found org.antlr#antlr4-runtime;4.9.3 in central
-[2026-07-16T09:42:18.627+0000] {subprocess.py:93} INFO - 	found org.postgresql#postgresql;42.6.0 in central
-[2026-07-16T09:42:18.743+0000] {subprocess.py:93} INFO - 	found org.checkerframework#checker-qual;3.31.0 in central
-[2026-07-16T09:42:18.801+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/io/delta/delta-core_2.12/2.4.0/delta-core_2.12-2.4.0.jar ...
-[2026-07-16T09:42:19.206+0000] {subprocess.py:93} INFO - 	[SUCCESSFUL ] io.delta#delta-core_2.12;2.4.0!delta-core_2.12.jar (457ms)
-[2026-07-16T09:42:19.257+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/org/postgresql/postgresql/42.6.0/postgresql-42.6.0.jar ...
-[2026-07-16T09:42:19.377+0000] {subprocess.py:93} INFO - 	[SUCCESSFUL ] org.postgresql#postgresql;42.6.0!postgresql.jar (169ms)
-[2026-07-16T09:42:19.434+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/io/delta/delta-storage/2.4.0/delta-storage-2.4.0.jar ...
-[2026-07-16T09:42:19.486+0000] {subprocess.py:93} INFO - 	[SUCCESSFUL ] io.delta#delta-storage;2.4.0!delta-storage.jar (106ms)
-[2026-07-16T09:42:19.545+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/org/antlr/antlr4-runtime/4.9.3/antlr4-runtime-4.9.3.jar ...
-[2026-07-16T09:42:19.614+0000] {subprocess.py:93} INFO - 	[SUCCESSFUL ] org.antlr#antlr4-runtime;4.9.3!antlr4-runtime.jar (126ms)
-[2026-07-16T09:42:19.668+0000] {subprocess.py:93} INFO - downloading https://repo1.maven.org/maven2/org/checkerframework/checker-qual/3.31.0/checker-qual-3.31.0.jar ...
-[2026-07-16T09:42:19.742+0000] {subprocess.py:93} INFO - 	[SUCCESSFUL ] org.checkerframework#checker-qual;3.31.0!checker-qual.jar (126ms)
-[2026-07-16T09:42:19.742+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 2919ms :: artifacts dl 994ms
-[2026-07-16T09:42:19.743+0000] {subprocess.py:93} INFO - 	:: modules in use:
-[2026-07-16T09:42:19.743+0000] {subprocess.py:93} INFO - 	io.delta#delta-core_2.12;2.4.0 from central in [default]
-[2026-07-16T09:42:19.743+0000] {subprocess.py:93} INFO - 	io.delta#delta-storage;2.4.0 from central in [default]
-[2026-07-16T09:42:19.744+0000] {subprocess.py:93} INFO - 	org.antlr#antlr4-runtime;4.9.3 from central in [default]
-[2026-07-16T09:42:19.744+0000] {subprocess.py:93} INFO - 	org.checkerframework#checker-qual;3.31.0 from central in [default]
-[2026-07-16T09:42:19.745+0000] {subprocess.py:93} INFO - 	org.postgresql#postgresql;42.6.0 from central in [default]
-[2026-07-16T09:42:19.745+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
-[2026-07-16T09:42:19.745+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
-[2026-07-16T09:42:19.746+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-[2026-07-16T09:42:19.746+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
-[2026-07-16T09:42:19.747+0000] {subprocess.py:93} INFO - 	|      default     |   5   |   5   |   5   |   0   ||   5   |   5   |
-[2026-07-16T09:42:19.747+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
-[2026-07-16T09:42:19.747+0000] {subprocess.py:93} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-d5f41c4d-bc23-4041-8292-97722694f1eb
-[2026-07-16T09:42:19.747+0000] {subprocess.py:93} INFO - 	confs: [default]
-[2026-07-16T09:42:19.758+0000] {subprocess.py:93} INFO - 	5 artifacts copied, 0 already retrieved (5812kB/13ms)
-[2026-07-16T09:42:19.897+0000] {subprocess.py:93} INFO - 26/07/16 09:42:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-[2026-07-16T09:42:20.027+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
-[2026-07-16T09:42:20.028+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-[2026-07-16T09:42:21.141+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Found 24 raw files to process.
-[2026-07-16T09:42:21.141+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[1/24] Processing file: yellow_tripdata_2024-01.parquet
-[2026-07-16T09:42:21.142+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2024-01.parquet
-[2026-07-16T09:42:23.702+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 2964624
-[2026-07-16T09:42:24.081+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
-[2026-07-16T09:42:25.514+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
-[2026-07-16T09:42:25.515+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/bronze_to_silver.py", line 142, in <module>
-[2026-07-16T09:42:25.515+0000] {subprocess.py:93} INFO -     main()
-[2026-07-16T09:42:25.516+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/bronze_to_silver.py", line 136, in main
-[2026-07-16T09:42:25.516+0000] {subprocess.py:93} INFO -     clean_and_transform_bronze(spark, file_path, silver_path)
-[2026-07-16T09:42:25.516+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/bronze_to_silver.py", line 85, in clean_and_transform_bronze
-[2026-07-16T09:42:25.517+0000] {subprocess.py:93} INFO -     df_transformed.write \
-[2026-07-16T09:42:25.517+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pyspark/sql/readwriter.py", line 1463, in save
-[2026-07-16T09:42:25.518+0000] {subprocess.py:93} INFO -     self._jwrite.save(path)
-[2026-07-16T09:42:25.518+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1362, in __call__
-[2026-07-16T09:42:25.519+0000] {subprocess.py:93} INFO -     return_value = get_return_value(
-[2026-07-16T09:42:25.519+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pyspark/errors/exceptions/captured.py", line 179, in deco
-[2026-07-16T09:42:25.519+0000] {subprocess.py:93} INFO -     return f(*a, **kw)
-[2026-07-16T09:42:25.520+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/protocol.py", line 327, in get_return_value
-[2026-07-16T09:42:25.520+0000] {subprocess.py:93} INFO -     raise Py4JJavaError(
-[2026-07-16T09:42:25.520+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JJavaError: An error occurred while calling o251.save.
-[2026-07-16T09:42:25.521+0000] {subprocess.py:93} INFO - : java.lang.ClassCastException: class org.apache.hadoop.fs.RawLocalFileSystem$DeprecatedRawLocalFileStatus cannot be cast to class org.apache.spark.sql.execution.datasources.FileStatusWithMetadata (org.apache.hadoop.fs.RawLocalFileSystem$DeprecatedRawLocalFileStatus and org.apache.spark.sql.execution.datasources.FileStatusWithMetadata are in unnamed module of loader 'app')
-[2026-07-16T09:42:25.521+0000] {subprocess.py:93} INFO - 	at scala.collection.TraversableLike.$anonfun$map$1(TraversableLike.scala:286)
-[2026-07-16T09:42:25.521+0000] {subprocess.py:93} INFO - 	at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
-[2026-07-16T09:42:25.522+0000] {subprocess.py:93} INFO - 	at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
-[2026-07-16T09:42:25.522+0000] {subprocess.py:93} INFO - 	at scala.collection.mutable.WrappedArray.foreach(WrappedArray.scala:38)
-[2026-07-16T09:42:25.523+0000] {subprocess.py:93} INFO - 	at scala.collection.TraversableLike.map(TraversableLike.scala:286)
-[2026-07-16T09:42:25.523+0000] {subprocess.py:93} INFO - 	at scala.collection.TraversableLike.map$(TraversableLike.scala:279)
-[2026-07-16T09:42:25.523+0000] {subprocess.py:93} INFO - 	at scala.collection.AbstractTraversable.map(Traversable.scala:108)
-[2026-07-16T09:42:25.524+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanLike.$anonfun$setFilesNumAndSizeMetric$2(DataSourceScanExec.scala:466)
-[2026-07-16T09:42:25.524+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanLike.$anonfun$setFilesNumAndSizeMetric$2$adapted(DataSourceScanExec.scala:466)
-[2026-07-16T09:42:25.524+0000] {subprocess.py:93} INFO - 	at scala.collection.immutable.List.map(List.scala:293)
-[2026-07-16T09:42:25.525+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanLike.setFilesNumAndSizeMetric(DataSourceScanExec.scala:466)
-[2026-07-16T09:42:25.525+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanLike.selectedPartitions(DataSourceScanExec.scala:257)
-[2026-07-16T09:42:25.526+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanLike.selectedPartitions$(DataSourceScanExec.scala:251)
-[2026-07-16T09:42:25.526+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanExec.selectedPartitions$lzycompute(DataSourceScanExec.scala:506)
-[2026-07-16T09:42:25.527+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanExec.selectedPartitions(DataSourceScanExec.scala:506)
-[2026-07-16T09:42:25.527+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanLike.dynamicallySelectedPartitions(DataSourceScanExec.scala:286)
-[2026-07-16T09:42:25.527+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanLike.dynamicallySelectedPartitions$(DataSourceScanExec.scala:267)
-[2026-07-16T09:42:25.528+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanExec.dynamicallySelectedPartitions$lzycompute(DataSourceScanExec.scala:506)
-[2026-07-16T09:42:25.528+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanExec.dynamicallySelectedPartitions(DataSourceScanExec.scala:506)
-[2026-07-16T09:42:25.528+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanExec.inputRDD$lzycompute(DataSourceScanExec.scala:553)
-[2026-07-16T09:42:25.529+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanExec.inputRDD(DataSourceScanExec.scala:537)
-[2026-07-16T09:42:25.529+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FileSourceScanExec.doExecute(DataSourceScanExec.scala:575)
-[2026-07-16T09:42:25.529+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:195)
-[2026-07-16T09:42:25.529+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
-[2026-07-16T09:42:25.530+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
-[2026-07-16T09:42:25.530+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
-[2026-07-16T09:42:25.530+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:191)
-[2026-07-16T09:42:25.531+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.InputAdapter.inputRDD(WholeStageCodegenExec.scala:527)
-[2026-07-16T09:42:25.531+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.InputRDDCodegen.inputRDDs(WholeStageCodegenExec.scala:455)
-[2026-07-16T09:42:25.531+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.InputRDDCodegen.inputRDDs$(WholeStageCodegenExec.scala:454)
-[2026-07-16T09:42:25.532+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.InputAdapter.inputRDDs(WholeStageCodegenExec.scala:498)
-[2026-07-16T09:42:25.532+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.ProjectExec.inputRDDs(basicPhysicalOperators.scala:51)
-[2026-07-16T09:42:25.532+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.FilterExec.inputRDDs(basicPhysicalOperators.scala:242)
-[2026-07-16T09:42:25.533+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.ProjectExec.inputRDDs(basicPhysicalOperators.scala:51)
-[2026-07-16T09:42:25.533+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.WholeStageCodegenExec.doExecute(WholeStageCodegenExec.scala:751)
-[2026-07-16T09:42:25.533+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:195)
-[2026-07-16T09:42:25.534+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:246)
-[2026-07-16T09:42:25.534+0000] {subprocess.py:93} INFO - 	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
-[2026-07-16T09:42:25.534+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:243)
-[2026-07-16T09:42:25.535+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:191)
-[2026-07-16T09:42:25.535+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.getByteArrayRdd(SparkPlan.scala:364)
-[2026-07-16T09:42:25.535+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:445)
-[2026-07-16T09:42:25.536+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.collectFromPlan(Dataset.scala:4333)
-[2026-07-16T09:42:25.536+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.$anonfun$collect$1(Dataset.scala:3575)
-[2026-07-16T09:42:25.537+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.$anonfun$withAction$2(Dataset.scala:4323)
-[2026-07-16T09:42:25.537+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
-[2026-07-16T09:42:25.537+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.$anonfun$withAction$1(Dataset.scala:4321)
-[2026-07-16T09:42:25.538+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
-[2026-07-16T09:42:25.538+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
-[2026-07-16T09:42:25.539+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
-[2026-07-16T09:42:25.539+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-[2026-07-16T09:42:25.540+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
-[2026-07-16T09:42:25.540+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.withAction(Dataset.scala:4321)
-[2026-07-16T09:42:25.540+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.Dataset.collect(Dataset.scala:3575)
-[2026-07-16T09:42:25.541+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.Snapshot.protocolAndMetadataReconstruction(Snapshot.scala:215)
-[2026-07-16T09:42:25.541+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.Snapshot.x$1$lzycompute(Snapshot.scala:134)
-[2026-07-16T09:42:25.542+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.Snapshot.x$1(Snapshot.scala:129)
-[2026-07-16T09:42:25.542+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.Snapshot._protocol$lzycompute(Snapshot.scala:129)
-[2026-07-16T09:42:25.543+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.Snapshot._protocol(Snapshot.scala:129)
-[2026-07-16T09:42:25.543+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.Snapshot.protocol(Snapshot.scala:199)
-[2026-07-16T09:42:25.543+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.Snapshot.init(Snapshot.scala:165)
-[2026-07-16T09:42:25.544+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.Snapshot.<init>(Snapshot.scala:394)
-[2026-07-16T09:42:25.544+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.$anonfun$createSnapshot$4(SnapshotManagement.scala:356)
-[2026-07-16T09:42:25.544+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.createSnapshotFromGivenOrEquivalentLogSegment(SnapshotManagement.scala:480)
-[2026-07-16T09:42:25.545+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.createSnapshotFromGivenOrEquivalentLogSegment$(SnapshotManagement.scala:468)
-[2026-07-16T09:42:25.545+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog.createSnapshotFromGivenOrEquivalentLogSegment(DeltaLog.scala:74)
-[2026-07-16T09:42:25.546+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.createSnapshot(SnapshotManagement.scala:349)
-[2026-07-16T09:42:25.546+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.createSnapshot$(SnapshotManagement.scala:343)
-[2026-07-16T09:42:25.547+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog.createSnapshot(DeltaLog.scala:74)
-[2026-07-16T09:42:25.547+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.$anonfun$createSnapshotAtInitInternal$1(SnapshotManagement.scala:304)
-[2026-07-16T09:42:25.548+0000] {subprocess.py:93} INFO - 	at scala.Option.map(Option.scala:230)
-[2026-07-16T09:42:25.548+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.createSnapshotAtInitInternal(SnapshotManagement.scala:301)
-[2026-07-16T09:42:25.548+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.createSnapshotAtInitInternal$(SnapshotManagement.scala:298)
-[2026-07-16T09:42:25.549+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog.createSnapshotAtInitInternal(DeltaLog.scala:74)
-[2026-07-16T09:42:25.549+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.$anonfun$getSnapshotAtInit$1(SnapshotManagement.scala:293)
-[2026-07-16T09:42:25.549+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.metering.DeltaLogging.recordFrameProfile(DeltaLogging.scala:140)
-[2026-07-16T09:42:25.550+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.metering.DeltaLogging.recordFrameProfile$(DeltaLogging.scala:138)
-[2026-07-16T09:42:25.550+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog.recordFrameProfile(DeltaLog.scala:74)
-[2026-07-16T09:42:25.550+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.getSnapshotAtInit(SnapshotManagement.scala:288)
-[2026-07-16T09:42:25.551+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.getSnapshotAtInit$(SnapshotManagement.scala:287)
-[2026-07-16T09:42:25.551+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog.getSnapshotAtInit(DeltaLog.scala:74)
-[2026-07-16T09:42:25.551+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.SnapshotManagement.$init$(SnapshotManagement.scala:57)
-[2026-07-16T09:42:25.552+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog.<init>(DeltaLog.scala:80)
-[2026-07-16T09:42:25.552+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.$anonfun$apply$4(DeltaLog.scala:790)
-[2026-07-16T09:42:25.553+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:323)
-[2026-07-16T09:42:25.553+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.$anonfun$apply$3(DeltaLog.scala:785)
-[2026-07-16T09:42:25.554+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.metering.DeltaLogging.recordFrameProfile(DeltaLogging.scala:140)
-[2026-07-16T09:42:25.554+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.metering.DeltaLogging.recordFrameProfile$(DeltaLogging.scala:138)
-[2026-07-16T09:42:25.554+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.recordFrameProfile(DeltaLog.scala:595)
-[2026-07-16T09:42:25.555+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.metering.DeltaLogging.$anonfun$recordDeltaOperationInternal$1(DeltaLogging.scala:133)
-[2026-07-16T09:42:25.555+0000] {subprocess.py:93} INFO - 	at com.databricks.spark.util.DatabricksLogging.recordOperation(DatabricksLogging.scala:128)
-[2026-07-16T09:42:25.556+0000] {subprocess.py:93} INFO - 	at com.databricks.spark.util.DatabricksLogging.recordOperation$(DatabricksLogging.scala:117)
-[2026-07-16T09:42:25.556+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.recordOperation(DeltaLog.scala:595)
-[2026-07-16T09:42:25.556+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.metering.DeltaLogging.recordDeltaOperationInternal(DeltaLogging.scala:132)
-[2026-07-16T09:42:25.557+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.metering.DeltaLogging.recordDeltaOperation(DeltaLogging.scala:122)
-[2026-07-16T09:42:25.557+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.metering.DeltaLogging.recordDeltaOperation$(DeltaLogging.scala:112)
-[2026-07-16T09:42:25.558+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.recordDeltaOperation(DeltaLog.scala:595)
-[2026-07-16T09:42:25.559+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.createDeltaLog$1(DeltaLog.scala:784)
-[2026-07-16T09:42:25.559+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.$anonfun$apply$5(DeltaLog.scala:802)
-[2026-07-16T09:42:25.559+0000] {subprocess.py:93} INFO - 	at com.google.common.cache.LocalCache$LocalManualCache$1.load(LocalCache.java:4792)
-[2026-07-16T09:42:25.560+0000] {subprocess.py:93} INFO - 	at com.google.common.cache.LocalCache$LoadingValueReference.loadFuture(LocalCache.java:3599)
-[2026-07-16T09:42:25.560+0000] {subprocess.py:93} INFO - 	at com.google.common.cache.LocalCache$Segment.loadSync(LocalCache.java:2379)
-[2026-07-16T09:42:25.561+0000] {subprocess.py:93} INFO - 	at com.google.common.cache.LocalCache$Segment.lockedGetOrLoad(LocalCache.java:2342)
-[2026-07-16T09:42:25.561+0000] {subprocess.py:93} INFO - 	at com.google.common.cache.LocalCache$Segment.get(LocalCache.java:2257)
-[2026-07-16T09:42:25.562+0000] {subprocess.py:93} INFO - 	at com.google.common.cache.LocalCache.get(LocalCache.java:4000)
-[2026-07-16T09:42:25.563+0000] {subprocess.py:93} INFO - 	at com.google.common.cache.LocalCache$LocalManualCache.get(LocalCache.java:4789)
-[2026-07-16T09:42:25.563+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.getDeltaLogFromCache$1(DeltaLog.scala:801)
-[2026-07-16T09:42:25.563+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.apply(DeltaLog.scala:811)
-[2026-07-16T09:42:25.564+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.DeltaLog$.forTable(DeltaLog.scala:643)
-[2026-07-16T09:42:25.565+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.delta.sources.DeltaDataSource.createRelation(DeltaDataSource.scala:172)
-[2026-07-16T09:42:25.565+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:48)
-[2026-07-16T09:42:25.565+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75)
-[2026-07-16T09:42:25.566+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73)
-[2026-07-16T09:42:25.566+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84)
-[2026-07-16T09:42:25.566+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107)
-[2026-07-16T09:42:25.567+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
-[2026-07-16T09:42:25.567+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
-[2026-07-16T09:42:25.567+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
-[2026-07-16T09:42:25.568+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-[2026-07-16T09:42:25.568+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
-[2026-07-16T09:42:25.568+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107)
-[2026-07-16T09:42:25.569+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98)
-[2026-07-16T09:42:25.569+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461)
-[2026-07-16T09:42:25.570+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76)
-[2026-07-16T09:42:25.570+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461)
-[2026-07-16T09:42:25.571+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32)
-[2026-07-16T09:42:25.571+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267)
-[2026-07-16T09:42:25.571+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263)
-[2026-07-16T09:42:25.572+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
-[2026-07-16T09:42:25.572+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
-[2026-07-16T09:42:25.572+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437)
-[2026-07-16T09:42:25.572+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98)
-[2026-07-16T09:42:25.573+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85)
-[2026-07-16T09:42:25.573+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83)
-[2026-07-16T09:42:25.573+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142)
-[2026-07-16T09:42:25.574+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:869)
-[2026-07-16T09:42:25.574+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391)
-[2026-07-16T09:42:25.574+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:307)
-[2026-07-16T09:42:25.575+0000] {subprocess.py:93} INFO - 	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243)
-[2026-07-16T09:42:25.575+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-[2026-07-16T09:42:25.575+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-[2026-07-16T09:42:25.576+0000] {subprocess.py:93} INFO - 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-[2026-07-16T09:42:25.576+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-[2026-07-16T09:42:25.576+0000] {subprocess.py:93} INFO - 	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
-[2026-07-16T09:42:25.576+0000] {subprocess.py:93} INFO - 	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
-[2026-07-16T09:42:25.577+0000] {subprocess.py:93} INFO - 	at py4j.Gateway.invoke(Gateway.java:282)
-[2026-07-16T09:42:25.577+0000] {subprocess.py:93} INFO - 	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
-[2026-07-16T09:42:25.577+0000] {subprocess.py:93} INFO - 	at py4j.commands.CallCommand.execute(CallCommand.java:79)
-[2026-07-16T09:42:25.577+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
-[2026-07-16T09:42:25.578+0000] {subprocess.py:93} INFO - 	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
-[2026-07-16T09:42:25.578+0000] {subprocess.py:93} INFO - 	at java.base/java.lang.Thread.run(Thread.java:840)
-[2026-07-16T09:42:25.579+0000] {subprocess.py:93} INFO - 
-[2026-07-16T09:42:25.943+0000] {subprocess.py:97} INFO - Command exited with return code 1
-[2026-07-16T09:42:25.954+0000] {taskinstance.py:2698} ERROR - Task failed with exception
-Traceback (most recent call last):
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
-    result = execute_callable(context=context, **execute_callable_kwargs)
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
-    raise AirflowException(
-airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
-[2026-07-16T09:42:25.957+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=nyc_taxi_medallion_pipeline, task_id=bronze_to_silver_transform, execution_date=20260601T000000, start_date=20260716T094214, end_date=20260716T094225
-[2026-07-16T09:42:25.966+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 4 for task bronze_to_silver_transform (Bash command failed. The command returned a non-zero exit code 1.; 295)
-[2026-07-16T09:42:25.979+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
-[2026-07-16T09:42:25.993+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
-[2026-07-17T05:49:06.780+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [queued]>
-[2026-07-17T05:49:06.788+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [queued]>
-[2026-07-17T05:49:06.788+0000] {taskinstance.py:2170} INFO - Starting attempt 2 of 4
-[2026-07-17T05:49:06.799+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): bronze_to_silver_transform> on 2026-06-01 00:00:00+00:00
-[2026-07-17T05:49:06.803+0000] {standard_task_runner.py:60} INFO - Started process 2437 to run task
-[2026-07-17T05:49:06.805+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'nyc_taxi_medallion_pipeline', 'bronze_to_silver_transform', 'scheduled__2026-06-01T00:00:00+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/nyc_taxi_dag.py', '--cfg-path', '/tmp/tmppqjru_qo']
-[2026-07-17T05:49:06.807+0000] {standard_task_runner.py:88} INFO - Job 6: Subtask bronze_to_silver_transform
-[2026-07-17T05:49:06.844+0000] {task_command.py:423} INFO - Running <TaskInstance: nyc_taxi_medallion_pipeline.bronze_to_silver_transform scheduled__2026-06-01T00:00:00+00:00 [running]> on host 054fdaccd62a
-[2026-07-17T05:49:06.899+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='nyc_taxi_medallion_pipeline' AIRFLOW_CTX_TASK_ID='bronze_to_silver_transform' AIRFLOW_CTX_EXECUTION_DATE='2026-06-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-01T00:00:00+00:00'
-[2026-07-17T05:49:06.901+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
-[2026-07-17T05:49:06.902+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '"python" "/opt/***/src/jobs/bronze_to_silver.py"']
-[2026-07-17T05:49:06.909+0000] {subprocess.py:86} INFO - Output:
-[2026-07-17T05:49:09.163+0000] {subprocess.py:93} INFO - :: loading settings :: url = jar:file:/home/***/.local/lib/python3.8/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
-[2026-07-17T05:49:09.255+0000] {subprocess.py:93} INFO - Ivy Default Cache set to: /home/***/.ivy2/cache
-[2026-07-17T05:49:09.256+0000] {subprocess.py:93} INFO - The jars for the packages stored in: /home/***/.ivy2/jars
-[2026-07-17T05:49:09.259+0000] {subprocess.py:93} INFO - io.delta#delta-spark_2.12 added as a dependency
-[2026-07-17T05:49:09.260+0000] {subprocess.py:93} INFO - org.postgresql#postgresql added as a dependency
-[2026-07-17T05:49:09.261+0000] {subprocess.py:93} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-87656b75-ac44-4e70-be34-804627635d51;1.0
-[2026-07-17T05:49:09.261+0000] {subprocess.py:93} INFO - 	confs: [default]
-[2026-07-17T05:49:09.384+0000] {subprocess.py:93} INFO - 	found io.delta#delta-spark_2.12;3.1.0 in central
-[2026-07-17T05:49:09.409+0000] {subprocess.py:93} INFO - 	found io.delta#delta-storage;3.1.0 in central
-[2026-07-17T05:49:09.433+0000] {subprocess.py:93} INFO - 	found org.antlr#antlr4-runtime;4.9.3 in central
-[2026-07-17T05:49:09.455+0000] {subprocess.py:93} INFO - 	found org.postgresql#postgresql;42.6.0 in central
-[2026-07-17T05:49:09.472+0000] {subprocess.py:93} INFO - 	found org.checkerframework#checker-qual;3.31.0 in central
-[2026-07-17T05:49:09.494+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 221ms :: artifacts dl 13ms
-[2026-07-17T05:49:09.496+0000] {subprocess.py:93} INFO - 	:: modules in use:
-[2026-07-17T05:49:09.496+0000] {subprocess.py:93} INFO - 	io.delta#delta-spark_2.12;3.1.0 from central in [default]
-[2026-07-17T05:49:09.497+0000] {subprocess.py:93} INFO - 	io.delta#delta-storage;3.1.0 from central in [default]
-[2026-07-17T05:49:09.498+0000] {subprocess.py:93} INFO - 	org.antlr#antlr4-runtime;4.9.3 from central in [default]
-[2026-07-17T05:49:09.498+0000] {subprocess.py:93} INFO - 	org.checkerframework#checker-qual;3.31.0 from central in [default]
-[2026-07-17T05:49:09.499+0000] {subprocess.py:93} INFO - 	org.postgresql#postgresql;42.6.0 from central in [default]
-[2026-07-17T05:49:09.499+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
-[2026-07-17T05:49:09.500+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
-[2026-07-17T05:49:09.500+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-[2026-07-17T05:49:09.501+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
-[2026-07-17T05:49:09.502+0000] {subprocess.py:93} INFO - 	|      default     |   5   |   0   |   0   |   0   ||   5   |   0   |
-[2026-07-17T05:49:09.502+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
-[2026-07-17T05:49:09.503+0000] {subprocess.py:93} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-87656b75-ac44-4e70-be34-804627635d51
-[2026-07-17T05:49:09.504+0000] {subprocess.py:93} INFO - 	confs: [default]
-[2026-07-17T05:49:09.507+0000] {subprocess.py:93} INFO - 	0 artifacts copied, 5 already retrieved (0kB/6ms)
-[2026-07-17T05:49:09.710+0000] {subprocess.py:93} INFO - 26/07/17 05:49:09 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-[2026-07-17T05:49:09.904+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
-[2026-07-17T05:49:09.904+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-[2026-07-17T05:49:11.268+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Found 12 raw files to process.
-[2026-07-17T05:49:11.269+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[1/12] Processing file: yellow_tripdata_2025-01.parquet
-[2026-07-17T05:49:11.269+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-01.parquet
-[2026-07-17T05:49:14.430+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3475226
-[2026-07-17T05:49:14.893+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
-[2026-07-17T05:49:18.502+0000] {subprocess.py:93} INFO - 26/07/17 05:49:18 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
-[2026-07-17T05:49:48.172+0000] {subprocess.py:93} INFO - [Stage 8:>                                                         (0 + 2) / 50][Stage 8:====>                                                     (4 + 2) / 50][Stage 8:==========>                                               (9 + 2) / 50][Stage 8:===============>                                         (14 + 2) / 50][Stage 8:=======================>                                 (21 + 2) / 50][Stage 8:==============================>                          (27 + 2) / 50][Stage 8:======================================>                  (34 + 2) / 50][Stage 8:==================================================>      (44 + 2) / 50]                                                                                [Stage 12:=======>                                                  (1 + 2) / 8][Stage 12:==============>                                           (2 + 2) / 8][Stage 12:=====================>                                    (3 + 2) / 8][Stage 12:===========================================>              (6 + 2) / 8][Stage 12:==================================================>       (7 + 1) / 8]                                                                                [Stage 18:=======>                                                 (7 + 2) / 50][Stage 18:==========>                                              (9 + 2) / 50][Stage 18:=========================>                              (23 + 2) / 50][Stage 18:==============================>                         (27 + 2) / 50][Stage 18:=======================================>                (35 + 2) / 50][Stage 18:==================================================>     (45 + 2) / 50]                                                                                [Stage 23:=========================>                              (23 + 2) / 50][Stage 23:======================================================> (49 + 1) / 50]                                                                                INFO:BronzeToSilver:Successfully loaded. Total records in Silver: 7375048
-[2026-07-17T05:49:49.084+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:[2/12] Processing file: yellow_tripdata_2025-02.parquet
-[2026-07-17T05:49:49.084+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Reading raw data from: /opt/***/data/raw/yellow_tripdata_2025-02.parquet
-[2026-07-17T05:49:49.281+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Total raw records read: 3577543
-[2026-07-17T05:49:49.545+0000] {subprocess.py:93} INFO - INFO:BronzeToSilver:Writing cleaned and transformed data to: /opt/***/data/silver/nyc_taxi
-[2026-07-17T05:50:00.164+0000] {job.py:213} ERROR - Job heartbeat got an exception
-Traceback (most recent call last):
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3371, in _wrap_pool_connect
-    return fn()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 327, in connect
-    return _ConnectionFairy._checkout(self)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 894, in _checkout
-    fairy = _ConnectionRecord.checkout(pool)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 493, in checkout
-    rec = pool._do_get()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/impl.py", line 256, in _do_get
-    return self._create_connection()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 273, in _create_connection
-    return _ConnectionRecord(self)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 388, in __init__
-    self.__connect()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 691, in __connect
-    pool.logger.debug("Error on connect(): %s", e)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
-    compat.raise_(
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
-    raise exception
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 686, in __connect
-    self.dbapi_connection = connection = pool._invoke_creator(self)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/create.py", line 574, in connect
-    return dialect.connect(*cargs, **cparams)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/default.py", line 598, in connect
-    return self.dbapi.connect(*cargs, **cparams)
-  File "/home/airflow/.local/lib/python3.8/site-packages/psycopg2/__init__.py", line 122, in connect
-    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
-psycopg2.OperationalError: could not translate host name "postgres" to address: Temporary failure in name resolution
-
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/jobs/job.py", line 208, in heartbeat
-    heartbeat_callback(session)
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/utils/session.py", line 76, in wrapper
-    return func(*args, **kwargs)
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/jobs/local_task_job_runner.py", line 252, in heartbeat_callback
-    self.task_instance.refresh_from_db()
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/utils/session.py", line 79, in wrapper
-    return func(*args, session=session, **kwargs)
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 1725, in refresh_from_db
-    _refresh_from_db(task_instance=self, session=session, lock_for_update=lock_for_update)
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 464, in _refresh_from_db
-    ti = TaskInstance.get_task_instance(
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/api_internal/internal_api_call.py", line 114, in wrapper
-    return func(*args, **kwargs)
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/utils/session.py", line 76, in wrapper
-    return func(*args, **kwargs)
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 1711, in get_task_instance
-    return query.one_or_none()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/query.py", line 2850, in one_or_none
-    return self._iter().one_or_none()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/query.py", line 2916, in _iter
-    result = self.session.execute(
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 1716, in execute
-    conn = self._connection_for_bind(bind)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 1555, in _connection_for_bind
-    return self._transaction._connection_for_bind(
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/orm/session.py", line 750, in _connection_for_bind
-    conn = bind.connect()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/future/engine.py", line 412, in connect
-    return super(Engine, self).connect()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3325, in connect
-    return self._connection_cls(self, close_with_result=close_with_result)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 96, in __init__
-    else engine.raw_connection()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3404, in raw_connection
-    return self._wrap_pool_connect(self.pool.connect, _connection)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3374, in _wrap_pool_connect
-    Connection._handle_dbapi_exception_noconnection(
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 2208, in _handle_dbapi_exception_noconnection
-    util.raise_(
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
-    raise exception
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/base.py", line 3371, in _wrap_pool_connect
-    return fn()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 327, in connect
-    return _ConnectionFairy._checkout(self)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 894, in _checkout
-    fairy = _ConnectionRecord.checkout(pool)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 493, in checkout
-    rec = pool._do_get()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/impl.py", line 256, in _do_get
-    return self._create_connection()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 273, in _create_connection
-    return _ConnectionRecord(self)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 388, in __init__
-    self.__connect()
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 691, in __connect
-    pool.logger.debug("Error on connect(): %s", e)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/langhelpers.py", line 70, in __exit__
-    compat.raise_(
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
-    raise exception
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/pool/base.py", line 686, in __connect
-    self.dbapi_connection = connection = pool._invoke_creator(self)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/create.py", line 574, in connect
-    return dialect.connect(*cargs, **cparams)
-  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/default.py", line 598, in connect
-    return self.dbapi.connect(*cargs, **cparams)
-  File "/home/airflow/.local/lib/python3.8/site-packages/psycopg2/__init__.py", line 122, in connect
-    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
-sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not translate host name "postgres" to address: Temporary failure in name resolution
-
-(Background on this error at: https://sqlalche.me/e/14/e3q8)
-[2026-07-17T05:50:00.295+0000] {job.py:221} ERROR - Job heartbeat failed with error. Scheduler is in unhealthy state
-[2026-07-17T05:50:24.106+0000] {job.py:221} ERROR - Job heartbeat failed with error. Scheduler is in unhealthy state
-[2026-07-17T05:50:24.183+0000] {subprocess.py:93} INFO - [Stage 31:>                                                         (0 + 2) / 8][Stage 31:=======>                                                  (1 + 2) / 8][Stage 31:==============>                                           (2 + 2) / 8][Stage 31:=====================>                                    (3 + 3) / 8][Stage 31:===========================================>              (6 + 2) / 8]INFO:py4j.clientserver:Error while receiving.
-[2026-07-17T05:50:24.184+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
-[2026-07-17T05:50:24.184+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 540, in send_command
-[2026-07-17T05:50:24.185+0000] {subprocess.py:93} INFO -     raise Py4JNetworkError(
-[2026-07-17T05:50:24.186+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JNetworkError: Answer from Java side is empty
-[2026-07-17T05:50:24.186+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
-[2026-07-17T05:50:24.186+0000] {subprocess.py:93} INFO - INFO:root:Exception while sending command.
-[2026-07-17T05:50:24.187+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
-[2026-07-17T05:50:24.187+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1038, in send_command
-[2026-07-17T05:50:24.188+0000] {subprocess.py:93} INFO -     response = connection.send_command(command)
-[2026-07-17T05:50:24.188+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 540, in send_command
-[2026-07-17T05:50:24.189+0000] {subprocess.py:93} INFO -     raise Py4JNetworkError(
-[2026-07-17T05:50:24.189+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JNetworkError: Answer from Java side is empty
-[2026-07-17T05:50:24.190+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
-[2026-07-17T05:50:24.200+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
-[2026-07-17T05:50:24.201+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1038, in send_command
-[2026-07-17T05:50:24.202+0000] {subprocess.py:93} INFO -     response = connection.send_command(command)
-[2026-07-17T05:50:24.202+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 540, in send_command
-[2026-07-17T05:50:24.203+0000] {subprocess.py:93} INFO -     raise Py4JNetworkError(
-[2026-07-17T05:50:24.203+0000] {subprocess.py:93} INFO - py4j.protocol.Py4JNetworkError: Answer from Java side is empty
-[2026-07-17T05:50:24.204+0000] {subprocess.py:93} INFO - 
-[2026-07-17T05:50:24.204+0000] {subprocess.py:93} INFO - During handling of the above exception, another exception occurred:
-[2026-07-17T05:50:24.206+0000] {subprocess.py:93} INFO - 
-[2026-07-17T05:50:24.206+0000] {subprocess.py:93} INFO - Traceback (most recent call last):
-[2026-07-17T05:50:24.207+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/bronze_to_silver.py", line 142, in <module>
-[2026-07-17T05:50:24.207+0000] {subprocess.py:93} INFO -     main()
-[2026-07-17T05:50:24.208+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/bronze_to_silver.py", line 136, in main
-[2026-07-17T05:50:24.208+0000] {subprocess.py:93} INFO -     clean_and_transform_bronze(spark, file_path, silver_path)
-[2026-07-17T05:50:24.209+0000] {subprocess.py:93} INFO -   File "/opt/***/src/jobs/bronze_to_silver.py", line 85, in clean_and_transform_bronze
-[2026-07-17T05:50:24.210+0000] {subprocess.py:93} INFO -     df_transformed.write \
-[2026-07-17T05:50:24.210+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/pyspark/sql/readwriter.py", line 1463, in save
-[2026-07-17T05:50:24.211+0000] {subprocess.py:93} INFO -     self._jwrite.save(path)
-[2026-07-17T05:50:24.212+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1361, in __call__
-[2026-07-17T05:50:24.212+0000] {subprocess.py:93} INFO -     answer = self.gateway_client.send_command(command)
-[2026-07-17T05:50:24.213+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1057, in send_command
-[2026-07-17T05:50:24.213+0000] {subprocess.py:93} INFO -     response = self.send_command(command, retry, binary=binary)
-[2026-07-17T05:50:24.214+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/java_gateway.py", line 1036, in send_command
-[2026-07-17T05:50:24.214+0000] {subprocess.py:93} INFO -     connection = self._get_connection()
-[2026-07-17T05:50:24.214+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 284, in _get_connection
-[2026-07-17T05:50:24.215+0000] {subprocess.py:93} INFO -     connection = self._create_new_connection()
-[2026-07-17T05:50:24.215+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 291, in _create_new_connection
-[2026-07-17T05:50:24.216+0000] {subprocess.py:93} INFO -     connection.connect_to_java_server()
-[2026-07-17T05:50:24.217+0000] {subprocess.py:93} INFO -   File "/home/***/.local/lib/python3.8/site-packages/py4j/clientserver.py", line 438, in connect_to_java_server
-[2026-07-17T05:50:24.217+0000] {subprocess.py:93} INFO -     self.socket.connect((self.java_address, self.java_port))
-[2026-07-17T05:50:24.218+0000] {subprocess.py:93} INFO - ConnectionRefusedError: [Errno 111] Connection refused
-[2026-07-17T05:50:24.219+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
-[2026-07-17T05:50:24.219+0000] {subprocess.py:93} INFO - INFO:py4j.clientserver:Closing down clientserver connection
-[2026-07-17T05:50:24.276+0000] {subprocess.py:97} INFO - Command exited with return code 1
-[2026-07-17T05:50:24.325+0000] {taskinstance.py:2698} ERROR - Task failed with exception
-Traceback (most recent call last):
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
-    result = execute_callable(context=context, **execute_callable_kwargs)
-  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
-    raise AirflowException(
-airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
-[2026-07-17T05:50:24.333+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=nyc_taxi_medallion_pipeline, task_id=bronze_to_silver_transform, execution_date=20260601T000000, start_date=20260717T054906, end_date=20260717T055024
-[2026-07-17T05:50:24.353+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 6 for task bronze_to_silver_transform (Bash command failed. The command returned a non-zero exit code 1.; 2437)
-[2026-07-17T05:50:24.370+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
-[2026-07-17T05:50:24.405+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

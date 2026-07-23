@@ -1,103 +1,0 @@
-[2026-07-17T06:35:14.433+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.silver_to_gold_load manual__2026-07-17T06:28:39.396634+00:00 [queued]>
-[2026-07-17T06:35:14.441+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: nyc_taxi_medallion_pipeline.silver_to_gold_load manual__2026-07-17T06:28:39.396634+00:00 [queued]>
-[2026-07-17T06:35:14.441+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
-[2026-07-17T06:35:14.454+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): silver_to_gold_load> on 2026-07-17 06:28:39.396634+00:00
-[2026-07-17T06:35:14.457+0000] {standard_task_runner.py:60} INFO - Started process 3747 to run task
-[2026-07-17T06:35:14.460+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'nyc_taxi_medallion_pipeline', 'silver_to_gold_load', 'manual__2026-07-17T06:28:39.396634+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/nyc_taxi_dag.py', '--cfg-path', '/tmp/tmpajckq2jq']
-[2026-07-17T06:35:14.461+0000] {standard_task_runner.py:88} INFO - Job 7: Subtask silver_to_gold_load
-[2026-07-17T06:35:14.500+0000] {task_command.py:423} INFO - Running <TaskInstance: nyc_taxi_medallion_pipeline.silver_to_gold_load manual__2026-07-17T06:28:39.396634+00:00 [running]> on host c08f50eb9fa6
-[2026-07-17T06:35:14.610+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='nyc_taxi_medallion_pipeline' AIRFLOW_CTX_TASK_ID='silver_to_gold_load' AIRFLOW_CTX_EXECUTION_DATE='2026-07-17T06:28:39.396634+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-17T06:28:39.396634+00:00'
-[2026-07-17T06:35:14.612+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
-[2026-07-17T06:35:14.614+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', '"python" "/opt/***/src/jobs/silver_to_gold.py"']
-[2026-07-17T06:35:14.623+0000] {subprocess.py:86} INFO - Output:
-[2026-07-17T06:35:16.481+0000] {subprocess.py:93} INFO - :: loading settings :: url = jar:file:/home/***/.local/lib/python3.8/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
-[2026-07-17T06:35:16.562+0000] {subprocess.py:93} INFO - Ivy Default Cache set to: /home/***/.ivy2/cache
-[2026-07-17T06:35:16.563+0000] {subprocess.py:93} INFO - The jars for the packages stored in: /home/***/.ivy2/jars
-[2026-07-17T06:35:16.565+0000] {subprocess.py:93} INFO - io.delta#delta-spark_2.12 added as a dependency
-[2026-07-17T06:35:16.565+0000] {subprocess.py:93} INFO - org.postgresql#postgresql added as a dependency
-[2026-07-17T06:35:16.566+0000] {subprocess.py:93} INFO - :: resolving dependencies :: org.apache.spark#spark-submit-parent-a21869ed-51d5-4532-a6f8-e67ad43a1458;1.0
-[2026-07-17T06:35:16.567+0000] {subprocess.py:93} INFO - 	confs: [default]
-[2026-07-17T06:35:16.669+0000] {subprocess.py:93} INFO - 	found io.delta#delta-spark_2.12;3.1.0 in central
-[2026-07-17T06:35:16.688+0000] {subprocess.py:93} INFO - 	found io.delta#delta-storage;3.1.0 in central
-[2026-07-17T06:35:16.707+0000] {subprocess.py:93} INFO - 	found org.antlr#antlr4-runtime;4.9.3 in central
-[2026-07-17T06:35:16.723+0000] {subprocess.py:93} INFO - 	found org.postgresql#postgresql;42.6.0 in central
-[2026-07-17T06:35:16.733+0000] {subprocess.py:93} INFO - 	found org.checkerframework#checker-qual;3.31.0 in central
-[2026-07-17T06:35:16.747+0000] {subprocess.py:93} INFO - :: resolution report :: resolve 175ms :: artifacts dl 7ms
-[2026-07-17T06:35:16.748+0000] {subprocess.py:93} INFO - 	:: modules in use:
-[2026-07-17T06:35:16.748+0000] {subprocess.py:93} INFO - 	io.delta#delta-spark_2.12;3.1.0 from central in [default]
-[2026-07-17T06:35:16.749+0000] {subprocess.py:93} INFO - 	io.delta#delta-storage;3.1.0 from central in [default]
-[2026-07-17T06:35:16.749+0000] {subprocess.py:93} INFO - 	org.antlr#antlr4-runtime;4.9.3 from central in [default]
-[2026-07-17T06:35:16.750+0000] {subprocess.py:93} INFO - 	org.checkerframework#checker-qual;3.31.0 from central in [default]
-[2026-07-17T06:35:16.750+0000] {subprocess.py:93} INFO - 	org.postgresql#postgresql;42.6.0 from central in [default]
-[2026-07-17T06:35:16.751+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
-[2026-07-17T06:35:16.751+0000] {subprocess.py:93} INFO - 	|                  |            modules            ||   artifacts   |
-[2026-07-17T06:35:16.752+0000] {subprocess.py:93} INFO - 	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-[2026-07-17T06:35:16.752+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
-[2026-07-17T06:35:16.752+0000] {subprocess.py:93} INFO - 	|      default     |   5   |   0   |   0   |   0   ||   5   |   0   |
-[2026-07-17T06:35:16.753+0000] {subprocess.py:93} INFO - 	---------------------------------------------------------------------
-[2026-07-17T06:35:16.753+0000] {subprocess.py:93} INFO - :: retrieving :: org.apache.spark#spark-submit-parent-a21869ed-51d5-4532-a6f8-e67ad43a1458
-[2026-07-17T06:35:16.753+0000] {subprocess.py:93} INFO - 	confs: [default]
-[2026-07-17T06:35:16.757+0000] {subprocess.py:93} INFO - 	0 artifacts copied, 5 already retrieved (0kB/5ms)
-[2026-07-17T06:35:16.937+0000] {subprocess.py:93} INFO - 26/07/17 06:35:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-[2026-07-17T06:35:17.099+0000] {subprocess.py:93} INFO - Setting default log level to "WARN".
-[2026-07-17T06:35:17.099+0000] {subprocess.py:93} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-[2026-07-17T06:35:20.089+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving static dimensions to Gold Layer...
-[2026-07-17T06:35:23.351+0000] {subprocess.py:93} INFO - 26/07/17 06:35:23 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
-[2026-07-17T06:35:39.130+0000] {subprocess.py:93} INFO - [Stage 3:>                                                         (0 + 2) / 50][Stage 3:======>                                                   (6 + 2) / 50][Stage 3:===============>                                         (14 + 2) / 50][Stage 3:==========================>                              (23 + 2) / 50][Stage 3:=======================================>                 (35 + 2) / 50][Stage 3:===================================================>     (45 + 2) / 50]                                                                                [Stage 7:==============>                                            (2 + 2) / 8][Stage 7:===================================================>       (7 + 1) / 8]                                                                                [Stage 13:=====================================================>  (48 + 2) / 50]                                                                                [Stage 20:=================================================>      (44 + 2) / 50]                                                                                [Stage 30:===================================================>    (46 + 2) / 50]                                                                                [Stage 47:=====================================================>  (48 + 2) / 50]                                                                                [Stage 64:=================================================>      (44 + 2) / 50]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_vendors' using mode 'overwrite'...
-[2026-07-17T06:35:39.534+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_vendors' to PostgreSQL.
-[2026-07-17T06:35:39.539+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_payment_types' using mode 'overwrite'...
-[2026-07-17T06:35:39.801+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_payment_types' to PostgreSQL.
-[2026-07-17T06:35:39.807+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_rate_codes' using mode 'overwrite'...
-[2026-07-17T06:35:40.063+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_rate_codes' to PostgreSQL.
-[2026-07-17T06:35:40.069+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_flags' using mode 'overwrite'...
-[2026-07-17T06:35:40.318+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_flags' to PostgreSQL.
-[2026-07-17T06:35:40.320+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Loading taxi zone lookup from: /opt/***/data/raw/taxi_zone_lookup.csv
-[2026-07-17T06:35:40.604+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving dim_boroughs to Gold Layer...
-[2026-07-17T06:35:41.648+0000] {subprocess.py:93} INFO - 26/07/17 06:35:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:41.650+0000] {subprocess.py:93} INFO - 26/07/17 06:35:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:41.651+0000] {subprocess.py:93} INFO - 26/07/17 06:35:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:41.800+0000] {subprocess.py:93} INFO - 26/07/17 06:35:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:41.800+0000] {subprocess.py:93} INFO - 26/07/17 06:35:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:41.851+0000] {subprocess.py:93} INFO - 26/07/17 06:35:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:41.852+0000] {subprocess.py:93} INFO - 26/07/17 06:35:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:43.331+0000] {subprocess.py:93} INFO - [Stage 91:=================================================>      (44 + 2) / 50]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_boroughs' using mode 'overwrite'...
-[2026-07-17T06:35:43.357+0000] {subprocess.py:93} INFO - 26/07/17 06:35:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:43.358+0000] {subprocess.py:93} INFO - 26/07/17 06:35:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:43.358+0000] {subprocess.py:93} INFO - 26/07/17 06:35:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:43.400+0000] {subprocess.py:93} INFO - 26/07/17 06:35:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:43.401+0000] {subprocess.py:93} INFO - 26/07/17 06:35:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:43.415+0000] {subprocess.py:93} INFO - 26/07/17 06:35:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:43.415+0000] {subprocess.py:93} INFO - 26/07/17 06:35:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:43.453+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_boroughs' to PostgreSQL.
-[2026-07-17T06:35:43.485+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving dim_locations to Gold Layer...
-[2026-07-17T06:35:44.426+0000] {subprocess.py:93} INFO - 26/07/17 06:35:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:44.431+0000] {subprocess.py:93} INFO - 26/07/17 06:35:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:44.482+0000] {subprocess.py:93} INFO - 26/07/17 06:35:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:44.483+0000] {subprocess.py:93} INFO - 26/07/17 06:35:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:44.500+0000] {subprocess.py:93} INFO - 26/07/17 06:35:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:44.501+0000] {subprocess.py:93} INFO - 26/07/17 06:35:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:45.855+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_locations' using mode 'overwrite'...
-[2026-07-17T06:35:45.897+0000] {subprocess.py:93} INFO - 26/07/17 06:35:45 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:45.898+0000] {subprocess.py:93} INFO - 26/07/17 06:35:45 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:45.943+0000] {subprocess.py:93} INFO - 26/07/17 06:35:45 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:45.944+0000] {subprocess.py:93} INFO - 26/07/17 06:35:45 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:45.969+0000] {subprocess.py:93} INFO - 26/07/17 06:35:45 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:45.969+0000] {subprocess.py:93} INFO - 26/07/17 06:35:45 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
-[2026-07-17T06:35:46.073+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_locations' to PostgreSQL.
-[2026-07-17T06:35:46.074+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Generating dim_date dimension from 2024-01-01 to 2025-12-31...
-[2026-07-17T06:35:48.482+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_date' using mode 'overwrite'...
-[2026-07-17T06:35:48.566+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_date' to PostgreSQL.
-[2026-07-17T06:35:48.567+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Generating dim_time dimension...
-[2026-07-17T06:35:51.104+0000] {subprocess.py:93} INFO - [Stage 162:====================================================>  (48 + 2) / 50]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'dim_time' using mode 'overwrite'...
-[2026-07-17T06:35:51.197+0000] {subprocess.py:93} INFO - INFO:DB_Helpers:Successfully wrote table 'dim_time' to PostgreSQL.
-[2026-07-17T06:35:51.199+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Loading cleaned data from Silver Layer: /opt/***/data/silver/nyc_taxi
-[2026-07-17T06:35:51.898+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Creating fact_taxi_trips...
-[2026-07-17T06:35:51.936+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Saving fact_taxi_trips to Gold Layer...
-[2026-07-17T06:36:13.548+0000] {subprocess.py:93} INFO - [Stage 178:==============================================>        (42 + 2) / 50]                                                                                [Stage 184:>                                                        (0 + 2) / 8][Stage 184:>                                                        (0 + 3) / 8][Stage 184:==============>                                          (2 + 2) / 8][Stage 184:=====================>                                   (3 + 2) / 8][Stage 184:============================>                            (4 + 2) / 8][Stage 184:===================================>                     (5 + 2) / 8][Stage 184:==========================================>              (6 + 2) / 8]                                                                                INFO:DB_Helpers:Writing DataFrame to PostgreSQL table 'fact_taxi_trips' using mode 'overwrite'...
-[2026-07-17T06:37:09.028+0000] {subprocess.py:93} INFO - [Stage 196:>                                                        (0 + 2) / 8][Stage 196:==============>                                          (2 + 2) / 8][Stage 196:=====================>                                   (3 + 2) / 8][Stage 196:============================>                            (4 + 2) / 8][Stage 196:===================================>                     (5 + 2) / 8][Stage 196:==========================================>              (6 + 2) / 8]                                                                                INFO:DB_Helpers:Successfully wrote table 'fact_taxi_trips' to PostgreSQL.
-[2026-07-17T06:37:10.154+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Successfully loaded. Total records in Gold Fact Table: 4050950
-[2026-07-17T06:37:10.408+0000] {subprocess.py:93} INFO - INFO:SilverToGold:Silver to Gold pipeline completed successfully.
-[2026-07-17T06:37:11.003+0000] {subprocess.py:97} INFO - Command exited with return code 0
-[2026-07-17T06:37:11.055+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=nyc_taxi_medallion_pipeline, task_id=silver_to_gold_load, execution_date=20260717T062839, start_date=20260717T063514, end_date=20260717T063711
-[2026-07-17T06:37:11.097+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
-[2026-07-17T06:37:11.114+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
