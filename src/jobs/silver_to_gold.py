@@ -10,6 +10,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 
 from src.utils.spark_helpers import get_spark_session, get_lakehouse_path
 from src.utils.db_helpers import write_to_postgres
+from src.utils.data_quality import DataQualityValidationError
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
@@ -185,6 +186,16 @@ def process_fact_table(spark, silver_path, gold_path):
     logger.info(f"Loading cleaned data from Silver Layer: {silver_path}")
     df_silver = spark.read.format("delta").load(silver_path)
     
+    # PRE-CONDITION CHECK: Silver must not be empty
+    silver_count = df_silver.count()
+    if silver_count == 0:
+        raise DataQualityValidationError(
+            f"[DATA QUALITY FAILED] Silver Delta table at '{silver_path}' contains 0 records. "
+            f"Refusing to create an empty Gold Fact table. "
+            f"PIPELINE HALTED — please check upstream Bronze-to-Silver quality."
+        )
+    logger.info(f"Silver layer contains {silver_count:,} records. Proceeding to Gold.")
+    
     logger.info("Creating fact_taxi_trips...")
     
     # Generate keys and format schema for Fact table
@@ -268,9 +279,16 @@ def main():
     # 4. Create and write Fact table
     # Only run if Silver Delta table exists and has data
     if os.path.exists(silver_path):
-        process_fact_table(spark, silver_path, gold_path)
+        try:
+            process_fact_table(spark, silver_path, gold_path)
+        except DataQualityValidationError as dqe:
+            logger.error(str(dqe))
+            spark.stop()
+            sys.exit(1)
     else:
-        logger.warning(f"Silver Delta table directory not found at {silver_path}. Fact table was NOT created.")
+        logger.error(f"Silver Delta table directory not found at {silver_path}. Fact table was NOT created.")
+        spark.stop()
+        sys.exit(1)
         
     spark.stop()
     logger.info("Silver to Gold pipeline completed successfully.")

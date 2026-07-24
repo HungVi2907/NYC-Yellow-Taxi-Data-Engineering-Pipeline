@@ -42,6 +42,9 @@ Project_01/
 │   ├── raw/                     # Bronze: Raw Parquet files & taxi_zone_lookup.csv
 │   ├── silver/                  # Silver: Delta Lake cleaned table
 │   └── gold/                    # Gold: Delta Lake dimension & fact tables
+├── docs/                        # Documentation files
+├── images/                      # Diagrams and screenshots
+├── logs/                        # Application logs (Ignored by Git)
 ├── notebooks/
 │   └── 01_data_exploration.ipynb# Exploratory Data Analysis (EDA) notebook
 ├── src/
@@ -64,6 +67,17 @@ Project_01/
 
 ## 🏗️ System Architecture & Medallion Design
 
+### Overall Architecture
+![Architecture Diagram](./images/Architecture%20Diagram.png)
+
+### Data Flow & Component Diagrams
+![Data Flow Diagram](./images/Data%20Flow%20Diagram.png)
+![Component Diagrams](./images/Component%20Diagrams.png)
+
+### ETLT - Medallion Workflow
+![ETLT - Medallion BPMN Diagram](./images/ETLT%20-%20Medallion%20BPMN%20Diagram.png)
+
+### Logical Architecture Summary
 ```
 +-----------------------------------------------------------------------------------+
 |                                 DATA SOURCE                                       |
@@ -193,6 +207,15 @@ docker compose up -d --build
 ```bash
 docker compose down
 ```
+
+---
+
+## 📸 Screenshots & Pipeline Execution
+
+### Airflow DAG Tasks
+![Task 1](./images/task1.png)
+![Task 2](./images/task2.png)
+![Task 3](./images/task3.png)
 
 ---
 

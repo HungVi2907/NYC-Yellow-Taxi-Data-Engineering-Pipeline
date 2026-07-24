@@ -9,10 +9,24 @@ from pyspark.sql.types import IntegerType, DoubleType, TimestampType
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from src.utils.spark_helpers import get_spark_session, get_lakehouse_path
+from src.utils.data_quality import (
+    evaluate_quality_rules,
+    assert_quality_metrics,
+    write_quarantine,
+    DataQualityValidationError,
+)
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("BronzeToSilver")
+
+# ---------------------------------------------------------------------------
+# Data Quality Configuration
+# ---------------------------------------------------------------------------
+# Minimum proportion of records that must pass quality rules.
+# If fewer than this fraction survive filtering, the pipeline halts.
+MIN_RETENTION_RATE = 0.90
+
 
 def is_valid_parquet(file_path):
     """Kiểm tra xem tệp có đúng định dạng Parquet hợp lệ hay không."""
@@ -27,17 +41,27 @@ def is_valid_parquet(file_path):
     except Exception:
         return False
 
-def clean_and_transform_bronze(spark, input_path, silver_path):
+def clean_and_transform_bronze(spark, input_path, silver_path, quarantine_path):
     """
-    Reads raw parquet file from input_path, performs data cleaning, 
-    calculates derived columns, and writes to Delta format in silver_path.
+    Reads raw parquet file from input_path, performs data cleaning with
+    quality validation, calculates derived columns, and writes to Delta
+    format in silver_path.
+    
+    Data Quality flow:
+    1. Read raw -> Cast types
+    2. Evaluate quality rules -> split into Valid + Quarantine branches
+    3. Assert quality metrics (retention rate, non-empty) -> HALT if violated
+    4. Write quarantine records to quarantine Delta table
+    5. Transform valid records -> Write to Silver Delta table
     """
+    source_file = os.path.basename(input_path)
     logger.info(f"Reading raw data from: {input_path}")
     
     # Read raw parquet data
     df_raw = spark.read.parquet(input_path)
     
-    logger.info(f"Total raw records read: {df_raw.count()}")
+    total_raw_count = df_raw.count()
+    logger.info(f"Total raw records read: {total_raw_count}")
     
     # 1. Clean column names (strip, lowercase, replace spaces/dots with underscores)
     # NOTE: .lower() is critical — raw NYC Parquet files use mixed case (e.g. VendorID, PULocationID)
@@ -65,28 +89,37 @@ def clean_and_transform_bronze(spark, input_path, silver_path):
         .withColumn("congestion_surcharge", F.col("congestion_surcharge").cast(DoubleType())) \
         .withColumn("airport_fee", F.col("airport_fee").cast(DoubleType()))
         
-    # 3. Filter invalid/erroneous records
-    # - trip_distance must be greater than 0
-    # - total_amount must be greater than 0
-    # - pickup and dropoff datetimes must not be null
-    # - dropoff datetime must be strictly after pickup datetime
-    # - pickup datetime must be within a sane range (guards against corrupted records with year 2001 or 2088)
-    df_filtered = df_casted.filter(
-        (F.col("trip_distance") > 0.0) &
-        (F.col("total_amount") > 0.0) &
-        (F.col("tpep_pickup_datetime").isNotNull()) &
-        (F.col("tpep_dropoff_datetime").isNotNull()) &
-        (F.col("tpep_dropoff_datetime") > F.col("tpep_pickup_datetime")) &
-        (F.col("tpep_pickup_datetime") >= F.lit("2023-01-01").cast(TimestampType())) &
-        (F.col("tpep_pickup_datetime") <= F.lit("2026-12-31").cast(TimestampType()))
+    # -----------------------------------------------------------------------
+    # 3. DATA QUALITY GATE — Replace old silent filter() with validation
+    # -----------------------------------------------------------------------
+    # Evaluate quality rules: split into valid + quarantine branches
+    df_valid, df_quarantine = evaluate_quality_rules(df_casted)
+    
+    # Cache the valid DataFrame to avoid recomputation for count + write
+    df_valid.cache()
+    valid_count = df_valid.count()
+    quarantine_count = total_raw_count - valid_count
+    
+    # Assert quality metrics — raises DataQualityValidationError on failure
+    # This is the CIRCUIT BREAKER: if data quality is unacceptable, the
+    # pipeline halts HERE instead of silently writing empty data to Silver.
+    assert_quality_metrics(
+        total_raw_count=total_raw_count,
+        valid_count=valid_count,
+        quarantine_count=quarantine_count,
+        min_retention_rate=MIN_RETENTION_RATE,
+        source_file=source_file,
     )
     
-    # 4. Calculate derived columns
+    # Write quarantine records (append mode — preserves history for audit)
+    write_quarantine(df_quarantine, quarantine_path, source_file=source_file)
+    
+    # 4. Calculate derived columns on VALID records only
     # - trip_duration_seconds: difference in seconds between dropoff and pickup
     # - hour_of_day: hour of pickup (0-23)
     # - day_of_week: day of week of pickup (1=Sunday, 7=Saturday)
     # - year_month: string format YYYY-MM based on pickup datetime for partitioning
-    df_transformed = df_filtered \
+    df_transformed = df_valid \
         .withColumn("trip_duration_seconds", 
                     (F.unix_timestamp("tpep_dropoff_datetime") - F.unix_timestamp("tpep_pickup_datetime")).cast(IntegerType())) \
         .withColumn("hour_of_day", F.hour("tpep_pickup_datetime")) \
@@ -106,7 +139,10 @@ def clean_and_transform_bronze(spark, input_path, silver_path):
         .save(silver_path)
         
     # Log current processed records count
-    logger.info(f"Successfully processed and saved partition. Records in current batch: {df_transformed.count()}")
+    logger.info(f"Successfully processed and saved partition. Records in current batch: {valid_count}")
+    
+    # Unpersist cached DataFrame to free memory
+    df_valid.unpersist()
     
     # Clear Spark internal catalog cache to release JVM heap memory across loop iterations
     spark.catalog.clearCache()
@@ -125,11 +161,20 @@ def main():
     
     silver_path = get_lakehouse_path("silver")
     
+    # Resolve quarantine path (sibling of silver in the lakehouse)
+    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    quarantine_path = os.path.join(base_dir, "data", "lakehouse", "quarantine")
+    os.makedirs(quarantine_path, exist_ok=True)
+    
+    # Track whether ANY file caused a critical quality failure
+    critical_failures = []
+    
     if args.input_file:
         if not os.path.exists(args.input_file):
             logger.error(f"Provided input file does not exist: {args.input_file}")
             sys.exit(1)
-        clean_and_transform_bronze(spark, args.input_file, silver_path)
+        # Single file mode — let DataQualityValidationError propagate directly
+        clean_and_transform_bronze(spark, args.input_file, silver_path, quarantine_path)
     else:
         # If no file is specified, process all files in data/raw
         script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -159,9 +204,17 @@ def main():
                 continue
 
             try:
-                clean_and_transform_bronze(spark, file_path, silver_path)
+                clean_and_transform_bronze(spark, file_path, silver_path, quarantine_path)
+            except DataQualityValidationError as dqe:
+                # DATA QUALITY FAILURE — record it and continue to next file
+                # but DO NOT swallow silently. We accumulate failures and
+                # exit with code 1 at the end so Airflow marks the task RED.
+                logger.error(f"[DATA QUALITY FAILURE] {file_name}: {dqe}")
+                critical_failures.append(file_name)
+                continue
             except Exception as e:
                 logger.error(f"Lỗi khi xử lý file {file_name}: {e}")
+                critical_failures.append(file_name)
                 continue
             
         # Log total records in Silver layer once after all files are processed
@@ -170,6 +223,16 @@ def main():
             logger.info(f"All files processed. Total records in Silver Lakehouse: {df_silver_total.count()}")
 
     spark.stop()
+    
+    # EXIT WITH ERROR CODE if any file had critical quality failures
+    if critical_failures:
+        logger.error(
+            f"Pipeline completed WITH FAILURES. "
+            f"{len(critical_failures)} file(s) failed data quality checks: "
+            f"{', '.join(critical_failures)}"
+        )
+        sys.exit(1)
+    
     logger.info("Bronze to Silver pipeline completed successfully.")
 
 if __name__ == "__main__":
