@@ -217,6 +217,15 @@ docker compose down
 ![Task 2](./images/task2.png)
 ![Task 3](./images/task3.png)
 
+### Metabase Analytics Dashboard
+This dashboard was built using the Gold Layer PostgreSQL database to answer key business requirements:
+- **Pricing & Revenue Analysis**: Revenue per mile by Rate Code.
+- **Financial Structure**: Impact of Congestion Surcharge on Tipping.
+- **Demand Forecasting**: Golden Hours for Revenue.
+- **Service Quality**: Correlation Between Traffic Jams and Zero Tips.
+
+![Metabase Dashboard](./images/sample%20dashboard.png)
+
 ---
 
 ## 🔒 Security & Git Hygiene

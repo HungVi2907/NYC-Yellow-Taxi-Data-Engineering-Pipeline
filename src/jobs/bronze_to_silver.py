@@ -100,6 +100,11 @@ def clean_and_transform_bronze(spark, input_path, silver_path, quarantine_path):
     valid_count = df_valid.count()
     quarantine_count = total_raw_count - valid_count
     
+    # Write quarantine records (append mode — preserves history for audit)
+    # We must write quarantine data BEFORE asserting quality metrics, otherwise
+    # the pipeline halts and quarantine records are lost.
+    write_quarantine(df_quarantine, quarantine_path, source_file=source_file)
+
     # Assert quality metrics — raises DataQualityValidationError on failure
     # This is the CIRCUIT BREAKER: if data quality is unacceptable, the
     # pipeline halts HERE instead of silently writing empty data to Silver.
@@ -110,9 +115,6 @@ def clean_and_transform_bronze(spark, input_path, silver_path, quarantine_path):
         min_retention_rate=MIN_RETENTION_RATE,
         source_file=source_file,
     )
-    
-    # Write quarantine records (append mode — preserves history for audit)
-    write_quarantine(df_quarantine, quarantine_path, source_file=source_file)
     
     # 4. Calculate derived columns on VALID records only
     # - trip_duration_seconds: difference in seconds between dropoff and pickup

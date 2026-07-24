@@ -39,8 +39,8 @@ REQUIRED_NON_NULL_COLUMNS = [
 
 # Domain value constraints: column -> set of allowed values
 DOMAIN_VALUE_RULES = {
-    "ratecodeid": [1, 2, 3, 4, 5, 6],
-    "payment_type": [1, 2, 3, 4, 5, 6],
+    "ratecodeid": [1, 2, 3, 4, 5, 6, 99], # Added 99 as occasionally present in raw data
+    "payment_type": [0, 1, 2, 3, 4, 5, 6], # Added 0 for new parquet data standard
 }
 
 # Numeric columns that must be strictly positive
