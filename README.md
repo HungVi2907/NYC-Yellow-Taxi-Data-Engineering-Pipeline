@@ -2,65 +2,25 @@
 
 This project loads monthly NYC Taxi & Limousine Commission (TLC) Yellow Taxi trip files into a Medallion pipeline. Python downloads the source files, PySpark validates and transforms trips, and Delta Lake stores the Silver and Gold tables. The Gold job also attempts to load PostgreSQL for Metabase.
 
-```mermaid
-%%{init: {"flowchart": {"curve": "linear", "rankSpacing": 30, "nodeSpacing": 25, "subGraphTitleMargin": {"top": 6, "bottom": 16}}}}%%
-flowchart TB
-    TLC(["NYC TLC CDN"])
-    subgraph Bronze["1. Bronze · data/raw/"]
-        Download["Python · Download source files"]
-        Raw[("Trip Parquet")]
-        Zones[("Taxi zone CSV")]
-        Download --> Raw & Zones
-    end
-    subgraph SilverLayer["2. Silver · Clean and validate"]
-        Clean["PySpark · Normalize and validate"]
-        Silver[("Silver Delta")]
-        Clean -->|"Valid and in scope"| Silver
-    end
-    Reject[("Quarantine Delta")]
-    subgraph GoldLayer["3. Gold · Model for analytics"]
-        Model["PySpark · Build fact and dimensions"]
-        Gold[("Gold Delta")]
-        Model --> Gold
-    end
-    subgraph Serving["4. BI serving"]
-        PG[("PostgreSQL")]
-        BI["Metabase"]
-        PG -->|"SQL queries"| BI
-    end
+## Tech Stack
 
-    TLC --> Download
-    Raw --> Clean
-    Clean -->|"Rejected rows"| Reject
-    Silver --> Model
-    Zones -.->|"Geographic lookup"| Model
-    Model -->|"JDBC"| PG
-
-    classDef default fill:#ffffff,stroke:#64748b,color:#1e293b
-    classDef source fill:#eceff1,stroke:#607d8b,color:#263238,stroke-width:2px
-    classDef quality fill:#ffebee,stroke:#c62828,color:#651b1b
-    classDef quarantine fill:#fff3e0,stroke:#e65100,color:#733000
-    classDef database fill:#efe5fd,stroke:#7c4dff,color:#3f2677
-    classDef dashboard fill:#fce4ec,stroke:#c2185b,color:#72133a
-    class TLC source
-    class Clean quality
-    class Reject quarantine
-    class PG database
-    class BI dashboard
-    style Bronze fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#0a4164
-    style SilverLayer fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1e5024
-    style GoldLayer fill:#fff8e1,stroke:#d49a00,stroke-width:2px,color:#624600
-    style Serving fill:#faf5ff,stroke:#7c4dff,stroke-width:2px,color:#3f2677
-```
-
-## Stack and orchestration
-
-| Component | Repository configuration |
+| Area | Tools |
 | --- | --- |
-| Batch processing | PySpark 3.5.3, Delta Lake 3.1.0 |
-| Spark defaults | `local[2]`, `2048m` driver memory, 8 shuffle partitions, 8 default parallelism |
-| Orchestration | Local Python runner or Apache Airflow 2.8.1 with `LocalExecutor` |
-| Database and BI | PostgreSQL 13, PostgreSQL JDBC 42.6.0, Metabase (`metabase/metabase:latest`) |
+| Ingestion and configuration | Python 3.10 locally, `urllib`, PyYAML |
+| Batch processing | PySpark 3.5.3 |
+| Data storage | Parquet, Delta Lake 3.1.0 |
+| Orchestration | Apache Airflow 2.8.1 with `LocalExecutor` or the local Python runner |
+| Serving database | PostgreSQL 13 via PostgreSQL JDBC 42.6.0 |
+| BI | Metabase |
+| Local deployment | Docker Compose |
+
+Spark defaults to `local[2]` with `2048m` driver memory, 8 shuffle partitions and 8 default parallelism.
+
+## Pipeline overview
+
+![Pipeline overview showing Airflow, the Medallion layers, data quality, PostgreSQL and Metabase](images/Component%20Diagrams.png)
+
+## Orchestration
 
 The [Airflow DAG](dags/nyc_taxi_dag.py) runs monthly or on demand. It allows one active run, disables catchup, and runs the following tasks in order. Bronze → Silver has zero automatic retries. A failed Silver task blocks the downstream Gold task.
 
@@ -74,44 +34,7 @@ The [downloader](src/ingestion/download_nyc_taxi.py) uses the NYC TLC CDN. It lo
 
 Bronze is `data/raw/`. It contains the original `yellow_tripdata_YYYY-MM.parquet` files and `taxi_zone_lookup.csv`. The download job fetches the lookup CSV if absent. It reuses local Parquet files whose header and footer contain `PAR1`, downloads through a temporary file in 128 KiB chunks, and logs failures before moving to the next month. The year range controls which files are requested, so available data depends on which monthly downloads succeeded.
 
-```mermaid
-%%{init: {"flowchart": {"curve": "linear", "rankSpacing": 28, "nodeSpacing": 24, "subGraphTitleMargin": {"top": 6, "bottom": 16}}}}%%
-flowchart TB
-    Start(["Start download job"])
-    subgraph Lookup["Taxi zone lookup"]
-        CSV{"CSV exists?"}
-        FetchCSV["Try to fetch CSV"]
-        CSV -->|"No"| FetchCSV
-    end
-    subgraph Months["Monthly trip files"]
-        Scan["For each month in the year range"]
-        Local{"Local Parquet passes<br/>the PAR1 check?"}
-        Download["Stream to .tmp and rename<br/>after successful download"]
-        Verify{"Download succeeded<br/>and PAR1 matches?"}
-        Skip["Log failure and continue"]
-        Raw[("Trip Parquet · data/raw/")]
-
-        Scan --> Local
-        Local -->|"Yes · reuse"| Raw
-        Local -->|"No"| Download --> Verify
-        Verify -->|"Yes · keep"| Raw
-        Verify -->|"No · clean up"| Skip
-    end
-
-    Start --> CSV
-    CSV -->|"Yes"| Scan
-    FetchCSV --> Scan
-
-    classDef default fill:#ffffff,stroke:#64748b,color:#1e293b
-    classDef bronze fill:#e1f5fe,stroke:#0288d1,color:#0a4164,stroke-width:2px
-    classDef decision fill:#ffebee,stroke:#c62828,color:#651b1b
-    classDef warning fill:#fff3e0,stroke:#e65100,color:#733000
-    class Start,Raw bronze
-    class CSV,Local,Verify decision
-    class Skip warning
-    style Lookup fill:#f5f7f8,stroke:#607d8b,color:#263238
-    style Months fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#0a4164
-```
+![Ingestion workflow for the taxi zone lookup and monthly trip files](images/task1.png)
 
 ## Silver · Validate and reconcile trips
 
@@ -125,49 +48,9 @@ Rejected rows are appended to `data/lakehouse/quarantine/` with their reasons, s
 - **Single file.** Use the filename as `source_file` and replace that source's rows with Delta `replaceWhere`. For an older Silver table without `source_file`, first rebuild with all historical raw files. Rows from different source files can share a pickup-month partition.
 - **Output.** Silver is partitioned by `year_month` derived from pickup time. It also stores `trip_duration_seconds`, `hour_of_day`, `day_of_week` and `source_file`. A full rebuild needs temporary disk space next to the Silver directory.
 
-```mermaid
-%%{init: {"flowchart": {"curve": "linear", "rankSpacing": 28, "nodeSpacing": 24, "subGraphTitleMargin": {"top": 6, "bottom": 16}}}}%%
-flowchart TB
-    Input[("Selected raw Parquet")]
-    Normalize["Normalize names and types<br/>Add missing optional columns"]
-    subgraph Quality["Per-file quality gate"]
-        Split{"Row passes rules?"}
-        Valid["Count valid rows"]
-        Quarantine[("Quarantine Delta<br/>Rejected rows and reasons")]
-        Gate{"Counts reconcile<br/>and retention ≥ 90%?"}
-        Split -->|"Yes"| Valid --> Gate
-        Split -->|"No"| Quarantine --> Gate
-    end
-    Fail(["Fail Silver task"])
-    subgraph Publish["Silver publication"]
-        Scope["Keep configured pickup years"]
-        Mode{"Write mode?"}
-        Full["Stage, verify and overwrite"]
-        Single["Replace rows for source_file"]
-        Silver[("Silver Delta<br/>Partitioned by pickup month")]
-        Scope --> Mode
-        Mode -->|"Full run"| Full
-        Mode -->|"Single file"| Single
-        Full --> Silver
-        Single --> Silver
-    end
+![Earlier Silver workflow illustrating normalization, quality checks and quarantine](images/task2.png)
 
-    Input --> Normalize --> Split
-    Gate -->|"Pass"| Scope
-    Gate -->|"Fail"| Fail
-
-    classDef default fill:#ffffff,stroke:#64748b,color:#1e293b
-    classDef bronze fill:#e1f5fe,stroke:#0288d1,color:#0a4164
-    classDef quality fill:#ffebee,stroke:#c62828,color:#651b1b,stroke-width:2px
-    classDef quarantine fill:#fff3e0,stroke:#e65100,color:#733000
-    classDef silver fill:#e8f5e9,stroke:#388e3c,color:#1e5024,stroke-width:2px
-    class Input bronze
-    class Split,Gate,Fail quality
-    class Quarantine quarantine
-    class Mode,Silver silver
-    style Quality fill:#fff5f5,stroke:#c62828,stroke-width:2px,color:#651b1b
-    style Publish fill:#f0faf1,stroke:#388e3c,stroke-width:2px,color:#1e5024
-```
+*The current Silver job stops at the first failed quality gate. A full run stages the validated rows before publishing the table.*
 
 ### Regression check with real TLC files
 
@@ -188,46 +71,9 @@ Gold Delta tables live under `data/gold/nyc_taxi_metrics/`. The fact write repla
 
 **Date coverage.** `dim_date` has one row per distinct pickup date present in Silver. Dates with no trips in the current data have no row. Each full Gold run replaces the date dimension and fact table from the same Silver snapshot.
 
-```mermaid
-%%{init: {"flowchart": {"curve": "linear", "rankSpacing": 28, "nodeSpacing": 24, "subGraphTitleMargin": {"top": 6, "bottom": 16}}}}%%
-flowchart TB
-    Silver[("Silver Delta")]
-    Gate{"Silver has rows?"}
-    Fail(["Fail Gold task"])
-    Lookup[("Taxi zone CSV")]
-    subgraph Model["Gold table construction"]
-        Dimensions["Build dimensions for codes, dates and hours<br/>Add zone and borough if CSV exists"]
-        Fact["Build fact_taxi_trips<br/>Hash trip ID and derive lookup keys"]
-        Dimensions --> Fact
-    end
-    Write["Per-table outputs"]
-    Delta[("Gold Delta")]
-    Postgres[("PostgreSQL")]
-    Metabase["Metabase"]
+![Earlier Gold workflow illustrating dimension and fact tables and both storage destinations](images/task3.png)
 
-    Silver --> Gate
-    Gate -->|"Yes"| Dimensions
-    Gate -->|"No"| Fail
-    Lookup -.-> Dimensions
-    Dimensions & Fact --> Write
-    Write -->|"Delta overwrite"| Delta
-    Write -->|"JDBC attempt"| Postgres -->|"SQL queries"| Metabase
-
-    classDef default fill:#ffffff,stroke:#64748b,color:#1e293b
-    classDef bronze fill:#e1f5fe,stroke:#0288d1,color:#0a4164
-    classDef silver fill:#e8f5e9,stroke:#388e3c,color:#1e5024
-    classDef quality fill:#ffebee,stroke:#c62828,color:#651b1b,stroke-width:2px
-    classDef gold fill:#fff8e1,stroke:#d49a00,color:#624600,stroke-width:2px
-    classDef database fill:#efe5fd,stroke:#7c4dff,color:#3f2677
-    classDef dashboard fill:#fce4ec,stroke:#c2185b,color:#72133a
-    class Lookup bronze
-    class Silver silver
-    class Gate,Fail quality
-    class Write,Delta gold
-    class Postgres database
-    class Metabase dashboard
-    style Model fill:#fff8e1,stroke:#d49a00,stroke-width:2px,color:#624600
-```
+*The current Gold job checks Silver before writing any dimensions.*
 
 ## Run locally
 
