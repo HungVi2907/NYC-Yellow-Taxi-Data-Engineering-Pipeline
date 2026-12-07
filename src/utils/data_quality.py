@@ -166,7 +166,8 @@ def evaluate_quality_rules(df_casted: DataFrame):
     tuple[DataFrame, DataFrame]
         ``(df_valid, df_quarantine)``
     """
-    valid_condition = _build_quality_condition()
+    # SQL NULL fails validation and must go to quarantine, not disappear.
+    valid_condition = F.coalesce(_build_quality_condition(), F.lit(False))
 
     df_valid = df_casted.filter(valid_condition)
     df_quarantine = df_casted.filter(~valid_condition).withColumn(
@@ -253,7 +254,7 @@ def assert_quality_metrics(
     logger.info(f"[DATA QUALITY PASSED] Source '{source_file}' meets all thresholds.")
 
 
-def write_quarantine(df_quarantine: DataFrame, quarantine_path: str, source_file: str = "unknown"):
+def write_quarantine(df_quarantine: DataFrame, quarantine_path: str, source_file: str = "unknown") -> int:
     """
     Persists quarantine records to a Delta table at ``quarantine_path``,
     partitioned by ``year_month`` derived from pickup datetime.
@@ -261,6 +262,8 @@ def write_quarantine(df_quarantine: DataFrame, quarantine_path: str, source_file
     Each record is additionally stamped with:
     - ``quarantine_source_file``: the original Bronze file name.
     - ``quarantine_timestamp``: UTC timestamp of when the record was quarantined.
+
+    Returns the number of rows written for this batch.
 
     Parameters
     ----------
@@ -274,7 +277,7 @@ def write_quarantine(df_quarantine: DataFrame, quarantine_path: str, source_file
     count = df_quarantine.count()
     if count == 0:
         logger.info(f"No quarantine records to write for '{source_file}'. Skipping.")
-        return
+        return 0
 
     logger.info(f"Writing {count:,} quarantine records to: {quarantine_path}")
 
@@ -295,9 +298,11 @@ def write_quarantine(df_quarantine: DataFrame, quarantine_path: str, source_file
     else:
         partition_col = None
 
-    writer = df_out.write.format("delta").mode("append")
+    # Existing tables may predate optional fields added by newer source years.
+    writer = df_out.write.format("delta").mode("append").option("mergeSchema", "true")
     if partition_col:
         writer = writer.partitionBy(partition_col)
     writer.save(quarantine_path)
 
     logger.info(f"Quarantine write complete for '{source_file}'.")
+    return count

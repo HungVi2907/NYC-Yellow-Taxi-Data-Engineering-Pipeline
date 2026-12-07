@@ -2,6 +2,8 @@ import os
 import sys
 import argparse
 import logging
+import re
+import tempfile
 from pyspark.sql import functions as F
 from pyspark.sql.types import IntegerType, DoubleType, TimestampType
 
@@ -27,6 +29,12 @@ logger = logging.getLogger("BronzeToSilver")
 # If fewer than this fraction survive filtering, the pipeline halts.
 MIN_RETENTION_RATE = 0.90
 
+# Optional source fields introduced in newer NYC TLC files. Older files use NULL.
+OPTIONAL_SOURCE_COLUMNS = {
+    "cbd_congestion_fee": "double",
+    "request_source": "string",
+}
+
 
 def is_valid_parquet(file_path):
     """Kiểm tra xem tệp có đúng định dạng Parquet hợp lệ hay không."""
@@ -41,27 +49,47 @@ def is_valid_parquet(file_path):
     except Exception:
         return False
 
-def clean_and_transform_bronze(spark, input_path, silver_path, quarantine_path):
-    """
-    Reads raw parquet file from input_path, performs data cleaning with
-    quality validation, calculates derived columns, and writes to Delta
-    format in silver_path.
-    
-    Data Quality flow:
-    1. Read raw -> Cast types
-    2. Evaluate quality rules -> split into Valid + Quarantine branches
-    3. Assert quality metrics (retention rate, non-empty) -> HALT if violated
-    4. Write quarantine records to quarantine Delta table
-    5. Transform valid records -> Write to Silver Delta table
-    """
-    source_file = os.path.basename(input_path)
+def _source_name(input_path):
+    return os.path.basename(os.path.normpath(input_path))
+
+
+def _report_pickup_months(df_casted, source_file):
+    """Audit pickup months against the filename without rejecting spillover."""
+    match = re.fullmatch(r"yellow_tripdata_(\d{4})-(0[1-9]|1[0-2])\.parquet", source_file)
+    if match is None:
+        logger.warning("Source month unavailable for %s; skipping filename month comparison.", source_file)
+        return df_casted.count()
+
+    year, month = map(int, match.groups())
+    source_month = year * 12 + month
+    rows = df_casted.groupBy(F.date_format("tpep_pickup_datetime", "yyyy-MM").alias("month")).count().collect()
+    same = adjacent = other = missing = 0
+    for row in rows:
+        if row.month is None:
+            missing += row["count"]
+            continue
+        pickup_year, pickup_month = map(int, row.month.rsplit("-", 1))
+        distance = abs(pickup_year * 12 + pickup_month - source_month)
+        if distance == 0:
+            same += row["count"]
+        elif distance == 1:
+            adjacent += row["count"]
+        else:
+            other += row["count"]
+    logger.info(
+        "Pickup months for %s (source=%04d-%02d): same=%d adjacent=%d other=%d missing_pickup=%d",
+        source_file, year, month, same, adjacent, other, missing,
+    )
+    return same + adjacent + other + missing
+
+
+def _prepare_file(spark, input_path, quarantine_path):
+    """Normalize a source file, write its rejects, and return its valid rows."""
+    source_file = _source_name(input_path)
     logger.info(f"Reading raw data from: {input_path}")
     
     # Read raw parquet data
     df_raw = spark.read.parquet(input_path)
-    
-    total_raw_count = df_raw.count()
-    logger.info(f"Total raw records read: {total_raw_count}")
     
     # 1. Clean column names (strip, lowercase, replace spaces/dots with underscores)
     # NOTE: .lower() is critical — raw NYC Parquet files use mixed case (e.g. VendorID, PULocationID)
@@ -88,26 +116,21 @@ def clean_and_transform_bronze(spark, input_path, silver_path, quarantine_path):
         .withColumn("total_amount", F.col("total_amount").cast(DoubleType())) \
         .withColumn("congestion_surcharge", F.col("congestion_surcharge").cast(DoubleType())) \
         .withColumn("airport_fee", F.col("airport_fee").cast(DoubleType()))
-        
-    # -----------------------------------------------------------------------
-    # 3. DATA QUALITY GATE — Replace old silent filter() with validation
-    # -----------------------------------------------------------------------
-    # Evaluate quality rules: split into valid + quarantine branches
-    df_valid, df_quarantine = evaluate_quality_rules(df_casted)
-    
-    # Cache the valid DataFrame to avoid recomputation for count + write
-    df_valid.cache()
-    valid_count = df_valid.count()
-    quarantine_count = total_raw_count - valid_count
-    
-    # Write quarantine records (append mode — preserves history for audit)
-    # We must write quarantine data BEFORE asserting quality metrics, otherwise
-    # the pipeline halts and quarantine records are lost.
-    write_quarantine(df_quarantine, quarantine_path, source_file=source_file)
 
-    # Assert quality metrics — raises DataQualityValidationError on failure
-    # This is the CIRCUIT BREAKER: if data quality is unacceptable, the
-    # pipeline halts HERE instead of silently writing empty data to Silver.
+    # Normalize optional fields before branching so Silver and quarantine agree.
+    # Required columns above remain mandatory and retain their quality checks.
+    for column_name, data_type in OPTIONAL_SOURCE_COLUMNS.items():
+        value = F.col(column_name) if column_name in df_casted.columns else F.lit(None)
+        df_casted = df_casted.withColumn(column_name, value.cast(data_type))
+
+    total_raw_count = _report_pickup_months(df_casted, source_file)
+    df_valid, df_quarantine = evaluate_quality_rules(df_casted)
+    valid_count = df_valid.count()
+    quarantine_count = write_quarantine(df_quarantine, quarantine_path, source_file=source_file)
+    if valid_count + quarantine_count != total_raw_count:
+        raise DataQualityValidationError(
+            f"{source_file}: raw={total_raw_count}, valid={valid_count}, quarantine={quarantine_count}"
+        )
     assert_quality_metrics(
         total_raw_count=total_raw_count,
         valid_count=valid_count,
@@ -116,43 +139,81 @@ def clean_and_transform_bronze(spark, input_path, silver_path, quarantine_path):
         source_file=source_file,
     )
     
-    # 4. Calculate derived columns on VALID records only
-    # - trip_duration_seconds: difference in seconds between dropoff and pickup
-    # - hour_of_day: hour of pickup (0-23)
-    # - day_of_week: day of week of pickup (1=Sunday, 7=Saturday)
-    # - year_month: string format YYYY-MM based on pickup datetime for partitioning
     df_transformed = df_valid \
-        .withColumn("trip_duration_seconds", 
+        .withColumn("trip_duration_seconds",
                     (F.unix_timestamp("tpep_dropoff_datetime") - F.unix_timestamp("tpep_pickup_datetime")).cast(IntegerType())) \
         .withColumn("hour_of_day", F.hour("tpep_pickup_datetime")) \
         .withColumn("day_of_week", F.dayofweek("tpep_pickup_datetime")) \
-        .withColumn("year_month", F.date_format("tpep_pickup_datetime", "yyyy-MM"))
-        
-    logger.info(f"Writing cleaned and transformed data to: {silver_path}")
-    
-    # Enable dynamic partition overwrite to safely replace only the partitions present in df
-    spark.conf.set("spark.sql.sources.partitionOverwriteMode", "dynamic")
-    
-    # Write to Delta table partitioned by year_month
-    df_transformed.write \
-        .format("delta") \
-        .mode("overwrite") \
-        .partitionBy("year_month") \
-        .save(silver_path)
-        
-    # Log current processed records count
-    logger.info(f"Successfully processed and saved partition. Records in current batch: {valid_count}")
-    
-    # Unpersist cached DataFrame to free memory
-    df_valid.unpersist()
-    
-    # Clear Spark internal catalog cache to release JVM heap memory across loop iterations
-    spark.catalog.clearCache()
-    
-    # Optional: Vacuum table to clean up old files if necessary
-    # from delta.tables import DeltaTable
-    # deltaTable = DeltaTable.forPath(spark, silver_path)
-    # deltaTable.vacuum(168.0) # retain 7 days
+        .withColumn("year_month", F.date_format("tpep_pickup_datetime", "yyyy-MM")) \
+        .withColumn("source_file", F.lit(source_file))
+    return df_transformed, valid_count
+
+
+def _silver_writer(rows):
+    return (rows.write.format("delta").mode("overwrite")
+            .option("partitionOverwriteMode", "static").option("mergeSchema", "true")
+            .partitionBy("year_month"))
+
+
+def clean_and_transform_bronze(spark, input_path, silver_path, quarantine_path):
+    """Load or replace only one source file in a Silver table with provenance."""
+    has_silver = os.path.isdir(os.path.join(silver_path, "_delta_log"))
+    if has_silver and "source_file" not in spark.read.format("delta").load(silver_path).columns:
+        raise DataQualityValidationError("Run a full Silver rebuild before updating an individual file.")
+
+    rows, expected_count = _prepare_file(spark, input_path, quarantine_path)
+    source_file = _source_name(input_path)
+    writer = _silver_writer(rows)
+    if has_silver:
+        # Encode the filename as a SQL literal regardless of quotes or backslashes.
+        source_hex = source_file.encode("utf-8").hex()
+        writer = writer.option("replaceWhere", f"source_file = decode(X'{source_hex}', 'UTF-8')")
+    else:
+        # A concurrent first writer must not replace a table it did not read.
+        writer = writer.mode("errorifexists")
+    writer.save(silver_path)
+    saved_rows = spark.read.format("delta").load(silver_path).where(F.col("source_file") == source_file)
+    _check_count(saved_rows, expected_count, source_file)
+
+
+def _check_count(rows, expected_count, label):
+    actual_count = rows.count()
+    if actual_count != expected_count:
+        raise DataQualityValidationError(f"{label}: expected {expected_count:,} rows, found {actual_count:,}.")
+    logger.info("%s: verified %s rows.", label, f"{actual_count:,}")
+
+
+def rebuild_silver(spark, input_paths, silver_path, quarantine_path):
+    """Validate all inputs and publish one complete Silver snapshot."""
+    input_paths = list(input_paths)
+    source_names = [_source_name(path) for path in input_paths]
+    if not source_names or len(source_names) != len(set(source_names)):
+        raise DataQualityValidationError("Silver rebuild requires at least one input and unique source filenames.")
+
+    if os.path.isdir(os.path.join(silver_path, "_delta_log")):
+        previous = spark.read.format("delta").load(silver_path)
+        if "source_file" in previous.columns:
+            missing = (previous.select("source_file")
+                       .where(~F.col("source_file").isin(source_names)).distinct().collect())
+            if missing:
+                filenames = ", ".join(sorted(row.source_file for row in missing))
+                raise DataQualityValidationError(f"Raw files missing from Silver rebuild: {filenames}")
+
+    silver_parent = os.path.dirname(os.path.abspath(silver_path))
+    os.makedirs(silver_parent, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="silver-stage-", dir=silver_parent) as stage:
+        staged_path = os.path.join(stage, "valid")
+        total_valid = 0
+        for index, path in enumerate(input_paths, 1):
+            logger.info("[%d/%d] Processing %s", index, len(source_names), _source_name(path))
+            rows, count = _prepare_file(spark, path, quarantine_path)
+            rows.write.mode("append").parquet(staged_path)
+            total_valid += count
+
+        staged_rows = spark.read.option("mergeSchema", "true").parquet(staged_path)
+        _check_count(staged_rows, total_valid, "Staged Silver")
+        _silver_writer(staged_rows).save(silver_path)
+        _check_count(spark.read.format("delta").load(silver_path), total_valid, "Published Silver")
 
 def main():
     parser = argparse.ArgumentParser(description="NYC Yellow Taxi Bronze to Silver Job")
@@ -168,73 +229,23 @@ def main():
     quarantine_path = os.path.join(base_dir, "data", "lakehouse", "quarantine")
     os.makedirs(quarantine_path, exist_ok=True)
     
-    # Track whether ANY file caused a critical quality failure
-    critical_failures = []
-    
-    if args.input_file:
-        if not os.path.exists(args.input_file):
-            logger.error(f"Provided input file does not exist: {args.input_file}")
-            sys.exit(1)
-        # Single file mode — let DataQualityValidationError propagate directly
-        clean_and_transform_bronze(spark, args.input_file, silver_path, quarantine_path)
-    else:
-        # If no file is specified, process all files in data/raw
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        workspace_dir = os.path.dirname(os.path.dirname(script_dir))
-        raw_dir = os.path.join(workspace_dir, "data", "raw")
-        if not os.path.exists(raw_dir):
-            logger.error(f"Raw data directory not found: {raw_dir}")
-            sys.exit(1)
-            
-        parquet_files = [os.path.join(raw_dir, f) for f in os.listdir(raw_dir) if f.endswith(".parquet")]
-        if not parquet_files:
-            logger.warning("No raw parquet files found in data/raw.")
-            sys.exit(0)
-            
-        logger.info(f"Found {len(parquet_files)} raw files to process.")
-        
-        # Sort files to process them chronologically
-        parquet_files.sort()
-        
-        # Process each file
-        for idx, file_path in enumerate(parquet_files):
-            file_name = os.path.basename(file_path)
-            logger.info(f"[{idx+1}/{len(parquet_files)}] Processing file: {file_name}")
-            
-            if not is_valid_parquet(file_path):
-                logger.warning(f"[BỎ QUA] Tệp {file_name} không hợp lệ hoặc bị hỏng (thiếu Parquet Magic Bytes). Tệp này sẽ bị bỏ qua!")
-                continue
+    try:
+        if args.input_file:
+            if not os.path.isdir(args.input_file) and not is_valid_parquet(args.input_file):
+                raise DataQualityValidationError(f"Invalid input Parquet file: {args.input_file}")
+            clean_and_transform_bronze(spark, args.input_file, silver_path, quarantine_path)
+        else:
+            raw_dir = os.path.join(base_dir, "data", "raw")
+            parquet_files = sorted(
+                os.path.join(raw_dir, name) for name in os.listdir(raw_dir) if name.endswith(".parquet")
+            )
+            for path in parquet_files:
+                if not is_valid_parquet(path):
+                    raise DataQualityValidationError(f"Invalid input Parquet file: {path}")
+            rebuild_silver(spark, parquet_files, silver_path, quarantine_path)
+    finally:
+        spark.stop()
 
-            try:
-                clean_and_transform_bronze(spark, file_path, silver_path, quarantine_path)
-            except DataQualityValidationError as dqe:
-                # DATA QUALITY FAILURE — record it and continue to next file
-                # but DO NOT swallow silently. We accumulate failures and
-                # exit with code 1 at the end so Airflow marks the task RED.
-                logger.error(f"[DATA QUALITY FAILURE] {file_name}: {dqe}")
-                critical_failures.append(file_name)
-                continue
-            except Exception as e:
-                logger.error(f"Lỗi khi xử lý file {file_name}: {e}")
-                critical_failures.append(file_name)
-                continue
-            
-        # Log total records in Silver layer once after all files are processed
-        if os.path.exists(silver_path):
-            df_silver_total = spark.read.format("delta").load(silver_path)
-            logger.info(f"All files processed. Total records in Silver Lakehouse: {df_silver_total.count()}")
-
-    spark.stop()
-    
-    # EXIT WITH ERROR CODE if any file had critical quality failures
-    if critical_failures:
-        logger.error(
-            f"Pipeline completed WITH FAILURES. "
-            f"{len(critical_failures)} file(s) failed data quality checks: "
-            f"{', '.join(critical_failures)}"
-        )
-        sys.exit(1)
-    
     logger.info("Bronze to Silver pipeline completed successfully.")
 
 if __name__ == "__main__":

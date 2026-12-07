@@ -1,14 +1,36 @@
 import os
 import sys
+import shutil
 import yaml
 from pyspark.sql import SparkSession
 
 import platform
 
+def find_java_home():
+    """Find a valid Java home without depending on a machine-specific path."""
+    current_java_home = os.environ.get("JAVA_HOME")
+    if current_java_home and os.path.isdir(current_java_home):
+        return current_java_home
+
+    project_java_home = r"C:\app\ASUS\product\26ai\dbhomeFree\jdk"
+    if os.path.isdir(project_java_home):
+        return project_java_home
+
+    java_executable = shutil.which("java")
+    if java_executable:
+        java_home = os.path.dirname(os.path.dirname(os.path.abspath(java_executable)))
+        if os.path.isdir(java_home):
+            return java_home
+
+    return None
+
+
 # Programmatically set JAVA_HOME and HADOOP_HOME for Windows execution
 if platform.system() == "Windows":
     base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    os.environ['JAVA_HOME'] = r"C:\app\ASUS\product\26ai\dbhomeFree\jdk"
+    java_home = find_java_home()
+    if java_home:
+        os.environ['JAVA_HOME'] = java_home
     hadoop_home = os.path.join(base_dir, "data", "hadoop")
     os.environ['HADOOP_HOME'] = hadoop_home
     os.environ['PATH'] = os.path.join(hadoop_home, "bin") + os.pathsep + os.environ.get('PATH', '')

@@ -1,240 +1,142 @@
 # NYC Yellow Taxi Data Engineering Pipeline
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-[![Apache Spark](https://img.shields.io/badge/Apache%20Spark-3.5-orange.svg)](https://spark.apache.org/)
-[![Delta Lake](https://img.shields.io/badge/Delta%20Lake-3.1-blue.svg)](https://delta.io/)
-[![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-2.8-teal.svg)](https://airflow.apache.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-13-blue.svg)](https://www.postgresql.org/)
-[![Metabase](https://img.shields.io/badge/Metabase-Latest-svg)](https://www.metabase.com/)
-[![Docker](https://img.shields.io/badge/Docker-Compose-blue.svg)](https://www.docker.com/)
+This project loads monthly NYC Taxi & Limousine Commission (TLC) Yellow Taxi trip files into a Medallion pipeline. Python downloads the source files, PySpark validates and transforms trips, and Delta Lake stores the Silver and Gold tables. The Gold job also attempts to load PostgreSQL for Metabase.
 
----
+![Pipeline architecture showing raw files, Silver and Gold Delta, PostgreSQL and Metabase](images/pipeline-architecture.svg)
 
-## 🚀 Project Overview
+## Stack and orchestration
 
-An end-to-end Data Engineering pipeline designed to ingest, clean, transform, and serve the **NYC TLC Yellow Taxi** dataset. Built upon the **Medallion Lakehouse Architecture** (Bronze 🥉, Silver 🥈, Gold 🥇), this project processes large-scale batch trip data, models it into a **Snowflake Schema**, and loads the analytics layer into both **Delta Lake** and **PostgreSQL** for BI reporting via **Metabase**.
+| Component | Repository configuration |
+| --- | --- |
+| Batch processing | PySpark 3.5.3, Delta Lake 3.1.0 |
+| Spark defaults | `local[2]`, `2048m` driver memory, 8 shuffle partitions, 8 default parallelism |
+| Orchestration | Local Python runner or Apache Airflow 2.8.1 with `LocalExecutor` |
+| Database and BI | PostgreSQL 13, PostgreSQL JDBC 42.6.0, Metabase (`metabase/metabase:latest`) |
 
----
-
-## 🛠️ Technology Stack
-
-| Layer / Component | Technology | Description |
-| :--- | :--- | :--- |
-| **Language** | Python 3.8+ | Core scripting, pipeline control, and PySpark API |
-| **Batch Processing** | Apache Spark (PySpark 3.5) | Out-of-core distributed data transformations |
-| **Storage & Lakehouse** | Delta Lake (v3.1) | ACID transactions, time-travel, dynamic partition overwrite |
-| **Orchestration** | Apache Airflow 2.8 | DAG scheduling, task retries, BashOperators |
-| **Serving Database** | PostgreSQL 13 | OLAP Data Warehouse for BI consumption |
-| **Visualization** | Metabase | Interactive dashboards & business metrics |
-| **Containerization** | Docker & Docker Compose | Containerized Airflow + Postgres + Metabase environment |
-
----
-
-## 📁 Repository Structure
+The [Airflow DAG](dags/nyc_taxi_dag.py) runs monthly or on demand. It allows one active run, disables catchup, and runs the following tasks in order. Bronze → Silver has zero automatic retries. A failed Silver task blocks the downstream Gold task.
 
 ```text
-Project_01/
-├── config/
-│   └── pipeline_config.yaml     # Central YAML config (Spark RAM limits, DB credentials, paths)
-├── dags/
-│   └── nyc_taxi_dag.py          # Airflow DAG defining Orchestration tasks
-├── data/                        # Local Lakehouse storage (Ignored by Git)
-│   ├── raw/                     # Bronze: Raw Parquet files & taxi_zone_lookup.csv
-│   ├── silver/                  # Silver: Delta Lake cleaned table
-│   └── gold/                    # Gold: Delta Lake dimension & fact tables
-├── docs/                        # Documentation files
-├── images/                      # Diagrams and screenshots
-├── logs/                        # Application logs (Ignored by Git)
-├── notebooks/
-│   └── 01_data_exploration.ipynb# Exploratory Data Analysis (EDA) notebook
-├── src/
-│   ├── ingestion/
-│   │   └── download_nyc_taxi.py # Raw data ingestion with validation & chunked progress
-│   ├── jobs/
-│   │   ├── bronze_to_silver.py  # PySpark cleaning, schema casting & filtering
-│   │   └── silver_to_gold.py    # Snowflake schema modelling & Postgres JDBC load
-│   └── utils/
-│       ├── db_helpers.py        # JDBC connection & Postgres writer utilities
-│       └── spark_helpers.py     # SparkSession builder & path resolver
-├── Dockerfile                   # Custom Airflow image with Java JRE & PySpark
-├── docker-compose.yaml          # Multi-container orchestration (Airflow + Postgres + Metabase)
-├── run_pipeline.py              # CLI entry point to run pipeline locally
-├── requirements.txt             # Python dependencies
-└── .gitignore                   # Excludes logs/, data/, .venv/, .env
+download_nyc_taxi_data → bronze_to_silver_transform → silver_to_gold_load
 ```
 
----
+## Bronze · Download the source files
 
-## 🏗️ System Architecture & Medallion Design
+The [downloader](src/ingestion/download_nyc_taxi.py) uses the NYC TLC CDN. It looks for all twelve months in each year of the inclusive range in [pipeline_config.yaml](config/pipeline_config.yaml), currently **2024–2026**. Use `--start-year` and `--end-year` to override that range when calling the downloader directly.
 
-### Overall Architecture
-![Architecture Diagram](./images/Architecture%20Diagram.png)
+Bronze is `data/raw/`. It contains the original `yellow_tripdata_YYYY-MM.parquet` files and `taxi_zone_lookup.csv`. The download job fetches the lookup CSV if absent. It reuses local Parquet files whose header and footer contain `PAR1`, downloads through a temporary file in 128 KiB chunks, and logs failures before moving to the next month. The year range controls which files are requested, so available data depends on which monthly downloads succeeded.
 
-### Data Flow & Component Diagrams
-![Data Flow Diagram](./images/Data%20Flow%20Diagram.png)
-![Component Diagrams](./images/Component%20Diagrams.png)
+![Ingestion workflow for the year range, zone lookup and monthly Parquet files](images/task-1-ingestion.svg)
 
-### ETLT - Medallion Workflow
-![ETLT - Medallion BPMN Diagram](./images/ETLT%20-%20Medallion%20BPMN%20Diagram.png)
+## Silver · Validate and reconcile trips
 
-### Logical Architecture Summary
-```
-+-----------------------------------------------------------------------------------+
-|                                 DATA SOURCE                                       |
-|                  NYC TLC Public CDN (Parquet & Lookup CSV)                        |
-+-----------------------------------------------------------------------------------+
-                                          |
-                                          v  [src/ingestion/download_nyc_taxi.py]
-+-----------------------------------------------------------------------------------+
-| 🥉 BRONZE LAYER (Raw Zone)                                                       |
-| Stores original Parquet files & lookup tables. Validates file integrity (PAR1).   |
-+-----------------------------------------------------------------------------------+
-                                          |
-                                          v  [src/jobs/bronze_to_silver.py]
-+-----------------------------------------------------------------------------------+
-| 🥈 SILVER LAYER (Cleaned Zone)                                                     |
-| PySpark cleaning: standardizes schema, casts types, filters invalid trips,        |
-| adds derived columns (duration, hour, year_month). Saved as Delta Lake.            |
-+-----------------------------------------------------------------------------------+
-                                          |
-                                          v  [src/jobs/silver_to_gold.py]
-+-----------------------------------------------------------------------------------+
-| 🥇 GOLD LAYER (Serving Zone)                                                      |
-| Models data into Snowflake Schema. Creates Dim & Fact tables.                      |
-| Dual Sink: Writes to Delta Lake files AND PostgreSQL via JDBC.                    |
-+-----------------------------------------------------------------------------------+
-                                          |
-                                          v
-+-----------------------------------------------------------------------------------+
-|                                  BI & SERVING                                     |
-|                            Metabase Analytics Dashboards                          |
-+-----------------------------------------------------------------------------------+
-```
+The [Silver job](src/jobs/bronze_to_silver.py) normalizes column names and types, and adds typed nulls for missing optional fields (`cbd_congestion_fee` and `request_source`). It compares the filename month with the pickup month and reports rows in the same month, an adjacent month, another month, or with no pickup timestamp. A trip with a different pickup month can enter Silver if it passes the quality rules.
 
-### 1. 🥉 Bronze Layer (Raw Zone)
-* **Format:** Raw `.parquet` and `.csv` files stored in `data/raw/`.
-* **Features:** 
-  * Chunked HTTP streaming download (128 KB blocks) with explicit milestone logging (`25%`, `50%`, `75%`, `100%`) for Airflow log streaming.
-  * Strict validation checking **Parquet Magic Bytes** (`PAR1` header & footer) to automatically detect corrupted downloads or HTML error pages.
+The [quality rules](src/utils/data_quality.py) require vendor, pickup and drop-off timestamps, and pickup and drop-off location IDs. Trip distance and total amount must be positive, and drop-off must follow pickup. When present, rate codes must be in `1–6, 99` and payment types in `0–6`. Pickup timestamps must fall between `2023-01-01 00:00:00` and `2026-12-31 00:00:00`, inclusive, as implemented by the current timestamp bounds.
 
-### 2. 🥈 Silver Layer (Cleaned Zone)
-* **Format:** Delta Lake table stored in `data/silver/nyc_taxi/`, partitioned by `year_month`.
-* **Transformations:**
-  * Standardized column casing and naming (`VendorID` ➔ `vendorid`).
-  * Type enforcement (`IntegerType`, `DoubleType`, `TimestampType`).
-  * Data hygiene filters: `trip_distance > 0`, `total_amount > 0`, non-null timestamps, `dropoff > pickup`, and pickup dates constrained between `2023-01-01` and `2026-12-31`.
-  * Derived metrics: `trip_duration_seconds`, `hour_of_day`, `day_of_week`, `year_month`.
-  * Spark memory management: explicit `spark.catalog.clearCache()` execution across batch iterations.
+Rejected rows are appended to `data/lakehouse/quarantine/` with their reasons, source filename and timestamp. The job checks that **raw = valid + quarantined** and that each file has at least one valid row and a retention rate of at least **90%**. The quarantine table stores rejection history, so a rerun may append the same rejects again.
 
-### 3. 🥇 Gold Layer (Serving Zone)
-* **Data Model:** **Snowflake Schema** optimized for OLAP analytical queries.
-* **Storage:** Dual load into Delta Lake (`data/gold/nyc_taxi_metrics/`) and **PostgreSQL** via JDBC.
-* **Tables:**
-  * **Fact Table:** `fact_taxi_trips` (partitioned by `year_month`, with deterministic `SHA-256` generated `trip_id`).
-  * **Geospatial Dimensions:** `dim_locations`, `dim_boroughs`.
-  * **Static Dimensions:** `dim_vendors`, `dim_payment_types`, `dim_rate_codes`, `dim_flags`.
-  * **Calendar & Time Dimensions:** `dim_date` (2024–2025 lookup table), `dim_time` (0–23 hours with `Morning`, `Afternoon`, `Evening`, `Night` brackets).
+- **Full run.** Validate the inputs and stage valid rows on disk. Verify the staged count, replace `data/silver/nyc_taxi/` in one Delta commit, and verify the published count. The discovery step checks the Parquet files present in raw. After Silver has source provenance, a rebuild also fails if an already recorded source file is missing.
+- **Single file.** Use the filename as `source_file` and replace that source's rows with Delta `replaceWhere`. For an older Silver table without `source_file`, first rebuild with all historical raw files. Rows from different source files can share a pickup-month partition.
+- **Output.** Silver is partitioned by `year_month` derived from pickup time. It also stores `trip_duration_seconds`, `hour_of_day`, `day_of_week` and `source_file`. A full rebuild needs temporary disk space next to the Silver directory.
 
----
+![Silver workflow showing the quality gate, quarantine, full rebuild and per-source replacement](images/task-2-bronze-to-silver.svg)
 
-## ⚡ Key Engineering Highlights & Performance Tuning
+### Regression check with real TLC files
 
-1. **Low-Memory Resource Management for Docker/Local Workstations:**
-   - Configured PySpark driver memory ceiling to `2GB` (`spark.driver.memory: 2048m`) to prevent OS/Docker OOM crashes.
-   - Reduced shuffle partitions from PySpark's default 200 down to `8` (`spark.sql.shuffle.partitions: 8`), reducing JVM overhead.
-2. **Idempotency & Dynamic Partition Overwrites:**
-   - Configured `spark.sql.sources.partitionOverwriteMode: dynamic` to ensure pipeline re-runs safely overwrite only target month partitions without wiping historical data.
-3. **Resilient Data Ingestion:**
-   - Handles missing or unreleased monthly files gracefully (e.g. HTTP 404 response handling without breaking orchestrator runs).
-4. **Environment Portability:**
-   - Automatic JDK (`JAVA_HOME`) and Hadoop WinUtils (`HADOOP_HOME`) environment initialization for seamless execution across Windows, Linux, and Docker environments.
+An isolated rebuild using the November and December 2025 Parquet files produced **7,944,565 valid trips**. The November pickup partition retained **3,893,786 trips**, including 9 that arrived in the December file. These counts are for that two-file check.
 
----
+## Gold · Prepare tables for analytics
 
-## 🚦 Getting Started
+The [Gold job](src/jobs/silver_to_gold.py) writes dimensions first. The geospatial dimensions use `data/raw/taxi_zone_lookup.csv` directly and are skipped if the file is absent. The fact step requires a nonempty Silver table and projects its rows into `fact_taxi_trips` without joining dimensions or dropping duplicates. It derives a SHA-256 `trip_id` from vendor, pickup time, drop-off time, and pickup location.
 
-### Option A: Running Locally with Python CLI
+| Tables | Purpose |
+| --- | --- |
+| `fact_taxi_trips` | Trip measures and lookup keys. The Delta table is partitioned by pickup `year_month`. |
+| `dim_locations`, `dim_boroughs` | Taxi zones and their boroughs, from the lookup CSV |
+| `dim_vendors`, `dim_payment_types`, `dim_rate_codes`, `dim_flags` | Static labels for codes |
+| `dim_date`, `dim_time` | Calendar and hour-of-day attributes |
 
-#### 1. Prerequisites & Virtual Environment
-- Python 3.8+
-- Java 8 or Java 11 (JRE/JDK)
+Gold Delta tables live under `data/gold/nyc_taxi_metrics/`. The fact write replaces the month partitions present in the Silver input. PostgreSQL is loaded separately via JDBC in overwrite mode. A JDBC error is logged and the Delta workflow can still succeed, so check the PostgreSQL load logs before relying on a Metabase refresh. [JDBC writer](src/utils/db_helpers.py)
+
+**Date coverage.** `dim_date` currently runs from **2024-01-01 to 2025-12-31**. Valid 2026 trips can appear in the fact table, but their date keys have no match in this dimension. An inner join to `dim_date` will omit those trips.
+
+![Gold workflow showing dimensions, the Silver precondition, fact keys and both storage destinations](images/task-3-silver-to-gold.svg)
+
+## Run locally
+
+Use Python 3.10 and a Java installation compatible with Spark 3.5. Create a virtual environment from the repository root.
 
 ```bash
-# Clone repository
-git clone https://github.com/HungVi2907/Project_Dataengineer_01.git
-cd Project_Dataengineer_01
-
-# Create and activate virtual environment
 python -m venv .venv
-# On Windows:
-.venv\Scripts\activate
-# On Linux/macOS:
+```
+
+Activate it in Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
 source .venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
 ```
 
-#### 2. Execute Pipeline Commands
+Install the dependencies with the active interpreter.
+
 ```bash
-# Run complete end-to-end pipeline
-python run_pipeline.py
-
-# Run in test mode (processes single sample month 2025-01)
-python run_pipeline.py --test
-
-# Run pipeline skipping download phase (uses existing raw data)
-python run_pipeline.py --skip-download
+python -m pip install -r requirements.txt
 ```
 
----
+On Windows, the Spark helper looks for Java through `JAVA_HOME`, a local JDK fallback, or `PATH`. If Hadoop reports missing native tools, check the Windows binaries in `data/hadoop/bin/`. Spark resolves the Delta and PostgreSQL JDBC JARs when it starts. [Spark configuration and path resolution](src/utils/spark_helpers.py)
 
-### Option B: Running with Docker Compose (Airflow + PostgreSQL + Metabase)
+| Command | What it runs |
+| --- | --- |
+| `python run_pipeline.py` | Download, full Silver rebuild, then Gold |
+| `python run_pipeline.py --skip-download` | Full Silver rebuild and Gold using the existing raw files |
+| `python src/jobs/bronze_to_silver.py` | Full Silver rebuild only |
+| `python run_pipeline.py --test` | Run the usual download step, process only the January 2025 source in Silver, then run Gold against the resulting Silver table. The runner attempts a download if the sample is missing. |
+| `python src/ingestion/download_nyc_taxi.py --start-year 2025 --end-year 2025` | Download only the 2025 source files and the lookup if needed |
 
-#### 1. Start Services
+The local runner uses `.venv/Scripts/python.exe` when available and otherwise uses its current interpreter. `--test` uses the configured Lakehouse and PostgreSQL destinations. For checks with temporary tables, use the regression suite:
+
 ```bash
-docker compose up -d --build
+python -m unittest discover -s tests -v
 ```
 
-#### 2. Access Web Services
-- **Apache Airflow Webserver:** [http://localhost:8080](http://localhost:8080) *(Username: `airflow` | Password: `airflow`)*
-  - Unpause and trigger the `nyc_taxi_medallion_pipeline` DAG.
-- **Metabase BI Dashboard:** [http://localhost:3000](http://localhost:3000)
-  - Connect to PostgreSQL (`Host: postgres`, `Port: 5432`, `Database: airflow`, `User: airflow`, `Password: airflow`) to explore Gold Layer tables.
-- **PostgreSQL Serving DB:** `localhost:5432`
+## Run with Docker Compose
 
-#### 3. Stop Services
+From the repository root, build the Airflow image, initialize its database and demo account, and start the services:
+
 ```bash
-docker compose down
+docker compose build
+docker compose run --rm airflow-init
+docker compose up -d airflow-webserver airflow-scheduler metabase
 ```
 
----
+| Service | Where to connect |
+| --- | --- |
+| Airflow | [localhost:8080](http://localhost:8080). Sign in with the Compose demo account (`airflow` / `airflow`), then unpause or trigger `nyc_taxi_medallion_pipeline`. |
+| Metabase | [localhost:3000](http://localhost:3000). In Metabase, connect to PostgreSQL at `postgres:5432` with database `airflow` and the Compose demo database credentials (`airflow` / `airflow`). |
+| PostgreSQL | Use `localhost:5432` from the host. Inside Compose, services use `postgres:5432`. |
 
-## 📸 Screenshots & Pipeline Execution
+When running the Python jobs from the host and targeting the Compose database, set `database.host` to the host-accessible address in [pipeline_config.yaml](config/pipeline_config.yaml). The default `postgres` hostname is for Compose. Use `docker compose down` to stop the services. The bundled accounts are intended for local development.
 
-### Airflow DAG Tasks
-![Task 1](./images/task1.png)
-![Task 2](./images/task2.png)
-![Task 3](./images/task3.png)
+## Metabase example
 
-### Metabase Analytics Dashboard
-This dashboard was built using the Gold Layer PostgreSQL database to answer key business requirements:
-- **Pricing & Revenue Analysis**: Revenue per mile by Rate Code.
-- **Financial Structure**: Impact of Congestion Surcharge on Tipping.
-- **Demand Forecasting**: Golden Hours for Revenue.
-- **Service Quality**: Correlation Between Traffic Jams and Zero Tips.
+This dashboard screenshot is from an earlier run. It illustrates trip volumes by hour and weekday, revenue per mile by rate code, tipping by surcharge group, and zero-tip rates by trip duration. The values in the screenshot reflect that run's data.
 
-![Metabase Dashboard](./images/sample%20dashboard.png)
+![Historical Metabase screenshot with hourly trip volume, tipping and revenue charts](images/sample%20dashboard.png)
 
----
+## Repository map
 
-## 🔒 Security & Git Hygiene
+| Path | Contents |
+| --- | --- |
+| [config/](config/) | Source range, Lakehouse paths, Spark and database settings |
+| [dags/](dags/) | Airflow orchestration |
+| [src/ingestion/](src/ingestion/), [src/jobs/](src/jobs/), [src/utils/](src/utils/) | Downloader, transformations, quality checks and helpers |
+| [notebooks/](notebooks/), [tests/](tests/) | Exploratory notebook and regression suite |
+| [images/](images/) | Editable diagrams and the dashboard screenshot |
+| `data/`, `logs/` | Local datasets and logs, excluded by [.gitignore](.gitignore) |
 
-This repository enforces strict clean-repository guidelines via [.gitignore](file:///.gitignore):
-- `logs/` and `*.log` files are excluded from Git tracking.
-- Raw, Silver, and Gold datasets under `data/` are kept local to keep repo size lightweight.
-- Sensitive environment files (`.env`, credentials) are ignored.
-
----
-
-*Maintained by [HungVi2907](https://github.com/HungVi2907).*
+Maintained by [HungVi2907](https://github.com/HungVi2907).

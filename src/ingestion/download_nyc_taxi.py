@@ -1,13 +1,68 @@
 import os
 import sys
+import argparse
 import socket
 import urllib.request
 import urllib.error
+
+import yaml
 
 # Timeout mặc định cho mỗi kết nối HTTP (giây)
 DOWNLOAD_TIMEOUT = 60
 # Kích thước khối đọc dữ liệu (128 KB)
 CHUNK_SIZE = 128 * 1024
+
+
+def get_project_root():
+    """Return the project root directory based on this file's location."""
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    return os.path.dirname(os.path.dirname(script_dir))
+
+
+def load_pipeline_config():
+    """Load the shared pipeline configuration from config/pipeline_config.yaml."""
+    config_path = os.path.join(get_project_root(), "config", "pipeline_config.yaml")
+    if not os.path.exists(config_path):
+        raise FileNotFoundError(f"Configuration file not found: {config_path}")
+
+    with open(config_path, "r", encoding="utf-8") as config_file:
+        return yaml.safe_load(config_file) or {}
+
+
+def resolve_download_years(config, start_year=None, end_year=None):
+    """Resolve the inclusive download year range from config and CLI overrides."""
+    source_config = config.get("source", {})
+
+    start_year = (
+        start_year
+        if start_year is not None
+        else source_config.get("default_start_year")
+    )
+    end_year = (
+        end_year
+        if end_year is not None
+        else source_config.get("default_end_year")
+    )
+
+    if start_year is None or end_year is None:
+        raise ValueError(
+            "Both source.default_start_year and source.default_end_year "
+            "must be configured."
+        )
+
+    try:
+        start_year = int(start_year)
+        end_year = int(end_year)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Download years must be integers.") from exc
+
+    if start_year > end_year:
+        raise ValueError(
+            f"Invalid download year range: start_year={start_year} "
+            f"is greater than end_year={end_year}."
+        )
+
+    return list(range(start_year, end_year + 1))
 
 def download_with_progress(url, dest_path):
     """
@@ -76,12 +131,13 @@ def is_valid_parquet(file_path):
         return False
 
 
-def download_nyc_data():
+def download_nyc_data(start_year=None, end_year=None):
     # Định nghĩa thư mục đích để lưu file Parquet thô
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    workspace_dir = os.path.dirname(os.path.dirname(script_dir))
+    workspace_dir = get_project_root()
     output_dir = os.path.join(workspace_dir, "data", "raw")
     os.makedirs(output_dir, exist_ok=True)
+
+    config = load_pipeline_config()
 
     # Tải file lookup taxi zone nếu chưa có hoặc bị hỏng
     lookup_file = os.path.join(output_dir, "taxi_zone_lookup.csv")
@@ -99,7 +155,11 @@ def download_nyc_data():
         sys.stdout.flush()
 
     # Cấu hình năm và tháng muốn tải
-    years = [2025]
+    years = resolve_download_years(
+        config,
+        start_year=start_year,
+        end_year=end_year,
+    )
     months = range(1, 13)  # Tải từ tháng 1 đến tháng 12
 
     base_url = "https://d37ci6vzurychx.cloudfront.net/trip-data"
@@ -152,5 +212,23 @@ def download_nyc_data():
     sys.stdout.flush()
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Download NYC Yellow Taxi monthly data."
+    )
+    parser.add_argument(
+        "--start-year",
+        type=int,
+        help="Override source.default_start_year from pipeline_config.yaml.",
+    )
+    parser.add_argument(
+        "--end-year",
+        type=int,
+        help="Override source.default_end_year from pipeline_config.yaml.",
+    )
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
-    download_nyc_data()
+    args = parse_args()
+    download_nyc_data(start_year=args.start_year, end_year=args.end_year)

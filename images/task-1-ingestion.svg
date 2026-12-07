@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="298" viewBox="0 0 960 298" role="img" aria-labelledby="title desc">
+  <title id="title">Task 1 · Ingest TLC files</title>
+  <desc id="desc">Fetch the lookup CSV if absent, resolve the year range, and process each month's file. Keep files with valid Parquet magic bytes. Try downloading missing or invalid files through a temporary file, then keep valid results or log and continue.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10z" fill="#52627a"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="296" rx="15" fill="#fff" stroke="#cbd5e1"/>
+  <g font-family="Arial, sans-serif" fill="#182439">
+    <text x="24" y="40" font-size="24" font-weight="700">Task 1 · Ingest TLC files</text>
+    <text x="24" y="64" font-size="15" fill="#475569">download_nyc_taxi_data · download_nyc_taxi.py</text>
+    <g fill="none" stroke="#52627a" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M294 128 H319"/><path d="M590 128 H615"/>
+      <path d="M776 164 V176 H159 V186"/>
+      <path d="M294 222 H319"/><path d="M590 222 H615"/>
+    </g>
+    <g font-size="15">
+      <rect x="24" y="92" width="270" height="72" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="42" y="119" font-size="17" font-weight="700">Check zone lookup CSV</text>
+      <text x="42" y="142">Download if absent</text>
+      <rect x="320" y="92" width="270" height="72" rx="8" fill="#fff4e6" stroke="#b77932"/>
+      <text x="338" y="119" font-size="17" font-weight="700">Resolve inclusive year range</text>
+      <text x="338" y="142">YAML defaults or CLI overrides</text>
+      <rect x="616" y="92" width="320" height="72" rx="8" fill="#fff4e6" stroke="#b77932"/>
+      <text x="634" y="119" font-size="17" font-weight="700">Iterate months 01–12</text>
+      <text x="634" y="142" font-family="Consolas, monospace">yellow_tripdata_YYYY-MM.parquet</text>
+
+      <rect x="24" y="187" width="270" height="69" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="42" y="212" font-size="17" font-weight="700">Check existing file</text>
+      <text x="42" y="235">Reuse file with valid PAR1 markers</text>
+      <rect x="320" y="187" width="270" height="69" rx="8" fill="#eaf3ff" stroke="#5786be"/>
+      <text x="338" y="212" font-size="17" font-weight="700">Download when needed</text>
+      <text x="338" y="235">Stream through a .tmp file</text>
+      <rect x="616" y="187" width="320" height="69" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+      <text x="634" y="212" font-size="17" font-weight="700">Keep or skip the result</text>
+      <text x="634" y="235">Check PAR1 and log any failures</text>
+      <text x="24" y="279" font-size="13" fill="#475569">Valid local files proceed directly to the next month.</text>
+    </g>
+  </g>
+</svg>
