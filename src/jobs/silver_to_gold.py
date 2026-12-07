@@ -138,17 +138,12 @@ def create_geospatial_dimensions(spark, lookup_csv_path, gold_path):
     
     return df_boroughs, df_locations
 
-def create_date_and_time_dimensions(spark, gold_path):
-    """
-    Creates calendar and hourly lookup tables.
-    """
-    # 1. Dim Date (2024 to 2025)
-    start_date = "2024-01-01"
-    end_date = "2025-12-31"
-    logger.info(f"Generating dim_date dimension from {start_date} to {end_date}...")
-    
-    df_date = spark.sql(f"SELECT sequence(to_date('{start_date}'), to_date('{end_date}'), interval 1 day) as date_array") \
-        .withColumn("date", F.explode("date_array")) \
+def create_date_and_time_dimensions(spark, gold_path, df_silver):
+    """Create date keys for observed pickups and an hourly lookup table."""
+    logger.info("Generating dim_date from pickup dates present in Silver...")
+
+    df_date = df_silver.select(F.to_date("tpep_pickup_datetime").alias("date")) \
+        .distinct() \
         .select(
             F.date_format("date", "yyyyMMdd").cast(IntegerType()).alias("date_key"),
             F.col("date"),
@@ -179,23 +174,8 @@ def create_date_and_time_dimensions(spark, gold_path):
     
     return df_date, df_time
 
-def process_fact_table(spark, silver_path, gold_path):
-    """
-    Reads Silver cleaned trips and maps keys to create fact_taxi_trips.
-    """
-    logger.info(f"Loading cleaned data from Silver Layer: {silver_path}")
-    df_silver = spark.read.format("delta").load(silver_path)
-    
-    # PRE-CONDITION CHECK: Silver must not be empty
-    silver_count = df_silver.count()
-    if silver_count == 0:
-        raise DataQualityValidationError(
-            f"[DATA QUALITY FAILED] Silver Delta table at '{silver_path}' contains 0 records. "
-            f"Refusing to create an empty Gold Fact table. "
-            f"PIPELINE HALTED — please check upstream Bronze-to-Silver quality."
-        )
-    logger.info(f"Silver layer contains {silver_count:,} records. Proceeding to Gold.")
-    
+def process_fact_table(spark, df_silver, gold_path):
+    """Map cleaned Silver trips to fact_taxi_trips."""
     logger.info("Creating fact_taxi_trips...")
     
     # Generate keys and format schema for Fact table
@@ -235,12 +215,11 @@ def process_fact_table(spark, silver_path, gold_path):
     
     # Write to Gold Fact Delta Table (local)
     logger.info("Saving fact_taxi_trips to Gold Layer...")
-    spark.conf.set("spark.sql.sources.partitionOverwriteMode", "dynamic")
-    
     fact_gold_path = os.path.join(gold_path, "fact_taxi_trips")
     df_fact.write \
         .format("delta") \
         .mode("overwrite") \
+        .option("partitionOverwriteMode", "static") \
         .partitionBy("year_month") \
         .save(fact_gold_path)
         
@@ -252,45 +231,36 @@ def process_fact_table(spark, silver_path, gold_path):
     logger.info(f"Successfully loaded. Total records in Gold Fact Table: {df_fact_read.count()}")
 
 def main():
-    spark = get_spark_session("NYC_Taxi_Silver_to_Gold")
-    
-    # Resolve Paths
     silver_path = get_lakehouse_path("silver")
     gold_path = get_lakehouse_path("gold")
     script_dir = os.path.dirname(os.path.abspath(__file__))
     workspace_dir = os.path.dirname(os.path.dirname(script_dir))
     lookup_csv_path = os.path.join(workspace_dir, "data", "raw", "taxi_zone_lookup.csv")
-    
-    # Ensure Gold folder exists
-    os.makedirs(gold_path, exist_ok=True)
-    
-    # 1. Create and write static dimensions
-    create_static_dimensions(spark, gold_path)
-    
-    # 2. Create and write geospatial dimensions from lookup CSV
-    if os.path.exists(lookup_csv_path):
-        create_geospatial_dimensions(spark, lookup_csv_path, gold_path)
-    else:
-        logger.warning(f"Lookup CSV not found at {lookup_csv_path}. Geospatial dimensions were NOT created.")
-        
-    # 3. Create date & time dimensions
-    create_date_and_time_dimensions(spark, gold_path)
-    
-    # 4. Create and write Fact table
-    # Only run if Silver Delta table exists and has data
-    if os.path.exists(silver_path):
-        try:
-            process_fact_table(spark, silver_path, gold_path)
-        except DataQualityValidationError as dqe:
-            logger.error(str(dqe))
-            spark.stop()
-            sys.exit(1)
-    else:
-        logger.error(f"Silver Delta table directory not found at {silver_path}. Fact table was NOT created.")
-        spark.stop()
+
+    spark = get_spark_session("NYC_Taxi_Silver_to_Gold")
+    try:
+        if not os.path.exists(silver_path):
+            raise DataQualityValidationError(f"Silver Delta table directory not found at {silver_path}.")
+        logger.info("Loading cleaned data from Silver Layer: %s", silver_path)
+        df_silver = spark.read.format("delta").load(silver_path)
+        silver_count = df_silver.count()
+        if silver_count == 0:
+            raise DataQualityValidationError(f"Silver Delta table at '{silver_path}' contains 0 records.")
+        logger.info("Silver layer contains %s records. Proceeding to Gold.", f"{silver_count:,}")
+
+        os.makedirs(gold_path, exist_ok=True)
+        create_static_dimensions(spark, gold_path)
+        if os.path.exists(lookup_csv_path):
+            create_geospatial_dimensions(spark, lookup_csv_path, gold_path)
+        else:
+            logger.warning("Lookup CSV not found at %s. Geospatial dimensions were NOT created.", lookup_csv_path)
+        create_date_and_time_dimensions(spark, gold_path, df_silver)
+        process_fact_table(spark, df_silver, gold_path)
+    except DataQualityValidationError as error:
+        logger.error("%s", error)
         sys.exit(1)
-        
-    spark.stop()
+    finally:
+        spark.stop()
     logger.info("Silver to Gold pipeline completed successfully.")
 
 if __name__ == "__main__":

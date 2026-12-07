@@ -20,7 +20,7 @@ def run_script(script_path, args=[]):
 
 def main():
     parser = argparse.ArgumentParser(description="NYC Yellow Taxi Pipeline Local Runner")
-    parser.add_argument("--test", action="store_true", help="Run in test mode processing only one month (2025-01)")
+    parser.add_argument("--test", action="store_true", help="Process January of the configured start year")
     parser.add_argument("--skip-download", action="store_true", help="Skip the raw data download step")
     args = parser.parse_args()
     
@@ -37,7 +37,10 @@ def main():
     # 2. Bronze to Silver Step
     bronze_to_silver_script = os.path.join(workspace_dir, "src", "jobs", "bronze_to_silver.py")
     if args.test:
-        test_file = os.path.join(workspace_dir, "data", "raw", "yellow_tripdata_2025-01.parquet")
+        from src.ingestion.download_nyc_taxi import load_pipeline_config, resolve_download_years
+
+        sample_month = f"{resolve_download_years(load_pipeline_config())[0]}-01"
+        test_file = os.path.join(workspace_dir, "data", "raw", f"yellow_tripdata_{sample_month}.parquet")
         # Ensure the test file exists, if not try downloading it
         if not os.path.exists(test_file):
             print(f"[WARNING] Test file {test_file} not found. Attempting download...")
@@ -48,10 +51,10 @@ def main():
             print(f"[ERROR] Could not find test file {test_file}. Exiting.")
             sys.exit(1)
             
-        print(">>> Running Bronze to Silver in TEST mode (processing 2025-01 only)...")
+        print(f">>> Running Bronze to Silver in TEST mode (processing {sample_month} only)...")
         run_script(bronze_to_silver_script, ["--input-file", test_file])
     else:
-        print(">>> Running Bronze to Silver in FULL mode (processing all raw files)...")
+        print(">>> Running Bronze to Silver in FULL mode (processing the configured source years)...")
         run_script(bronze_to_silver_script)
         
     # 3. Silver to Gold Step

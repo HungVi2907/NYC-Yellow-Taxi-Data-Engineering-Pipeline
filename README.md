@@ -21,7 +21,7 @@ download_nyc_taxi_data → bronze_to_silver_transform → silver_to_gold_load
 
 ## Bronze · Download the source files
 
-The [downloader](src/ingestion/download_nyc_taxi.py) uses the NYC TLC CDN. It looks for all twelve months in each year of the inclusive range in [pipeline_config.yaml](config/pipeline_config.yaml), currently **2024–2026**. Use `--start-year` and `--end-year` to override that range when calling the downloader directly.
+The [downloader](src/ingestion/download_nyc_taxi.py) uses the NYC TLC CDN. It looks for all twelve months in each year of the inclusive range in [pipeline_config.yaml](config/pipeline_config.yaml), currently **2026 only**. Use `--start-year` and `--end-year` to override the download range when calling the downloader directly.
 
 Bronze is `data/raw/`. It contains the original `yellow_tripdata_YYYY-MM.parquet` files and `taxi_zone_lookup.csv`. The download job fetches the lookup CSV if absent. It reuses local Parquet files whose header and footer contain `PAR1`, downloads through a temporary file in 128 KiB chunks, and logs failures before moving to the next month. The year range controls which files are requested, so available data depends on which monthly downloads succeeded.
 
@@ -29,13 +29,13 @@ Bronze is `data/raw/`. It contains the original `yellow_tripdata_YYYY-MM.parquet
 
 ## Silver · Validate and reconcile trips
 
-The [Silver job](src/jobs/bronze_to_silver.py) normalizes column names and types, and adds typed nulls for missing optional fields (`cbd_congestion_fee` and `request_source`). It compares the filename month with the pickup month and reports rows in the same month, an adjacent month, another month, or with no pickup timestamp. A trip with a different pickup month can enter Silver if it passes the quality rules.
+The [Silver job](src/jobs/bronze_to_silver.py) normalizes column names and types, and adds typed nulls for missing optional fields (`cbd_congestion_fee` and `request_source`). It compares the filename month with the pickup month and reports rows in the same month, an adjacent month, another month, or with no pickup timestamp. A trip with a different pickup month can enter Silver if it passes the quality rules and its pickup year is in scope.
 
 The [quality rules](src/utils/data_quality.py) require vendor, pickup and drop-off timestamps, and pickup and drop-off location IDs. Trip distance and total amount must be positive, and drop-off must follow pickup. When present, rate codes must be in `1–6, 99` and payment types in `0–6`. Pickup timestamps must fall between `2023-01-01 00:00:00` and `2026-12-31 00:00:00`, inclusive, as implemented by the current timestamp bounds.
 
 Rejected rows are appended to `data/lakehouse/quarantine/` with their reasons, source filename and timestamp. The job checks that **raw = valid + quarantined** and that each file has at least one valid row and a retention rate of at least **90%**. The quarantine table stores rejection history, so a rerun may append the same rejects again.
 
-- **Full run.** Validate the inputs and stage valid rows on disk. Verify the staged count, replace `data/silver/nyc_taxi/` in one Delta commit, and verify the published count. The discovery step checks the Parquet files present in raw. After Silver has source provenance, a rebuild also fails if an already recorded source file is missing.
+- **Full run.** Select monthly Parquet files from the configured source years, apply the quality rules, and retain valid trips whose pickup year falls in that range. Trips can cross source months within the range. Verify the staged count, replace the configured Silver table (`data/silver/nyc_taxi_2026/`) in one Delta commit, and verify the published count. After Silver has source provenance, a rebuild also fails if an already recorded source file is missing. Use a separate Silver path when narrowing the year range on an existing table.
 - **Single file.** Use the filename as `source_file` and replace that source's rows with Delta `replaceWhere`. For an older Silver table without `source_file`, first rebuild with all historical raw files. Rows from different source files can share a pickup-month partition.
 - **Output.** Silver is partitioned by `year_month` derived from pickup time. It also stores `trip_duration_seconds`, `hour_of_day`, `day_of_week` and `source_file`. A full rebuild needs temporary disk space next to the Silver directory.
 
@@ -58,7 +58,7 @@ The [Gold job](src/jobs/silver_to_gold.py) writes dimensions first. The geospati
 
 Gold Delta tables live under `data/gold/nyc_taxi_metrics/`. The fact write replaces the month partitions present in the Silver input. PostgreSQL is loaded separately via JDBC in overwrite mode. A JDBC error is logged and the Delta workflow can still succeed, so check the PostgreSQL load logs before relying on a Metabase refresh. [JDBC writer](src/utils/db_helpers.py)
 
-**Date coverage.** `dim_date` currently runs from **2024-01-01 to 2025-12-31**. Valid 2026 trips can appear in the fact table, but their date keys have no match in this dimension. An inner join to `dim_date` will omit those trips.
+**Date coverage.** `dim_date` has one row per distinct pickup date present in Silver. Dates with no trips in the current data have no row. Each full Gold run replaces the date dimension and fact table from the same Silver snapshot.
 
 ![Gold workflow showing dimensions, the Silver precondition, fact keys and both storage destinations](images/task-3-silver-to-gold.svg)
 
@@ -95,7 +95,7 @@ On Windows, the Spark helper looks for Java through `JAVA_HOME`, a local JDK fal
 | `python run_pipeline.py` | Download, full Silver rebuild, then Gold |
 | `python run_pipeline.py --skip-download` | Full Silver rebuild and Gold using the existing raw files |
 | `python src/jobs/bronze_to_silver.py` | Full Silver rebuild only |
-| `python run_pipeline.py --test` | Run the usual download step, process only the January 2025 source in Silver, then run Gold against the resulting Silver table. The runner attempts a download if the sample is missing. |
+| `python run_pipeline.py --test` | Run the usual download step, process the January source of the configured start year in Silver, then run Gold against the resulting Silver table. The runner attempts a download if the sample is missing. |
 | `python src/ingestion/download_nyc_taxi.py --start-year 2025 --end-year 2025` | Download only the 2025 source files and the lookup if needed |
 
 The local runner uses `.venv/Scripts/python.exe` when available and otherwise uses its current interpreter. `--test` uses the configured Lakehouse and PostgreSQL destinations. For checks with temporary tables, use the regression suite:

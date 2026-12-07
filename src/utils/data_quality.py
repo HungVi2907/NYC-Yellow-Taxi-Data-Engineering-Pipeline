@@ -51,7 +51,7 @@ POSITIVE_VALUE_COLUMNS = [
 
 # Datetime sanity range (guards against corrupted records with year 2001 or 2088)
 DATETIME_RANGE_MIN = "2023-01-01"
-DATETIME_RANGE_MAX = "2026-12-31"
+DATETIME_RANGE_END_EXCLUSIVE = "2027-01-01"
 
 
 # ---------------------------------------------------------------------------
@@ -85,7 +85,7 @@ def _build_quality_condition():
     # Rule 5: Datetime sanity range for pickup
     condition = condition & (
         (F.col("tpep_pickup_datetime") >= F.lit(DATETIME_RANGE_MIN).cast(TimestampType())) &
-        (F.col("tpep_pickup_datetime") <= F.lit(DATETIME_RANGE_MAX).cast(TimestampType()))
+        (F.col("tpep_pickup_datetime") < F.lit(DATETIME_RANGE_END_EXCLUSIVE).cast(TimestampType()))
     )
 
     return condition
@@ -138,7 +138,7 @@ def _build_quarantine_reason():
         F.when(
             F.col("tpep_pickup_datetime").isNull()
             | (F.col("tpep_pickup_datetime") < F.lit(DATETIME_RANGE_MIN).cast(TimestampType()))
-            | (F.col("tpep_pickup_datetime") > F.lit(DATETIME_RANGE_MAX).cast(TimestampType())),
+            | (F.col("tpep_pickup_datetime") >= F.lit(DATETIME_RANGE_END_EXCLUSIVE).cast(TimestampType())),
             F.lit("pickup_datetime_out_of_range"),
         )
     )

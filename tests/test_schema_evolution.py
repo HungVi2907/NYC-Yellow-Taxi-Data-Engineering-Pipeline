@@ -3,17 +3,30 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from pyspark.sql import functions as F
 from pyspark.sql.utils import AnalysisException
 
 from src.jobs.bronze_to_silver import clean_and_transform_bronze, rebuild_silver
+from src.jobs import bronze_to_silver, silver_to_gold
 from src.utils.data_quality import (
     DataQualityValidationError,
     evaluate_quality_rules,
     write_quarantine,
 )
 from src.utils.spark_helpers import get_spark_session
+
+
+class RawSelectionTests(unittest.TestCase):
+    def test_only_selects_monthly_files_in_configured_year(self):
+        with tempfile.TemporaryDirectory() as root:
+            raw = Path(root)
+            wanted = raw / "yellow_tripdata_2026-01.parquet"
+            for path in (wanted, raw / "yellow_tripdata_2025-12.parquet", raw / "unrelated.parquet"):
+                path.touch()
+
+            self.assertEqual(bronze_to_silver._discover_raw_files(root, [2026]), [str(wanted)])
 
 
 class SchemaEvolutionTests(unittest.TestCase):
@@ -102,6 +115,34 @@ class SchemaEvolutionTests(unittest.TestCase):
             self.trips(2024).drop("vendorid").write.parquet(raw)
             with self.assertRaises(AnalysisException):
                 clean_and_transform_bronze(self.spark, raw, os.path.join(root, "silver"), os.path.join(root, "quarantine"))
+
+    def test_configured_year_gold_calendar_contains_only_observed_pickup_dates(self):
+        with tempfile.TemporaryDirectory(prefix="taxi-year-scope-") as root:
+            raw = os.path.join(root, "yellow_tripdata_2026-01.parquet")
+            silver = os.path.join(root, "silver")
+            spillover = self.trips(2025).filter(F.col("trip_distance") > 0).limit(1)
+            year_end = self.trips(2026).filter(F.col("trip_distance") > 0).limit(1).withColumns({
+                "tpep_pickup_datetime": F.expr("timestamp'2026-12-31 23:50:00'"),
+                "tpep_dropoff_datetime": F.expr("timestamp'2027-01-01 00:10:00'"),
+            })
+            self.trips(2026).unionByName(year_end).unionByName(spillover, allowMissingColumns=True).write.parquet(raw)
+
+            rebuild_silver(self.spark, [raw], silver, os.path.join(root, "quarantine"), pickup_years=[2026])
+
+            rows = self.spark.read.format("delta").load(silver)
+            counts = {r.year_month: r["count"] for r in rows.groupBy("year_month").count().collect()}
+            self.assertEqual(counts, {"2026-01": 19, "2026-12": 1})
+
+            gold = os.path.join(root, "gold")
+            with patch.object(silver_to_gold, "write_to_postgres"):
+                silver_to_gold.create_date_and_time_dimensions(self.spark, gold, rows)
+                silver_to_gold.process_fact_table(self.spark, rows, gold)
+
+            calendar = self.spark.read.format("delta").load(os.path.join(gold, "dim_date"))
+            fact = self.spark.read.format("delta").load(os.path.join(gold, "fact_taxi_trips"))
+            self.assertEqual(sorted(row.date_key for row in calendar.collect()), [20260115, 20261231])
+            self.assertEqual({row.pickup_date_key for row in fact.select("pickup_date_key").distinct().collect()},
+                             {20260115, 20261231})
 
     def write_overlapping_files(self, root):
         january = os.path.join(root, "yellow_tripdata_2025-01.parquet")

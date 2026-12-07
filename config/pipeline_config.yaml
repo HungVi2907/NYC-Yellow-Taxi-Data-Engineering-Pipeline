@@ -8,7 +8,8 @@ pipeline:
 source:
   dataset_name: "NYC Yellow Taxi"
   azure_blob_url: "wasbs://nyctaxidataset@azureopendatastorage.blob.core.windows.net/yellow/"
-  default_start_year: 2024
+  # Inclusive year range shared by ingestion, Silver, and the Gold calendar.
+  default_start_year: 2026
   default_end_year: 2026
 
 # Medallion Lakehouse local paths or DBFS mount points
@@ -19,7 +20,7 @@ lakehouse:
   # Local storage fallback
   local_fallback:
     bronze_path: "./data/bronze/nyc_taxi"
-    silver_path: "./data/silver/nyc_taxi"
+    silver_path: "./data/silver/nyc_taxi_2026"
     gold_path: "./data/gold/nyc_taxi_metrics"
 
 # Spark environment configuration
